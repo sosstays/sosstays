@@ -10,6 +10,7 @@ import { SITE_SETTINGS_QUERY, FOOTER_QUERY, COUNTRY_SWITCHER_QUERY, HOME_PAGE_QU
 import { HomeDock } from "@/components/home/HomeDock";
 import { getDockMenus } from "@/lib/siteDock";
 import { statsHubIsLive } from "@/lib/stats/data";
+import { trackerIsLive } from "@/lib/tracker/data";
 import { HomeBrandBand, type Initiative } from "@/components/home/HomeBrandBand";
 import "./globals.css";
 
@@ -72,6 +73,7 @@ export default async function RootLayout({
   const dockMenus = await getDockMenus(homePage?.dockMenus);
   // Adds the footer's link to /statistics once the hub has published figures.
   const statsHubLive = await statsHubIsLive();
+  const trackerLive = await trackerIsLive();
   const footerContent = footer
     ? {
         ...footer,
@@ -117,7 +119,7 @@ export default async function RootLayout({
         <CountryProvider countries={countries} currentMarket={MARKET}>
           <div className="flex flex-1 flex-col">{children}</div>
         </CountryProvider>
-        <Footer socialLinks={settings?.socialLinks} content={footerContent} statsHubLive={statsHubLive} />
+        <Footer socialLinks={settings?.socialLinks} content={footerContent} statsHubLive={statsHubLive} trackerLive={trackerLive} />
         {/* After the footer on every page: the big one-row logo and the
             partner-initiative tiles, then the bottom menu fixed over the
             page (it hides itself where a booking bar owns that space). */}

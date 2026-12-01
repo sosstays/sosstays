@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local preview snapshot written by scripts/tracker/weekly.mjs --preview
+.tracker-preview.json

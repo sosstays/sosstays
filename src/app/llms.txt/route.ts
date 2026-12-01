@@ -4,7 +4,9 @@ import { COMMISSION_RANGE_FULL, MAINTENANCE_AUTHORITY_EUR } from "@/lib/business
 
 import { MARKET, SITE_URL } from "@/lib/market";
 import { getStatsData } from "@/lib/stats/data";
-import { formatSourceDate, sourceLabel } from "@/lib/stats/format";
+import { formatDate, formatSourceDate, sourceLabel } from "@/lib/stats/format";
+import { getTrackerData } from "@/lib/tracker/data";
+import { asOfDate, sinceStart, summarise } from "@/lib/tracker/compute";
 
 // Legal/commercial facts that live in the real world, not the CMS —
 // update here if they change, no Sanity field for these.
@@ -39,7 +41,38 @@ function linkLine(title: string, href: string, summary?: string) {
 export async function GET() {
   if (MARKET !== "ie") return new Response("Not found", { status: 404 });
 
-  const [{ settings, entries }, statsData] = await Promise.all([client.fetch(LLMS_TXT_QUERY), getStatsData()]);
+  const [{ settings, entries }, statsData, trackerData] = await Promise.all([client.fetch(LLMS_TXT_QUERY), getStatsData(), getTrackerData()]);
+
+  // The law tracker: listed once its hub document is published. The count
+  // line says what it is (our keyword-matched count), from when and as of
+  // when, so it is never mistaken for an official statistic.
+  const trackerApps = sinceStart(trackerData);
+  const trackerTotals = summarise(trackerApps);
+  const trackerBase = `${SITE_URL}/short-term-letting-law-tracker`;
+  const trackerPlanningLines =
+    trackerApps.length === 0
+      ? []
+      : [
+          `- [Planning applications tracker](${trackerBase}/planning-applications) — ${trackerTotals.received} planning applications for short-term letting received by Irish planning authorities between ${formatDate(trackerData.startDate)} and ${formatDate(asOfDate(trackerData))} (${trackerTotals.granted} granted, ${trackerTotals.refused} refused so far). This is a Sos Stays calculation by keyword matching in the Department of Housing, Local Government and Heritage's National Planning Applications data (CC BY 4.0), not an official statistic.`,
+          `- [Applications as CSV](${trackerBase}/planning-applications.csv)`,
+          `- [Applications as JSON](${trackerBase}/planning-applications.json)`,
+        ];
+  const trackerSection = !trackerData.hub?.title
+    ? ""
+    : [
+        "## Short-Term Letting Law Tracker (Ireland)",
+        "Tracks Ireland's short-term letting rules: where the law stands, every legal milestone with its official source, and a weekly-updated list of planning applications for short-term letting. General information, not legal advice.",
+        "",
+        `- [Law tracker](${trackerBase}) — status panel, key dates and deadlines`,
+        `- [Timeline of legal milestones](${trackerBase}/timeline)`,
+        `- [Methodology, known gaps and corrections](${trackerBase}/methodology)`,
+        ...trackerPlanningLines,
+        ...trackerData.milestones
+          .slice(0, 12)
+          .map((m) => `- ${formatDate(m.date)}: ${m.title}${m.confirmed ? "" : " (reported, not confirmed)"} (Source: ${m.sourceName}, ${m.sourceUrl})`),
+        "",
+        "",
+      ].join("\n");
 
   // The statistics hub: listed only once it has published figures. Each
   // line is a figure's own answer sentence, which already names its source.
@@ -117,7 +150,7 @@ Sos Stays manages properties for self-managing Airbnb and short-term rental host
 
 ${landlordLines}
 
-${statsSection}## Coverage Area
+${statsSection}${trackerSection}## Coverage Area
 Ireland-wide — Sos Stays manages properties across the island of Ireland, with an established base of managed properties in Co. Louth, Co. Meath, and Co. Down.
 
 ## Regulatory Context

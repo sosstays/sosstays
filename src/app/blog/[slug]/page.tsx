@@ -21,6 +21,7 @@ import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
 import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
+import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -297,6 +298,11 @@ export default async function BlogPostPage({ params }: Props) {
             {post.tags?.includes("landlord") && (
               <div className="mb-9 last:mb-0 empty:hidden">
                 <StatsHubPromo variant="sidebar" />
+              </div>
+            )}
+            {post.tags?.includes("landlord") && (
+              <div className="mb-9 last:mb-0 empty:hidden">
+                <TrackerPromo variant="sidebar" />
               </div>
             )}
 

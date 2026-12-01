@@ -77,6 +77,13 @@ export type Stat = {
   supersededBy?: StatLink | null;
   supersedes?: StatLink[] | null;
   seo?: StatSeo | null;
+  /**
+   * Overrides for graphics built from something other than a Sanity
+   * statistic (the law tracker draws its charts with the same renderer).
+   * `dataLine` and `credit` replace the two footer lines; `badge` is added
+   * to the eyebrow, e.g. "PROVISIONAL".
+   */
+  graphic?: { dataLine?: string; credit?: string; badge?: string } | null;
 };
 
 export type StatsHub = {

@@ -11,6 +11,7 @@ import { HUB_NAME, STATS_PATH, formatDate, formatSourceDate, sourceLabel, statYe
 import { StatTile } from "@/components/stats/StatTile";
 import { StatsTable, type StatsTableRow } from "@/components/stats/StatsTable";
 import { LastUpdated, StatsBreadcrumb } from "@/components/stats/StatsChrome";
+import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 
 export const revalidate = 60;
 
@@ -160,6 +161,9 @@ export default async function StatisticsHubPage() {
             </section>
           ))}
         </div>
+
+        {/* LIVE FIGURES FROM THE LAW TRACKER */}
+        <TrackerPromo variant="preview" />
 
         {/* EVERY FIGURE */}
         <section id="all" aria-labelledby="all-heading" className="scroll-mt-24 border-t border-sage-grey/40 bg-pale-sage/30">
