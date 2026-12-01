@@ -33,7 +33,11 @@ import { FETCH_TERMS, REGISTER_FIELDS, START_DATE_DEFAULT, countyOf, isoDate, to
 const MARKET = process.env.TRACKER_MARKET || "ie";
 const has = (flag) => process.argv.includes(flag);
 const PREVIEW = has("--preview");
-const DRY_RUN = has("--dry-run") || PREVIEW || process.env.TRACKER_DRY_RUN === "1";
+// --out=<file> writes every new document as NDJSON instead of sending it,
+// for loading with the Sanity CLI's own login (no token needed):
+//   npx sanity dataset import <file> production --missing
+const OUT_FILE = process.argv.find((arg) => arg.startsWith("--out="))?.slice(6);
+const DRY_RUN = has("--dry-run") || PREVIEW || Boolean(OUT_FILE) || process.env.TRACKER_DRY_RUN === "1";
 const BACKFILL = has("--backfill");
 const AUTO_PUBLISH = (process.env.TRACKER_AUTO_PUBLISH || "off").toLowerCase() === "on" && !BACKFILL;
 const SKIP_LEGAL = has("--skip-legal");
@@ -423,7 +427,13 @@ if (PREVIEW) {
   console.log("\nPreview snapshot written to .tracker-preview.json");
 }
 
-if (DRY_RUN) {
+if (OUT_FILE) {
+  const documents = JSON.parse(JSON.stringify(mutations))
+    .map((m) => m.createIfNotExists ?? m.createOrReplace ?? m.create)
+    .filter(Boolean);
+  await writeFile(OUT_FILE, documents.map((doc) => JSON.stringify(doc)).join("\n") + "\n");
+  console.log(`\nWrote ${documents.length} document(s) to ${OUT_FILE}. Nothing sent to Sanity.`);
+} else if (DRY_RUN) {
   console.log(`\nDry run: ${mutations.length} mutation(s) prepared. Nothing saved.`);
 } else {
   // Sanity accepts large transactions, but smaller ones fail more usefully.

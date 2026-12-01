@@ -12,7 +12,7 @@
 // date and no "first published" date, so the Studio will not let it be
 // published until someone has opened the source and confirmed the figure.
 
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { validateSeed } from "./lib.mjs";
@@ -129,6 +129,17 @@ const clean = (doc) => JSON.parse(JSON.stringify(doc));
 
 const counts = docs.reduce((acc, d) => ({ ...acc, [d._type]: (acc[d._type] ?? 0) + 1 }), {});
 console.log(`Seed for market "${market}":`, counts);
+
+// --out=<file> writes the drafts as NDJSON instead of sending them, for
+// loading with the Sanity CLI's own login (no token needed):
+//   npx sanity dataset import <file> production --missing
+// "--missing" skips anything that already exists, published or draft.
+const outFile = process.argv.find((arg) => arg.startsWith("--out="))?.slice(6);
+if (outFile) {
+  await writeFile(outFile, docs.map((doc) => JSON.stringify(clean(doc))).join("\n") + "\n");
+  console.log(`\nWrote ${docs.length} draft(s) to ${outFile}. Nothing sent to Sanity.`);
+  process.exit(0);
+}
 
 if (!write) {
   for (const d of docs.filter((doc) => doc._type === "statDataPoint")) console.log(`  ${d.value.padEnd(18)} ${d.title}`);
