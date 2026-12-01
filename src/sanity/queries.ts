@@ -1216,6 +1216,162 @@ export const PROPERTY_REVIEWS_QUERY = defineQuery(`
   }
 `);
 
+// ---- Statistics hub (/statistics) ----
+// One query feeds every statistics page, the CSV/JSON feeds, the embeds
+// and the sitemap: the set is small (tens of figures) and hand-curated, so
+// one cached fetch is cheaper than a query per page. Only documents that
+// are published in Sanity come back (no token, published perspective), and
+// of those only status "published" or "superseded": a superseded figure
+// keeps its page, with a notice pointing at its replacement.
+const statSeoProjection = `
+  "seo": {
+    "title": coalesce(seoTitle, title, ""),
+    "description": coalesce(seoDescription, statement, intro, ""),
+    "image": seoImage,
+    "noIndex": noIndex
+  }
+`;
+
+export const STATS_DATA_QUERY = defineQuery(`{
+  "hub": *[_type == "statsHub" && _id == "statsHub-" + $market][0] {
+    _updatedAt,
+    title,
+    intro,
+    "featuredSlugs": featuredStats[]->slug.current,
+    howToCite,
+    faqs[] { question, answer },
+    methodology,
+    correctionPolicy,
+    correctionsEmail,
+    ${statSeoProjection}
+  },
+  "categories": *[_type == "statCategory" && market == $market && defined(slug.current)] | order(order asc, title asc) {
+    _id,
+    _updatedAt,
+    title,
+    "slug": slug.current,
+    intro,
+    order,
+    ${statSeoProjection}
+  },
+  "sources": *[_type == "statSource" && market == $market] | order(name asc) {
+    _id,
+    name,
+    publisher,
+    url,
+    licence,
+    lastChecked,
+    checkFrequency
+  },
+  "stats": *[_type == "statDataPoint" && market == $market && defined(slug.current) && status in ["published", "superseded"]] | order(publishedAt desc, title asc) {
+    _id,
+    _updatedAt,
+    title,
+    "slug": slug.current,
+    value,
+    unit,
+    unitLabel,
+    numericValue,
+    statement,
+    explanation,
+    periodLabel,
+    periodStart,
+    periodEnd,
+    geographyType,
+    geographyName,
+    "category": category->{ title, "slug": slug.current },
+    "source": source->{ _id, name, publisher, url, licence },
+    sourceTitle,
+    sourceDate,
+    sourceDatePrecision,
+    sourceUrl,
+    sourceLocation,
+    sourceQuote,
+    isOwnCalculation,
+    methodNote,
+    lastVerified,
+    chartType,
+    chartSeries[] { label, value, display, highlight },
+    status,
+    publishedAt,
+    changeNote,
+    "supersededBy": supersededBy->{ title, "slug": slug.current, value, periodLabel },
+    "supersedes": *[_type == "statDataPoint" && status == "superseded" && supersededBy._ref == ^._id] { title, "slug": slug.current, value, periodLabel },
+    ${statSeoProjection}
+  }
+}`);
+
+// ---- Short-Term Letting Law Tracker (/short-term-letting-law-tracker) ----
+// One query for every tracker page, feed, graphic and the sitemap. Only
+// published documents come back, and of the applications only those a
+// person approved or the weekly job auto-published ("provisional"):
+// "needs review" and "excluded" records never leave Sanity. The
+// description is the reviewer's override where one was written.
+export const TRACKER_DATA_QUERY = defineQuery(`{
+  "hub": *[_type == "trackerHub" && _id == "trackerHub-" + $market][0] {
+    _updatedAt,
+    title,
+    intro,
+    statusItems[] { label, value, detail, sourceName, sourceUrl, asOf, confirmed },
+    relatedLinks[] { label, href, description },
+    faqs[] { question, answer },
+    countStartDate,
+    countStartLabel,
+    countStartSourceUrl,
+    minDecidedForRates,
+    minForCountyPage,
+    methodology,
+    knownGaps,
+    correctionPolicy,
+    correctionsEmail,
+    "seo": {
+      "title": coalesce(seoTitle, title, ""),
+      "description": coalesce(seoDescription, intro, ""),
+      "image": seoImage,
+      "noIndex": noIndex
+    }
+  },
+  "state": *[_type == "trackerState" && _id == "trackerState-" + $market][0] {
+    updatedAt,
+    dataAsOf,
+    coverage[] { authority, county, latestReceived, stale }
+  },
+  "milestones": *[_type == "trackerMilestone" && market == $market && defined(date) && defined(title)] | order(date desc) {
+    _id,
+    _updatedAt,
+    title,
+    date,
+    kind,
+    summary,
+    sourceName,
+    sourceUrl,
+    sourceDate,
+    confirmed,
+    unconfirmedNote
+  },
+  "applications": *[_type == "trackerApplication" && market == $market && reviewStatus in ["approved", "auto"] && defined(receivedDate)] | order(receivedDate desc) {
+    _id,
+    _updatedAt,
+    planningRef,
+    planningAuthority,
+    county,
+    area,
+    "description": coalesce(publicDescription, description),
+    applicationType,
+    receivedDate,
+    outcome,
+    decision,
+    decisionDate,
+    status,
+    appealRef,
+    appealDecision,
+    fileUrl,
+    category,
+    reviewStatus,
+    lastUpdated
+  }
+}`);
+
 // ---- Host Resource Hub (/resources) ----
 // An item only resolves when what it points at is published: a draft-only
 // blog post gives a null href and the item is dropped (see lib/resources).

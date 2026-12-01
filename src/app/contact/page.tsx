@@ -16,13 +16,14 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import { Reveal } from "@/components/Reveal";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb, buildOrganizationSchema, ORGANIZATION_ID } from "@/sanity/jsonld";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(
     {
-      title: "Contact Sos Stays | Drogheda, Co. Louth",
+      title: "Contact SOS Stays in Drogheda, County Louth, Ireland",
       description:
         "Contact Sos Stays in Drogheda. Email hello@sosstays.com, WhatsApp +353 89 480 1345, or send the form. Irish company, CRO 746631.",
     },
@@ -68,6 +69,19 @@ export default async function ContactPage() {
   return (
     <>
       <HeroNav links={siteNavLinks} ctaHref="/#stays" ctaLabel="Find your break" sticky />
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            type: "ContactPage",
+            path: "/contact",
+            name: "Contact SOS Stays in Drogheda, County Louth, Ireland",
+            headline: "Contact Us",
+            mainEntityId: ORGANIZATION_ID,
+          }),
+          buildTopLevelBreadcrumb("/contact", "Contact Us"),
+          buildOrganizationSchema(siteSettings),
+        ]}
+      />
       <main className="min-h-screen overflow-x-hidden bg-cream text-near-black">
         {/* HERO + FORM */}
         <div className="grid grid-cols-1 gap-10 px-5 py-10 sm:px-10 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-24 lg:px-[60px]">

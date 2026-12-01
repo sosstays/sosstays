@@ -9,6 +9,8 @@ import { client } from "@/sanity/client";
 import { SITE_SETTINGS_QUERY, FOOTER_QUERY, COUNTRY_SWITCHER_QUERY, HOME_PAGE_QUERY } from "@/sanity/queries";
 import { HomeDock } from "@/components/home/HomeDock";
 import { getDockMenus } from "@/lib/siteDock";
+import { statsHubIsLive } from "@/lib/stats/data";
+import { trackerIsLive } from "@/lib/tracker/data";
 import { HomeBrandBand, type Initiative } from "@/components/home/HomeBrandBand";
 import { getResourceHub } from "@/lib/resources/data";
 import "./globals.css";
@@ -70,6 +72,9 @@ export default async function RootLayout({
       ).filter((column) => column.links.length > 0)
     : null;
   const dockMenus = await getDockMenus(homePage?.dockMenus);
+  // Adds the footer's link to /statistics once the hub has published figures.
+  const statsHubLive = await statsHubIsLive();
+  const trackerLive = await trackerIsLive();
   const resourceHub = await getResourceHub();
   const footerContent = footer
     ? {
@@ -87,7 +92,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FAFAF8] font-sans text-[#1C1C1C]">
         {/* Google Tag Manager */}
-        <Script id="gtm" strategy="beforeInteractive">
+        <Script id="gtm" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -119,6 +124,8 @@ export default async function RootLayout({
         <Footer
           socialLinks={settings?.socialLinks}
           content={footerContent}
+          statsHubLive={statsHubLive}
+          trackerLive={trackerLive}
           ownerLinks={resourceHub ? [{ label: "Host resources", href: "/resources" }] : null}
         />
         {/* After the footer on every page: the big one-row logo and the

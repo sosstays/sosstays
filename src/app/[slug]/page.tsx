@@ -18,6 +18,7 @@ import { StickyBookingBar } from "@/components/StickyBookingBar";
 import { ComparisonBars } from "@/components/ComparisonBars";
 import { MarqueeBanner } from "@/components/MarqueeBanner";
 import { FaqSection } from "@/components/FaqSection";
+import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 import { linkify } from "@/lib/linkify";
 import type { Metadata } from "next";
 
@@ -54,6 +55,8 @@ const stripHtml = (text: string) => text.replace(/<[^>]*>/g, "").replace(/\s+/g,
 // fields exist for this yet, so it's hardcoded here rather than threaded
 // through the shared landingPage schema for one page.
 const RYDER_CUP_2027_SLUG = "ryder-cup-2027-accommodation";
+// The short-term letting rules hub: it links on to the law tracker.
+const STL_RULES_HUB_SLUG = "short-term-letting-register-ireland";
 const RYDER_CUP_SUBHEAD =
   "A whole house near Adare — plus a local Irish concierge to plan the rest of your trip.";
 // No bespoke-enquiry page exists yet — falls back to a mailto per the brief.
@@ -937,6 +940,7 @@ export default async function LandingPage({ params }: Props) {
           ctaHref={bookingUrl}
         />
       )}
+      {slug === STL_RULES_HUB_SLUG && <TrackerPromo />}
     </main>
   );
 }

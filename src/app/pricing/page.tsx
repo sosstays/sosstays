@@ -11,6 +11,7 @@ import { PricingExplainer } from "@/components/pricing/PricingExplainer";
 import { OnboardingTimeline } from "@/components/pricing/OnboardingTimeline";
 import { StrVsLongTermTable } from "@/components/pricing/StrVsLongTermTable";
 import { FaqSection } from "@/components/FaqSection";
+import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
 import { PRICING_FAQS } from "@/lib/pricingFaqs";
 
 export const revalidate = 60;
@@ -66,6 +67,7 @@ export default async function PricingPage() {
       <PricingExplainer counties={counties} />
       <OnboardingTimeline />
       <StrVsLongTermTable region="roi" />
+      <StatsHubPromo />
       <FaqSection
         eyebrow="Questions"
         heading="Pricing questions, answered"

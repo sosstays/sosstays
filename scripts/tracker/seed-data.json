@@ -1,0 +1,179 @@
+{
+  "_readme": "Seed text for the Short-Term Letting Law Tracker. Imported as DRAFTS by scripts/tracker/seed-import.mjs. Every date and status was read in the named official source on 2026-12-01. Check each against its link before publishing. reviewNotes are internal.",
+  "market": "ie",
+  "hub": {
+    "title": "Short-Term Letting Law Tracker",
+    "intro": "Where Ireland's short-term letting rules stand, with the date and source of every change, and a weekly count of planning applications for short-term letting drawn from public planning data. This is general information, not legal advice: check with your council or a planning professional about your own property.",
+    "seoTitle": "Short-Term Letting Law Tracker Ireland | Sos Stays",
+    "seoDescription": "Where Ireland's short-term letting law stands today: register dates, deadlines, legal milestones and a weekly tracker of planning applications, all sourced.",
+    "countStartDate": "2026-09-29",
+    "countStartLabel": "the day the short-term letting retention regulations (S.I. No. 500 of 2026) were made",
+    "countStartSourceUrl": "https://www.irishstatutebook.ie/eli/2026/si/500/made/en/html",
+    "minDecidedForRates": 30,
+    "minForCountyPage": 5,
+    "correctionsEmail": "info@sosstays.com",
+    "statusItems": [
+      {
+        "label": "Register",
+        "value": "Opens Wednesday, 2 December 2026",
+        "detail": "Hosts register short-term lets with Fáilte Ireland. The fee is €25.00 a year for each unit.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html",
+        "asOf": "2026-12-01",
+        "confirmed": true
+      },
+      {
+        "label": "Deadline for existing hosts",
+        "value": "1 February 2027",
+        "detail": "Existing operational properties must be registered by this date. From 2 February 2027 every listing must show a registration number.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+        "asOf": "2026-12-01",
+        "confirmed": true
+      },
+      {
+        "label": "Planning deadline in areas under 20,000 people",
+        "value": "23 October 2028",
+        "detail": "Hosts in population centres of less than 20,000 people have until this date to become planning compliant. They must still register.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html",
+        "asOf": "2026-12-01",
+        "confirmed": true
+      },
+      {
+        "label": "The Act",
+        "value": "Short-Term Letting and Tourism Act 2026 (No. 40 of 2026)",
+        "detail": "Listed by the Irish Statute Book as Act No. 40 of 2026, with the text not yet available. The Department gives two different dates for its signing (29 November and 1 December 2026), so the date is not confirmed.",
+        "sourceName": "Irish Statute Book",
+        "sourceUrl": "https://www.irishstatutebook.ie/eli/2026/acts.html",
+        "asOf": "2026-12-01",
+        "confirmed": false
+      },
+      {
+        "label": "Retention route for existing short-term lets",
+        "value": "In place since S.I. No. 500 of 2026",
+        "detail": "The regulations, made on 29 September 2026, add Form No. 24: a planning application solely for the retention of a change of use to short-term letting.",
+        "sourceName": "Irish Statute Book",
+        "sourceUrl": "https://www.irishstatutebook.ie/eli/2026/si/500/made/en/html",
+        "asOf": "2026-12-01",
+        "confirmed": true
+      }
+    ],
+    "relatedLinks": [
+      { "label": "Short-term letting rules in Ireland", "href": "/short-term-letting-register-ireland", "description": "Our rules hub for hosts." },
+      { "label": "The register: a host's guide", "href": "/blog/irelands-short-term-letting-register-hosts-guide-2026", "description": "What to have ready and how registration works." },
+      { "label": "Do you need planning permission?", "href": "/blog/do-i-need-planning-permission-to-airbnb-my-house-in-ireland", "description": "The planning rules in plain words." }
+    ],
+    "faqs": [
+      {
+        "question": "Are these official planning statistics?",
+        "answer": "No. The counts are a Sos Stays calculation. We search the descriptions of planning applications in the Department of Housing's public dataset for short-term letting wording and count the matches. Applications worded differently are missed, so the true number is likely to be higher."
+      },
+      {
+        "question": "Why is my county missing or marked as not current?",
+        "answer": "A county only gets its own page once it has enough matched applications to say something useful. Some planning authorities also update the national dataset late; where an authority's records are not current we say so and leave it out of rates."
+      },
+      {
+        "question": "Does the tracker include Section 5 declarations?",
+        "answer": "No. Declarations on exempted development are not planning applications and are not in the national dataset. They are held on each planning authority's own register."
+      }
+    ],
+    "methodology": [
+      "The planning figures come from National Planning Applications, a dataset published by the Department of Housing, Local Government and Heritage under a Creative Commons Attribution 4.0 licence and updated weekly. It gathers the planning registers of all 31 planning authorities.",
+      "Once a week we search the development descriptions for short-term letting wording, such as \"short-term letting\", \"short term let\" and \"Airbnb\", together with a change of use or a retention. An application is counted straight away only when the wording is unambiguous. Looser wording, such as \"holiday home\" or \"self-catering\", is checked by a person first and is left out of every count until it is approved.",
+      "We leave out applications to build new holiday units, applications that change a property away from short-term letting, and applications that only mention short-term letting to rule it out, unless a reviewer decides otherwise.",
+      "Figures marked \"provisional\" were matched automatically and have not yet been checked by a person. Every count shows the date it was calculated and the date from which applications are counted.",
+      "We do not collect, store or publish the names or addresses of applicants. Each record links to the planning authority's own public file.",
+      "Legal dates and statuses on the tracker are taken from official sources: the Irish Statute Book, the Houses of the Oireachtas, and the Departments of Housing and of Enterprise. Where a date is reported but not confirmed, or official sources disagree, we say so."
+    ],
+    "knownGaps": [
+      "Keyword matching misses applications that describe a short-term let in other words, and can pick up applications that are not really about short-term letting. The counts are a guide to activity, not a census.",
+      "The retention applications created by S.I. No. 500 of 2026 (Form No. 24) are ordinary planning applications and are in the dataset, but nothing in the data marks which form was used. We count retention applications that mention short-term letting; we cannot say which of them used Form No. 24.",
+      "Declarations on exempted development are not in the dataset. Nor are the notifications homeowners make for home-sharing.",
+      "Some planning authorities update the national dataset late. Authorities whose records are not current are listed on the planning applications page and are left out of rates.",
+      "Decisions are recorded by each authority in its own words. We group them into granted, refused, withdrawn, invalid and pending, and show the original wording on each record."
+    ],
+    "correctionPolicy": [
+      "If a record is wrongly included or wrongly described, tell us and we will check it against the planning authority's file. Records we remove stay removed.",
+      "If we change how applications are matched or counted, we say so here with the date, because it changes the figures.",
+      "To report an error, email info@sosstays.com with the planning reference and the page link."
+    ]
+  },
+  "milestones": [
+    {
+      "key": "si-130-2026", "date": "2026-04-04", "kind": "regulation", "confirmed": true,
+      "title": "Short-term letting planning rules extended nationwide (S.I. No. 130 of 2026)",
+      "summary": "The Planning and Development (Short Term Letting - Planning and Development Act 2000) (Amendment) Regulations 2026 were made. They remove the rent pressure zone references from the planning exemptions, so the rules apply across the country.",
+      "sourceName": "Irish Statute Book", "sourceUrl": "https://www.irishstatutebook.ie/eli/2026/si/130/made/en/html",
+      "reviewNotes": "Made 4 April 2026; Iris Oifigiúil notice 10 April 2026. Revokes S.I. No. 72 of 2026, which is not on the Statute Book site. Our planning guide says the rules have applied 'since 1 March 2026': not confirmed from this source."
+    },
+    {
+      "key": "register-announced", "date": "2026-05-13", "kind": "register", "confirmed": true,
+      "title": "Government announces the register will take effect from December 2026",
+      "summary": "The Government announced that the Short-Term Let Register would come into effect in December 2026.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/press-releases/short-term-let-register-to-come-into-effect-from-december-2026/",
+      "reviewNotes": "Published 13 May 2026, last updated 6 August 2026. It gave 1 December 2026 as the opening date and 31 December 2026 as the deadline; both were later changed."
+    },
+    {
+      "key": "si-500-2026", "date": "2026-09-29", "kind": "regulation", "confirmed": true,
+      "title": "Retention route created for existing short-term lets (S.I. No. 500 of 2026)",
+      "summary": "The Planning and Development (Short Term Letting - Planning and Development Act 2000) (Change of Use) Regulations 2026 were made. They add Form No. 24, a planning application solely for the retention of a change of use to short-term letting.",
+      "sourceName": "Irish Statute Book", "sourceUrl": "https://www.irishstatutebook.ie/eli/2026/si/500/made/en/html",
+      "reviewNotes": "Made 29 September 2026; Iris Oifigiúil notice 2 October 2026. Check the commencement article for the date it came into operation."
+    },
+    {
+      "key": "bill-published", "date": "2026-10-06", "kind": "legislation", "confirmed": true,
+      "title": "Short Term Letting and Tourism Bill published",
+      "summary": "The Government published the Short Term Letting and Tourism Bill.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/october/20261006.html",
+      "reviewNotes": "The Oireachtas records the Bill (No. 101 of 2026) at Dáil first stage on 23 October 2026."
+    },
+    {
+      "key": "nps-approved", "date": "2026-11-03", "kind": "planning", "confirmed": true,
+      "title": "Government approves the National Planning Statement on Short-Term Letting",
+      "summary": "The Statement sets a general presumption against planning permission for short-term letting of homes in cities and towns with a population above 20,000, and a presumption in favour where a property has been let short-term continuously for at least 7 years, subject to conditions.",
+      "sourceName": "Department of Housing, Local Government and Heritage", "sourceUrl": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/press-releases/government-approves-national-planning-statement-on-short-term-letting/",
+      "reviewNotes": "Press release published 3 November 2026. Statement PDF: https://assets.gov.ie/static/documents/1452053a/National_Planning_Statement_Short-Term_Letting_2026.pdf. One source gives the Statement's issue date as 4 November 2026. Our planning guide still calls the Statement a draft."
+    },
+    {
+      "key": "bill-passed-seanad", "date": "2026-11-18", "kind": "legislation", "confirmed": true,
+      "title": "Bill completes its Seanad stages",
+      "summary": "The Short-Term Letting and Tourism Bill 2026 (Bill No. 101 of 2026) completed Report and Fifth stages in the Seanad and returned to the Dáil with amendments.",
+      "sourceName": "Houses of the Oireachtas", "sourceUrl": "https://www.oireachtas.ie/en/bills/bill/2026/101/",
+      "reviewNotes": "From the Oireachtas API on 2026-12-01. A version 'as passed by both Houses' is dated 25 November 2026."
+    },
+    {
+      "key": "register-date-confirmed", "date": "2026-11-27", "kind": "register", "confirmed": true,
+      "title": "Opening date of the register confirmed as 2 December 2026",
+      "summary": "The Department confirmed that registration opens on Wednesday, 2 December 2026, for stays of up to 21 consecutive nights.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html"
+    },
+    {
+      "key": "act-signed", "date": "2026-11-29", "kind": "legislation", "confirmed": false,
+      "unconfirmedNote": "The Department's guidance page says the Act was signed on 29 November 2026; its press release of 27 November says enactment on 1 December 2026. The Statute Book lists the Act but not yet its text.",
+      "title": "Short-Term Letting and Tourism Act 2026 signed into law",
+      "summary": "The Bill became the Short-Term Letting and Tourism Act 2026, listed as Act No. 40 of 2026.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "reviewNotes": "Confirm the signing date on president.ie or the Statute Book once the Act's text is published, then switch 'Confirmed' on. No commencement order found as of 2026-12-01."
+    },
+    {
+      "key": "register-opens", "date": "2026-12-02", "kind": "register", "confirmed": true,
+      "title": "Short-Term Letting Register opens",
+      "summary": "Hosts can register short-term lets with Fáilte Ireland from this date.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html",
+      "reviewNotes": "Announced date. Confirm the register did open before publishing."
+    },
+    {
+      "key": "deadline-existing", "date": "2027-02-01", "kind": "deadline", "confirmed": true,
+      "title": "Deadline for existing short-term lets to register",
+      "summary": "Existing operational properties must be registered by this date. From 2 February 2027 all listings must have a registration number.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/"
+    },
+    {
+      "key": "deadline-planning-small-areas", "date": "2028-10-23", "kind": "deadline", "confirmed": true,
+      "title": "Planning compliance deadline in areas under 20,000 people",
+      "summary": "Hosts in population centres of less than 20,000 people have until this date to become planning compliant.",
+      "sourceName": "Department of Enterprise, Tourism and Employment", "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html"
+    }
+  ]
+}

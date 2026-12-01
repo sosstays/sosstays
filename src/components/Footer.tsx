@@ -108,6 +108,25 @@ function FooterAnchor({ link, className }: { link: FooterLink; className?: strin
   );
 }
 
+const STATS_LINK: FooterLink = { label: "Short-let statistics", href: "/statistics" };
+
+// The statistics hub and the law tracker get their footer links from code
+// rather than from the Sanity footer document, so each appears by itself
+// the moment its section is live and never before. A link joins the owners' column (the one
+// that links to /landlords or /pricing), unless an editor has already added
+// a /statistics link somewhere in the footer.
+const TRACKER_LINK: FooterLink = { label: "Short-term letting law tracker", href: "/short-term-letting-law-tracker" };
+
+function withCodeLink(extra: FooterLink, live: boolean) {
+  return (column: { title: string; links: FooterLink[] }, _index: number, all: { title: string; links: FooterLink[] }[]) => {
+    if (!live || all.some((c) => c.links.some((link) => link.href === extra.href))) return column;
+    // The owners' column is found by its first link, which a code-added
+    // link never is, so a second code link lands in the same column.
+    const owners = all.find((c) => c.links.some((link) => link.href === "/landlords" || link.href === "/pricing")) ?? all[all.length - 1];
+    return column.title === owners.title ? { ...column, links: [...column.links, extra] } : column;
+  };
+}
+
 // The one footer used on every page, in two stacked bands:
 //
 //   Primary (cream)       — page-link columns, then one quiet line of
@@ -121,10 +140,16 @@ function FooterAnchor({ link, className }: { link: FooterLink; className?: strin
 export function Footer({
   socialLinks,
   content,
+  statsHubLive = false,
+  trackerLive = false,
   ownerLinks,
 }: {
   socialLinks?: SocialLink[] | null;
   content?: FooterContent | null;
+  /** True once /statistics has published figures (see lib/stats/data.ts). */
+  statsHubLive?: boolean;
+  /** True once the Short-Term Letting Law Tracker hub is published. */
+  trackerLive?: boolean;
   /** Extra links for the owners' column (the one that links to /landlords),
    *  e.g. the Host Resource Hub once it is published. Skipped if a column
    *  already links there. */
@@ -147,7 +172,9 @@ export function Footer({
       ...column,
       links: (column.links ?? []).filter((link) => !elsewhere.has(link.href)),
     }))
-    .filter((column) => column.links.length > 0);
+    .filter((column) => column.links.length > 0)
+    .map(withCodeLink(STATS_LINK, statsHubLive))
+    .map(withCodeLink(TRACKER_LINK, trackerLive));
 
   const listed = new Set(columns.flatMap((column) => column.links.map((link) => link.href)));
   const extraOwnerLinks = (ownerLinks ?? []).filter((link) => !listed.has(link.href));

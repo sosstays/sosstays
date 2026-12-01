@@ -8,6 +8,8 @@ import { Reveal } from "@/components/Reveal";
 import { ShopClient, type ShopProduct } from "@/components/shop/ShopClient";
 import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb, buildItemListSchema } from "@/sanity/jsonld";
+import { SITE_URL } from "@/sanity/metadata";
 
 export const revalidate = 60;
 
@@ -15,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await client.fetch(SHOP_PAGE_QUERY);
   return buildMetadata(
     {
-      title: page?.seo?.title || "Shop | Sos Stays",
+      title: page?.seo?.title || "Gift Vouchers, Local Experiences & Welcome Treats | Sos Shop",
       description:
         page?.seo?.description ||
         "eVouchers for local experiences and real things placed in the house before you arrive — from the team at Sos Stays.",
@@ -71,6 +73,24 @@ export default async function ShopPage() {
 
   return (
     <main className="overflow-x-hidden bg-cream text-near-black">
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: "/shop",
+            name: "Shop",
+            headline: "Shop",
+            description:
+              "eVouchers for local experiences and real things placed in the house before you arrive — from the team at Sos Stays.",
+            mainEntityId: `${SITE_URL}/shop#itemlist`,
+          }),
+          buildTopLevelBreadcrumb("/shop", "Shop"),
+          buildItemListSchema({
+            path: "/shop",
+            name: "Sos Stays Shop",
+            items: (products as { name: string }[]).map((p) => ({ name: p.name, url: `${SITE_URL}/shop` })),
+          }),
+        ]}
+      />
       <HeroNav links={siteNavLinks} ctaHref="/shop" ctaLabel="Shop" sticky />
 
       {/* HERO */}

@@ -18,6 +18,7 @@ import {
   type Partner,
 } from "@/lib/partnersData";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb } from "@/sanity/jsonld";
 
 export const revalidate = 60;
 
@@ -25,10 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await client.fetch(PARTNERS_PAGE_QUERY);
   return buildMetadata(
     {
-      title: page?.seo?.title || "Partner With Sos Stays | Irish Hospitality & Local Business Partners",
+      title: page?.seo?.title || "Irish Hospitality Partners & Local Business Directory | Partner With Us",
       description:
         page?.seo?.description ||
-        "Sos Stays partners with cleaners, photographers, tour operators, food producers and hospitality businesses across Ireland. See who we work with, or apply to join.",
+        "Partner with Sos Stays to reach guests and landlords across Ireland. Explore our directory of local cleaners, photographers, tours, food producers and more.",
       image: page?.seo?.image,
       noIndex: page?.seo?.noIndex,
     },
@@ -48,7 +49,7 @@ type ImageSlot = { src: string; alt: string };
 
 const DEFAULT_HERO_IMAGE: ImageSlot = {
   src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800&q=80",
-  alt: "",
+  alt: "Local business partners working with Sos Stays",
 };
 
 const DEFAULT_TIERS = [
@@ -97,7 +98,7 @@ export default async function PartnersPage() {
   ]);
 
   const heroImage: ImageSlot = data?.heroImage
-    ? { src: urlFor(data.heroImage).width(1800).url(), alt: data.heroImage.alt ?? "" }
+    ? { src: urlFor(data.heroImage).width(1800).url(), alt: data.heroImage.alt || "Local business partners working with Sos Stays" }
     : DEFAULT_HERO_IMAGE;
 
   const tiers = data?.tiers?.length ? data.tiers : DEFAULT_TIERS;
@@ -114,11 +115,17 @@ export default async function PartnersPage() {
   const emptyCategories = getEmptyCategories(partners);
 
   const spotlightImage: ImageSlot = data?.spotlightImage
-    ? { src: urlFor(data.spotlightImage).width(1600).url(), alt: data.spotlightImage.alt ?? "" }
+    ? { src: urlFor(data.spotlightImage).width(1600).url(), alt: data.spotlightImage.alt || "Sos Stays partner spotlight" }
     : DEFAULT_SPOTLIGHT_IMAGE;
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageSchema({ type: "WebPage", path: "/partners", name: "Partner With Sos Stays", description: "Sos Stays partners with cleaners, photographers, tour operators, food producers and hospitality businesses across Ireland.", headline: "Partners" }),
+          buildTopLevelBreadcrumb("/partners", "Partners"),
+        ]}
+      />
       <main className="overflow-x-hidden bg-cream text-near-black">
         {/* HERO */}
         <section id={data?.heroSectionId || "hero"} className="relative flex flex-col overflow-hidden bg-maroon">
