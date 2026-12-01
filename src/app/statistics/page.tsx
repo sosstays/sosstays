@@ -11,6 +11,7 @@ import { HUB_NAME, STATS_PATH, formatDate, formatSourceDate, sourceLabel, statYe
 import { StatTile } from "@/components/stats/StatTile";
 import { StatsTable, type StatsTableRow } from "@/components/stats/StatsTable";
 import { LastUpdated, StatsBreadcrumb } from "@/components/stats/StatsChrome";
+import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 
 export const revalidate = 60;
 
@@ -203,6 +204,8 @@ export default async function StatisticsHubPage() {
             </p>
           </div>
         </section>
+
+        <TrackerPromo />
 
         {faqs.length > 0 && <FaqSection id="faq" heading="Questions about these statistics" items={faqs} />}
       </main>

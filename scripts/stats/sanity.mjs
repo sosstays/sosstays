@@ -12,12 +12,13 @@ export function sanityConfig() {
   return { projectId, dataset, token, base: `https://${projectId}.api.sanity.io/${API_VERSION}/data` };
 }
 
-export async function sanityQuery(query, params = {}) {
+export async function sanityQuery(query, params = {}, { perspective = "published" } = {}) {
   const { base, dataset, token } = sanityConfig();
   const url = new URL(`${base}/query/${dataset}`);
   url.searchParams.set("query", query);
   // Published documents only: the scan must never act on an unreviewed draft.
-  url.searchParams.set("perspective", "published");
+  // (The law tracker's job passes "raw" to see its own drafts too.)
+  url.searchParams.set("perspective", perspective);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(`$${key}`, JSON.stringify(value));
   const res = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!res.ok) throw new Error(`Sanity query failed (${res.status}): ${(await res.text()).slice(0, 300)}`);

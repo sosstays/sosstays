@@ -93,7 +93,7 @@ function Bars({ stat }: { stat: Stat }) {
             <div
               style={{
                 display: "flex",
-                width: Math.max(5, (point.value / max) * 560),
+                width: point.value > 0 ? Math.max(5, (point.value / max) * 560) : 0,
                 height: barHeight,
                 backgroundColor: point.highlight ? BRAND.forest : BRAND.lightSage,
                 borderRadius: 8,
@@ -102,6 +102,37 @@ function Bars({ stat }: { stat: Stat }) {
           </div>
           <div style={{ display: "flex", paddingLeft: 22, fontSize: 23, fontWeight: 600, color: point.highlight ? BRAND.forest : BRAND.ink }}>
             {point.display}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// A trend as columns, oldest to newest: ImageResponse lays out boxes, not
+// lines, so the weekly series is drawn as bars of the same values.
+function Columns({ stat }: { stat: Stat }) {
+  const points = validSeries(stat).slice(-26);
+  const max = Math.max(...points.map((p) => p.value), 0) || 1;
+  const labelEvery = Math.ceil(points.length / 7);
+  return (
+    <div style={{ display: "flex", flexGrow: 1, alignItems: "flex-end", justifyContent: "space-between", padding: "20px 10px 0" }}>
+      {points.map((point, i) => (
+        <div key={point.label + i} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: Math.floor(1000 / points.length) }}>
+          <div style={{ display: "flex", fontSize: 17, fontWeight: 600, height: 24, color: BRAND.ink }}>
+            {points.length <= 13 || point.highlight ? point.display : ""}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              width: "72%",
+              height: point.value > 0 ? Math.max(4, (point.value / max) * 230) : 0,
+              backgroundColor: point.highlight ? BRAND.forest : BRAND.lightSage,
+              borderRadius: 5,
+            }}
+          />
+          <div style={{ display: "flex", justifyContent: "center", fontSize: 15, height: 22, marginTop: 6, color: BRAND.muted, whiteSpace: "nowrap" }}>
+            {i % labelEvery === 0 ? clip(point.label, 8) : ""}
           </div>
         </div>
       ))}
@@ -126,8 +157,6 @@ function BigNumber({ stat }: { stat: Stat }) {
 
 export function statCardElement(stat: Stat): ReactElement {
   const type = effectiveChartType(stat);
-  // ImageResponse has no line drawing worth trusting for a trend, so a
-  // trend's points are shown as bars in the PNG; the values are identical.
   const hasSeries = type === "bar" || type === "comparison" || type === "trend";
   const titleLines = wrapText(stat.title, hasSeries ? 46 : 64, 2);
   return (
@@ -148,7 +177,7 @@ export function statCardElement(stat: Stat): ReactElement {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, flexShrink: 1, flexBasis: 0 }}>
           <div style={{ display: "flex", fontSize: 20, fontWeight: 600, letterSpacing: 2.4, color: BRAND.forest }}>
-            {(stat.category?.title ?? "Statistic").toUpperCase()}
+            {[stat.category?.title ?? "Statistic", stat.graphic?.badge].filter(Boolean).join(" · ").toUpperCase()}
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 12 }}>
             {titleLines.map((line) => (
@@ -168,11 +197,11 @@ export function statCardElement(stat: Stat): ReactElement {
         ) : null}
       </div>
 
-      {type === "donut" ? <Donut stat={stat} /> : hasSeries ? <Bars stat={stat} /> : <BigNumber stat={stat} />}
+      {type === "donut" ? <Donut stat={stat} /> : type === "trend" ? <Columns stat={stat} /> : hasSeries ? <Bars stat={stat} /> : <BigNumber stat={stat} />}
 
       <div style={{ display: "flex", flexDirection: "column", borderTop: "2px solid " + BRAND.border, paddingTop: 20 }}>
-        <div style={{ display: "flex", fontSize: 22, fontWeight: 600 }}>{clip("Data: " + sourceLine(stat), 88)}</div>
-        <div style={{ display: "flex", fontSize: 20, color: BRAND.muted, marginTop: 6 }}>{WATERMARK_TEXT}</div>
+        <div style={{ display: "flex", fontSize: 22, fontWeight: 600 }}>{clip(stat.graphic?.dataLine ?? "Data: " + sourceLine(stat), 92)}</div>
+        <div style={{ display: "flex", fontSize: 20, color: BRAND.muted, marginTop: 6 }}>{clip(stat.graphic?.credit ?? WATERMARK_TEXT, 100)}</div>
       </div>
     </div>
   );

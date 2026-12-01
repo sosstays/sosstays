@@ -1300,3 +1300,74 @@ export const STATS_DATA_QUERY = defineQuery(`{
     ${statSeoProjection}
   }
 }`);
+
+// ---- Short-Term Letting Law Tracker (/short-term-letting-law-tracker) ----
+// One query for every tracker page, feed, graphic and the sitemap. Only
+// published documents come back, and of the applications only those a
+// person approved or the weekly job auto-published ("provisional"):
+// "needs review" and "excluded" records never leave Sanity. The
+// description is the reviewer's override where one was written.
+export const TRACKER_DATA_QUERY = defineQuery(`{
+  "hub": *[_type == "trackerHub" && _id == "trackerHub-" + $market][0] {
+    _updatedAt,
+    title,
+    intro,
+    statusItems[] { label, value, detail, sourceName, sourceUrl, asOf, confirmed },
+    relatedLinks[] { label, href, description },
+    faqs[] { question, answer },
+    countStartDate,
+    countStartLabel,
+    countStartSourceUrl,
+    minDecidedForRates,
+    minForCountyPage,
+    methodology,
+    knownGaps,
+    correctionPolicy,
+    correctionsEmail,
+    "seo": {
+      "title": coalesce(seoTitle, title, ""),
+      "description": coalesce(seoDescription, intro, ""),
+      "image": seoImage,
+      "noIndex": noIndex
+    }
+  },
+  "state": *[_type == "trackerState" && _id == "trackerState-" + $market][0] {
+    updatedAt,
+    dataAsOf,
+    coverage[] { authority, county, latestReceived, stale }
+  },
+  "milestones": *[_type == "trackerMilestone" && market == $market && defined(date) && defined(title)] | order(date desc) {
+    _id,
+    _updatedAt,
+    title,
+    date,
+    kind,
+    summary,
+    sourceName,
+    sourceUrl,
+    sourceDate,
+    confirmed,
+    unconfirmedNote
+  },
+  "applications": *[_type == "trackerApplication" && market == $market && reviewStatus in ["approved", "auto"] && defined(receivedDate)] | order(receivedDate desc) {
+    _id,
+    _updatedAt,
+    planningRef,
+    planningAuthority,
+    county,
+    area,
+    "description": coalesce(publicDescription, description),
+    applicationType,
+    receivedDate,
+    outcome,
+    decision,
+    decisionDate,
+    status,
+    appealRef,
+    appealDecision,
+    fileUrl,
+    category,
+    reviewStatus,
+    lastUpdated
+  }
+}`);

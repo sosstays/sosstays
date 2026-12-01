@@ -32,6 +32,12 @@ export async function POST(req: NextRequest) {
   revalidatePath("/statistics/[slug]/image.png", "page");
   revalidatePath("/statistics/[slug]/image.svg", "page");
   revalidatePath("/embed/stat/[slug]", "page");
+  // The law tracker's feeds, chart downloads and embeds (Route Handlers).
+  revalidatePath("/short-term-letting-law-tracker/planning-applications.csv");
+  revalidatePath("/short-term-letting-law-tracker/planning-applications.json");
+  revalidatePath("/short-term-letting-law-tracker/graphics/[id]/image.png", "page");
+  revalidatePath("/short-term-letting-law-tracker/graphics/[id]/image.svg", "page");
+  revalidatePath("/embed/tracker/[id]", "page");
 
   return NextResponse.json({ revalidated: true, type: body?._type ?? null, slug: body?.slug ?? null });
 }
