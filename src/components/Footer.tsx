@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { SocialIcons } from "@/components/SocialIcons";
 import { MARKET } from "@/lib/market";
-import { LEGAL_NAME, CRO_NUMBER, DEFAULT_PHONE } from "@/lib/businessFacts";
 
 type SocialLink = {
   platform:
@@ -208,15 +207,14 @@ export function Footer({
 
   // Contact details as real text on every page (not only in images or the
   // contact form), so search engines and AI tools can read them. Values come
-  // from site settings; Ireland falls back to the known phone and address.
+  // from site settings (Sanity), so editors change them in one place.
   const a = contact?.address;
   const country = a?.addressCountry ? COUNTRY_NAMES[a.addressCountry.toUpperCase()] ?? a.addressCountry : null;
   const addressLine = [a?.streetAddress, a?.addressLocality, a?.addressRegion, country]
     .filter((part): part is string => Boolean(part && part.trim()))
     .join(", ");
-  const telephone = contact?.telephone?.trim() || (isDefaultMarket ? DEFAULT_PHONE : "");
+  const telephone = contact?.telephone?.trim() || "";
   const email = contact?.email?.trim() || "";
-  const showLegal = isDefaultMarket;
 
   return (
     <footer className="font-sans">
@@ -275,7 +273,7 @@ export function Footer({
               <Link href="/" aria-label="Sos Stays home" className="inline-flex items-center">
                 <Logo className="h-10 w-auto text-cream" />
               </Link>
-              {tagline && <p className="mt-3 text-sm text-light-sage">{tagline}</p>}
+              {tagline && <p className="mt-3 text-sm whitespace-pre-line text-light-sage">{tagline}</p>}
             </div>
             <SocialIcons
               links={socialLinks}
@@ -285,14 +283,8 @@ export function Footer({
 
           <div className="mt-8 flex flex-col gap-4 border-t border-cream/15 pt-6 text-xs text-cream/70 md:flex-row md:items-start md:justify-between md:gap-10">
             <div className="max-w-xl">
-              {(showLegal || addressLine || telephone || email) && (
+              {(addressLine || telephone || email) && (
                 <address className="mb-4 space-y-1 not-italic leading-relaxed">
-                  {showLegal && (
-                    <p>
-                      Sos Stays is the trading name of {LEGAL_NAME}, a short-term let management company registered in
-                      Ireland (CRO {CRO_NUMBER}).
-                    </p>
-                  )}
                   {addressLine && <p>{addressLine}</p>}
                   {(telephone || email) && (
                     <p>
