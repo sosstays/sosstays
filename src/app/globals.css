@@ -481,3 +481,14 @@ body {
 .shop-carousel-track::-webkit-scrollbar {
   display: none;
 }
+
+/* Host Resource Hub (/resources) — stage reorder. The page is rendered in
+   full in its default order; choosing a stage only changes the visual order
+   of blocks via these two rules (each block carries its position for either
+   stage as --o-r / --o-h). See components/resources/Stage.tsx. */
+[data-stage="researching"] .sos-stage-item {
+  order: var(--o-r, 0);
+}
+[data-stage="hosting"] .sos-stage-item {
+  order: var(--o-h, 0);
+}

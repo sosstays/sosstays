@@ -4,6 +4,8 @@ import { SITEMAP_QUERY, SITEMAP_SINGLETONS_QUERY } from "@/sanity/queries";
 import { normalizeLandlordSlug } from "@/sanity/jsonld";
 import { MARKET, SITE_URL, SITE_NOINDEX, isIndexable } from "@/lib/market";
 import { getPricingCounties } from "@/lib/fetchPricingCounties";
+import { getResourceHub } from "@/lib/resources/data";
+import { GUIDE_PATHS } from "@/lib/resources/order";
 
 // Without this the sitemap is generated once at build time and never
 // again, so posts published since the last deploy are missing from it.
@@ -39,11 +41,36 @@ const SINGLETON_META: Record<string, { changeFrequency: MetadataRoute.Sitemap[nu
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (SITE_NOINDEX) return [];
 
-  const [entries, singletons, counties] = await Promise.all([
+  const [entries, singletons, counties, resourceHub] = await Promise.all([
     client.fetch(SITEMAP_QUERY),
     client.fetch(SITEMAP_SINGLETONS_QUERY),
     MARKET === "ie" ? getPricingCounties() : Promise.resolve([]),
+    getResourceHub(),
   ]);
+
+  // Host Resource Hub: the hub, its two guide pages and one page per
+  // section. Listed only once the hub is published. /resources?stage=… is
+  // the same page reordered, so it is never listed.
+  const resourceRoutes: MetadataRoute.Sitemap =
+    resourceHub && isIndexable(resourceHub.noIndex)
+      ? [
+          { url: `${SITE_URL}/resources`, lastModified: resourceHub.updatedAt ?? undefined, changeFrequency: "weekly" as const, priority: 0.8 },
+          ...Object.values(GUIDE_PATHS).map((path) => ({
+            url: `${SITE_URL}${path}`,
+            lastModified: resourceHub.updatedAt ?? undefined,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          })),
+          ...resourceHub.sections
+            .filter((section) => isIndexable(section.noIndex ?? resourceHub.noIndex))
+            .map((section) => ({
+              url: `${SITE_URL}/resources/${section.slug}`,
+              lastModified: section.updatedAt ?? undefined,
+              changeFrequency: "weekly" as const,
+              priority: 0.7,
+            })),
+        ]
+      : [];
 
   // County pricing pages. Only counties with real market data are listed;
   // the "expanding" ones share a generic template and stay out of the
@@ -86,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // The static route list is Ireland's; India only lists real, indexable docs.
-  const allRoutes = [...(MARKET === "ie" ? STATIC_ROUTES : []), ...singletonRoutes, ...countyRoutes, ...dynamicRoutes];
+  const allRoutes = [...(MARKET === "ie" ? STATIC_ROUTES : []), ...singletonRoutes, ...countyRoutes, ...resourceRoutes, ...dynamicRoutes];
 
   // Defensive de-dup: keeps the first (highest-priority) entry for any URL
   // that ends up listed twice, e.g. a static route also present in a

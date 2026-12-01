@@ -20,6 +20,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
+import { getPostHubSection } from "@/lib/resources/data";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -53,6 +54,8 @@ export default async function BlogPostPage({ params }: Props) {
     getGuestSiteNavLinks(),
   ]);
   if (!post) notFound();
+  // Set when the Host Resource Hub lists this post in one of its sections.
+  const hubSection = await getPostHubSection(post._id, slug);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
@@ -162,6 +165,23 @@ export default async function BlogPostPage({ params }: Props) {
             <article className="max-w-none">
               <PortableText value={post.body} components={createBlogBodyComponents(post.body)} />
             </article>
+
+            {hubSection && (
+              <p className="mt-10 rounded-lg bg-light-forest-green px-5 py-4 text-sm leading-relaxed text-near-black/80">
+                Part of the{" "}
+                <Link href="/resources" className="font-semibold text-forest-green underline underline-offset-2">
+                  Host Resource Hub
+                </Link>
+                . More like this in{" "}
+                <Link
+                  href={`/resources/${hubSection.slug}`}
+                  className="font-semibold text-forest-green underline underline-offset-2"
+                >
+                  {hubSection.title} resources for hosts
+                </Link>
+                .
+              </p>
+            )}
 
             {/* AUTHOR BYLINE */}
             <div className="mt-14 flex items-center gap-3.5 border-t border-sage-grey/30 pt-7">

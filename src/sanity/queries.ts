@@ -1215,3 +1215,86 @@ export const PROPERTY_REVIEWS_QUERY = defineQuery(`
     sourceUrl
   }
 `);
+
+// ---- Host Resource Hub (/resources) ----
+// An item only resolves when what it points at is published: a draft-only
+// blog post gives a null href and the item is dropped (see lib/resources).
+const resourceItemProjection = `
+  "id": _id,
+  "title": coalesce(title, post->title),
+  "href": select(
+    linkType == "post" => "/blog/" + post->slug.current,
+    linkType == "page" => path,
+    linkType == "external" => url
+  ),
+  "external": linkType == "external",
+  source,
+  "postSlug": post->slug.current,
+  whyRead,
+  stage,
+  format,
+  "featured": featured == true,
+  lastChecked
+`;
+
+const resourceStageProjection = `
+  buttonLabel,
+  "sectionOrder": sectionOrder[]->slug.current,
+  leadHeading,
+  leadText,
+  "featuredItems": featuredItems[]->{ ${resourceItemProjection} },
+  cta,
+  guideTitle,
+  guideIntro,
+  guideSeoTitle,
+  guideSeoDescription
+`;
+
+export const RESOURCE_HUB_QUERY = defineQuery(`
+  *[_type == "resourceHub" && _id == "resourceHub-" + $market][0] {
+    title,
+    intro,
+    stageQuestion,
+    showAllLabel,
+    "sections": sections[]->{
+      "id": _id,
+      "slug": slug.current,
+      title,
+      intro,
+      icon,
+      "rulesContent": rulesContent == true,
+      "items": items[]->{ ${resourceItemProjection} },
+      nextStep,
+      softLink,
+      seoTitle,
+      seoDescription,
+      seoImage,
+      noIndex,
+      "updatedAt": _updatedAt
+    },
+    keyDates[] { date, label, sourceName, sourceUrl },
+    keyDatesLastChecked,
+    formHeading,
+    formIntro,
+    faqs[] { question, answer },
+    researching { ${resourceStageProjection} },
+    hosting { ${resourceStageProjection} },
+    seoTitle,
+    seoDescription,
+    seoImage,
+    noIndex,
+    "updatedAt": _updatedAt
+  }
+`);
+
+// Which hub section (if any) lists this blog post, for the "Part of the
+// Host Resource Hub" link on the post. Only sections the published hub
+// actually shows count.
+export const RESOURCE_BACKLINK_QUERY = defineQuery(`
+  *[_type == "resourceSection" && market == $market
+    && _id in *[_type == "resourceHub" && _id == "resourceHub-" + $market][0].sections[]._ref
+    && count(items[@->post._ref == $postId]) > 0][0] {
+    title,
+    "slug": slug.current
+  }
+`);

@@ -575,6 +575,47 @@ export function buildServiceSchema(page: LandlordPageForSchema, settings?: SiteS
   };
 }
 
+// ---- CollectionPage + ItemList (Host Resource Hub) ----
+// One node per hub page: the page itself as a CollectionPage whose
+// mainEntity is the ordered list of what it links to. Only real, visible
+// links are passed in, in the order they appear on the page.
+
+export function buildCollectionPageSchema(page: {
+  name: string;
+  description: string;
+  url: string;
+  dateModified?: string | null;
+  /** The hub this page belongs to; omit on the hub itself. */
+  partOf?: { name: string; url: string };
+  items: { name: string; url: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${page.url}#collection`,
+    url: page.url,
+    name: page.name,
+    description: page.description,
+    inLanguage: "en-IE",
+    ...(page.dateModified ? { dateModified: page.dateModified } : {}),
+    isPartOf: page.partOf
+      ? { "@type": "CollectionPage", name: page.partOf.name, url: page.partOf.url }
+      : { "@id": WEBSITE_ID },
+    publisher: organizationRef(),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: page.items.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: page.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
+  };
+}
+
 // ---- BreadcrumbList (shared) ----
 
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
