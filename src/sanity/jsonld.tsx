@@ -604,3 +604,179 @@ export function buildFaqSchema(faqs: { question: string; answer: string }[] | nu
     })),
   };
 }
+
+// ---- Dataset (statistics hub, category and data point pages) ----
+//
+// schema.org/Dataset, following Google's dataset guidelines: name and a
+// description of at least 50 characters, plus creator, publisher,
+// temporalCoverage (ISO 8601 date or start/end interval), spatialCoverage
+// and a distribution of DataDownloads. Everything is read from the same
+// records the page shows; a property with no data behind it is left out.
+
+type DatasetStat = {
+  title: string;
+  slug: string;
+  value: string;
+  unit?: string | null;
+  numericValue?: number | null;
+  statement: string;
+  periodStart?: string | null;
+  periodEnd?: string | null;
+  geographyName: string;
+  geographyType: string;
+  source?: { name: string; publisher?: string | null; url?: string | null; licence?: string | null } | null;
+  sourceTitle: string;
+  sourceDate: string;
+  sourceDatePrecision?: string | null;
+  sourceUrl: string;
+  isOwnCalculation?: boolean | null;
+  publishedAt?: string | null;
+  _updatedAt?: string | null;
+};
+
+const STATS_HUB_URL = `${SITE_URL}/statistics`;
+export const STATS_DATASET_ID = `${STATS_HUB_URL}#dataset`;
+
+const isoDay = (date?: string | null) => (date ? date.slice(0, 10) : undefined);
+
+// One date, or "start/end". Open-ended periods use "start/.." (ISO 8601-1).
+export function temporalCoverageOf(start?: string | null, end?: string | null): string | undefined {
+  const s = isoDay(start);
+  const e = isoDay(end);
+  if (s && e) return s === e ? s : `${s}/${e}`;
+  if (s) return s;
+  if (e) return `../${e}`;
+  return undefined;
+}
+
+function coverageOfAll(stats: DatasetStat[]): string | undefined {
+  const starts = stats.map((s) => isoDay(s.periodStart ?? s.periodEnd)).filter((d): d is string => Boolean(d)).sort();
+  const ends = stats.map((s) => isoDay(s.periodEnd ?? s.periodStart)).filter((d): d is string => Boolean(d)).sort();
+  if (starts.length === 0 || ends.length === 0) return undefined;
+  return temporalCoverageOf(starts[0], ends[ends.length - 1]);
+}
+
+const placeOf = (stat: DatasetStat) => ({
+  "@type": stat.geographyType === "national" ? "Country" : "AdministrativeArea",
+  name: stat.geographyName,
+});
+
+const UNIT_TEXT: Record<string, string> = {
+  percent: "percent",
+  eur: "EUR",
+  "guest-nights": "guest nights",
+  nights: "nights",
+  days: "days",
+  properties: "properties",
+  people: "people",
+  count: "count",
+};
+
+function statDistribution(extra: object[] = []) {
+  return [
+    {
+      "@type": "DataDownload",
+      name: "CSV",
+      encodingFormat: "text/csv",
+      contentUrl: `${SITE_URL}/statistics.csv`,
+    },
+    {
+      "@type": "DataDownload",
+      name: "JSON",
+      encodingFormat: "application/json",
+      contentUrl: `${SITE_URL}/statistics.json`,
+    },
+    ...extra,
+  ];
+}
+
+export function buildStatsHubDatasetSchema(input: {
+  name: string;
+  description: string;
+  stats: DatasetStat[];
+  dateModified?: string | null;
+  url?: string;
+  id?: string;
+}) {
+  const coverage = coverageOfAll(input.stats);
+  const published = input.stats.map((s) => s.publishedAt).filter((d): d is string => Boolean(d)).sort();
+  const isHub = !input.url || input.url === STATS_HUB_URL;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": input.id ?? STATS_DATASET_ID,
+    name: input.name,
+    description: input.description,
+    url: input.url ?? STATS_HUB_URL,
+    inLanguage: "en-IE",
+    isAccessibleForFree: true,
+    keywords: ["short-term rentals", "short-term lets", "Airbnb", "self-catering", "Ireland", "tourism accommodation"],
+    creator: organizationRef(),
+    publisher: organizationRef(),
+    ...(isHub ? {} : { isPartOf: { "@id": STATS_DATASET_ID } }),
+    ...(published.length > 0 ? { datePublished: published[0] } : {}),
+    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+    ...(coverage ? { temporalCoverage: coverage } : {}),
+    spatialCoverage: { "@type": "Country", name: "Ireland" },
+    distribution: statDistribution(),
+    hasPart: input.stats.map((stat) => ({
+      "@type": "Dataset",
+      "@id": `${STATS_HUB_URL}/${stat.slug}#dataset`,
+      name: stat.title,
+      url: `${STATS_HUB_URL}/${stat.slug}`,
+    })),
+  };
+}
+
+export function buildStatDatasetSchema(stat: DatasetStat) {
+  const url = `${STATS_HUB_URL}/${stat.slug}`;
+  const coverage = temporalCoverageOf(stat.periodStart, stat.periodEnd);
+  const sourceOrg = stat.source
+    ? {
+        "@type": "Organization",
+        name: stat.source.publisher || stat.source.name,
+        ...(stat.source.url ? { url: stat.source.url } : {}),
+      }
+    : undefined;
+  // "Undated page" sources have no publication date to assert.
+  const sourceDate = stat.sourceDatePrecision === "accessed" ? undefined : isoDay(stat.sourceDate);
+  const sourceWork = {
+    "@type": "CreativeWork",
+    name: stat.sourceTitle,
+    url: stat.sourceUrl,
+    ...(sourceOrg ? { publisher: sourceOrg } : {}),
+    ...(sourceDate ? { datePublished: sourceDate } : {}),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: stat.title,
+    description: stat.statement,
+    url,
+    inLanguage: "en-IE",
+    isAccessibleForFree: true,
+    isPartOf: { "@id": STATS_DATASET_ID },
+    // The figure's author is its source; Sos Stays only compiles and
+    // publishes it (unless it is flagged as our own calculation).
+    creator: stat.isOwnCalculation || !sourceOrg ? organizationRef() : sourceOrg,
+    publisher: organizationRef(),
+    isBasedOn: sourceWork,
+    citation: sourceWork,
+    ...(stat.publishedAt ? { datePublished: stat.publishedAt } : {}),
+    ...(stat._updatedAt ? { dateModified: stat._updatedAt } : {}),
+    ...(coverage ? { temporalCoverage: coverage } : {}),
+    spatialCoverage: placeOf(stat),
+    variableMeasured: {
+      "@type": "PropertyValue",
+      name: stat.title,
+      value: typeof stat.numericValue === "number" ? stat.numericValue : stat.value,
+      ...(stat.unit && UNIT_TEXT[stat.unit] ? { unitText: UNIT_TEXT[stat.unit] } : {}),
+      description: stat.value,
+    },
+    distribution: statDistribution([
+      { "@type": "DataDownload", name: "Infographic (PNG)", encodingFormat: "image/png", contentUrl: `${url}/image.png` },
+      { "@type": "DataDownload", name: "Infographic (SVG)", encodingFormat: "image/svg+xml", contentUrl: `${url}/image.svg` },
+    ]),
+  };
+}

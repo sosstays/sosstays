@@ -1215,3 +1215,88 @@ export const PROPERTY_REVIEWS_QUERY = defineQuery(`
     sourceUrl
   }
 `);
+
+// ---- Statistics hub (/statistics) ----
+// One query feeds every statistics page, the CSV/JSON feeds, the embeds
+// and the sitemap: the set is small (tens of figures) and hand-curated, so
+// one cached fetch is cheaper than a query per page. Only documents that
+// are published in Sanity come back (no token, published perspective), and
+// of those only status "published" or "superseded": a superseded figure
+// keeps its page, with a notice pointing at its replacement.
+const statSeoProjection = `
+  "seo": {
+    "title": coalesce(seoTitle, title, ""),
+    "description": coalesce(seoDescription, statement, intro, ""),
+    "image": seoImage,
+    "noIndex": noIndex
+  }
+`;
+
+export const STATS_DATA_QUERY = defineQuery(`{
+  "hub": *[_type == "statsHub" && _id == "statsHub-" + $market][0] {
+    _updatedAt,
+    title,
+    intro,
+    "featuredSlugs": featuredStats[]->slug.current,
+    howToCite,
+    faqs[] { question, answer },
+    methodology,
+    correctionPolicy,
+    correctionsEmail,
+    ${statSeoProjection}
+  },
+  "categories": *[_type == "statCategory" && market == $market && defined(slug.current)] | order(order asc, title asc) {
+    _id,
+    _updatedAt,
+    title,
+    "slug": slug.current,
+    intro,
+    order,
+    ${statSeoProjection}
+  },
+  "sources": *[_type == "statSource" && market == $market] | order(name asc) {
+    _id,
+    name,
+    publisher,
+    url,
+    licence,
+    lastChecked,
+    checkFrequency
+  },
+  "stats": *[_type == "statDataPoint" && market == $market && defined(slug.current) && status in ["published", "superseded"]] | order(publishedAt desc, title asc) {
+    _id,
+    _updatedAt,
+    title,
+    "slug": slug.current,
+    value,
+    unit,
+    unitLabel,
+    numericValue,
+    statement,
+    explanation,
+    periodLabel,
+    periodStart,
+    periodEnd,
+    geographyType,
+    geographyName,
+    "category": category->{ title, "slug": slug.current },
+    "source": source->{ _id, name, publisher, url, licence },
+    sourceTitle,
+    sourceDate,
+    sourceDatePrecision,
+    sourceUrl,
+    sourceLocation,
+    sourceQuote,
+    isOwnCalculation,
+    methodNote,
+    lastVerified,
+    chartType,
+    chartSeries[] { label, value, display, highlight },
+    status,
+    publishedAt,
+    changeNote,
+    "supersededBy": supersededBy->{ title, "slug": slug.current, value, periodLabel },
+    "supersedes": *[_type == "statDataPoint" && status == "superseded" && supersededBy._ref == ^._id] { title, "slug": slug.current, value, periodLabel },
+    ${statSeoProjection}
+  }
+}`);

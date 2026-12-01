@@ -4,6 +4,7 @@ import { SITEMAP_QUERY, SITEMAP_SINGLETONS_QUERY } from "@/sanity/queries";
 import { normalizeLandlordSlug } from "@/sanity/jsonld";
 import { MARKET, SITE_URL, SITE_NOINDEX, isIndexable } from "@/lib/market";
 import { getPricingCounties } from "@/lib/fetchPricingCounties";
+import { getStatsData, latestUpdate } from "@/lib/stats/data";
 
 // Without this the sitemap is generated once at build time and never
 // again, so posts published since the last deploy are missing from it.
@@ -39,11 +40,54 @@ const SINGLETON_META: Record<string, { changeFrequency: MetadataRoute.Sitemap[nu
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (SITE_NOINDEX) return [];
 
-  const [entries, singletons, counties] = await Promise.all([
+  const [entries, singletons, counties, statsData] = await Promise.all([
     client.fetch(SITEMAP_QUERY),
     client.fetch(SITEMAP_SINGLETONS_QUERY),
     MARKET === "ie" ? getPricingCounties() : Promise.resolve([]),
+    getStatsData(),
   ]);
+
+  // Statistics hub: the hub, its methodology page, each category that has
+  // figures and each published figure. Superseded figures keep their pages
+  // but are noindex, so they stay out. Nothing is listed until the hub has
+  // at least one published figure.
+  const statsRoutes: MetadataRoute.Sitemap =
+    statsData.current.length === 0 || !isIndexable(statsData.hub?.seo?.noIndex)
+      ? []
+      : [
+          {
+            url: `${SITE_URL}/statistics`,
+            lastModified: latestUpdate(statsData) ?? undefined,
+            changeFrequency: "weekly" as const,
+            priority: 0.8,
+          },
+          {
+            url: `${SITE_URL}/statistics/methodology`,
+            lastModified: statsData.hub?._updatedAt ?? undefined,
+            changeFrequency: "monthly" as const,
+            priority: 0.5,
+          },
+          ...statsData.categories
+            .filter((c) => isIndexable(c.seo?.noIndex) && statsData.current.some((s) => s.category?.slug === c.slug))
+            .map((c) => ({
+              url: `${SITE_URL}/statistics/${c.slug}`,
+              lastModified:
+                latestUpdate(
+                  statsData,
+                  statsData.current.filter((s) => s.category?.slug === c.slug)
+                ) ?? undefined,
+              changeFrequency: "weekly" as const,
+              priority: 0.6,
+            })),
+          ...statsData.current
+            .filter((s) => isIndexable(s.seo?.noIndex))
+            .map((s) => ({
+              url: `${SITE_URL}/statistics/${s.slug}`,
+              lastModified: s._updatedAt ?? undefined,
+              changeFrequency: "monthly" as const,
+              priority: 0.6,
+            })),
+        ];
 
   // County pricing pages. Only counties with real market data are listed;
   // the "expanding" ones share a generic template and stay out of the
@@ -86,7 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // The static route list is Ireland's; India only lists real, indexable docs.
-  const allRoutes = [...(MARKET === "ie" ? STATIC_ROUTES : []), ...singletonRoutes, ...countyRoutes, ...dynamicRoutes];
+  const allRoutes = [...(MARKET === "ie" ? STATIC_ROUTES : []), ...singletonRoutes, ...countyRoutes, ...statsRoutes, ...dynamicRoutes];
 
   // Defensive de-dup: keeps the first (highest-priority) entry for any URL
   // that ends up listed twice, e.g. a static route also present in a

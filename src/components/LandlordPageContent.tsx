@@ -8,6 +8,7 @@ import { HeroNav } from "@/components/HeroNav";
 import { getLandlordNavLinks } from "@/lib/navLinks";
 import { LandlordSosAndEstimate } from "@/components/LandlordSosAndEstimate";
 import { FaqSection } from "@/components/FaqSection";
+import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
 import { Button } from "@/components/Button";
 import { AudienceTabs } from "@/components/AudienceTabs";
 import { RelatedBlogsSection } from "@/components/RelatedBlogsSection";
@@ -462,6 +463,8 @@ export async function LandlordPageContent({ page }: { page: LandlordPage }) {
       />
 
       <LandlordSosAndEstimate />
+
+      <StatsHubPromo />
 
       <FaqSection
         id="faq"
