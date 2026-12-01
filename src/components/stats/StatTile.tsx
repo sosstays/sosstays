@@ -4,8 +4,10 @@ import { renderMiniChart } from "@/lib/stats/svg";
 import { formatSourceDate, sourceLabel, statPath } from "@/lib/stats/format";
 import { StatMotion } from "./StatMotion";
 
+// Worded values ("3 of 3", "one in five", dates) wrap badly at the largest
+// size in a narrow tile, so anything with a space steps down.
 const valueClass = (value: string) =>
-  value.length <= 7 ? "text-5xl sm:text-6xl" : value.length <= 11 ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl";
+  /\s/.test(value) ? "text-3xl sm:text-4xl" : value.length <= 7 ? "text-5xl sm:text-6xl" : value.length <= 11 ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl";
 
 // One headline figure: the number (counting up), a small animated chart,
 // what it measures, and the source with its date. The whole tile links to
