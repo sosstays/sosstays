@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { StageOrder } from "@/components/resources/Stage";
-import { Disclaimer, FOCUS, ItemCard, ItemRow, NextStep, SectionHeading } from "@/components/resources/parts";
+import { ArrowRight } from "lucide-react";
+import { ItemSlider } from "@/components/resources/ItemSlider";
+import { Disclaimer, FOCUS, ItemCard, NextStep, SectionHeading } from "@/components/resources/parts";
 import { hubCards, matchesStage, sectionLastChecked } from "@/lib/resources/order";
 import type { HubLink, ResourceItem, ResourceSection } from "@/lib/resources/types";
 
@@ -15,45 +16,41 @@ function ranked(items: ResourceItem[], render: (item: ResourceItem) => React.Rea
   }));
 }
 
-// One section as it appears on the hub: featured items as cards, every
-// other item as a plain link below, so all of it is in the HTML. Then the
-// section's one next step.
-export function SectionBlock({ section, next }: { section: ResourceSection; next: HubLink }) {
-  const cards = hubCards(section);
-  const rest = section.items.filter((item) => !cards.includes(item));
+// One section as it appears on the hub: every item as a card in one
+// sliding row (featured ones first), so all of it is in the HTML, then a
+// button to the section's own page and the section's one next step.
+export function SectionBlock({ section, next, tint }: { section: ResourceSection; next: HubLink; tint: boolean }) {
+  const featured = hubCards(section);
+  const items = [...featured, ...section.items.filter((item) => !featured.includes(item))];
   return (
-    <section id={section.slug} aria-labelledby={`${section.slug}-heading`} className="scroll-mt-20 border-t border-sage-grey/40 py-12">
-      <div id={`${section.slug}-heading`}>
-        <SectionHeading section={section} />
+    <section
+      id={section.slug}
+      aria-labelledby={`${section.slug}-heading`}
+      className={`scroll-mt-20 py-14 ${tint ? "bg-light-forest-green/60" : ""}`}
+    >
+      <div className="sos-hub-rise mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div id={`${section.slug}-heading`}>
+            <SectionHeading section={section} />
+          </div>
+          <Link
+            href={`/resources/${section.slug}`}
+            className={`inline-flex flex-none items-center gap-2 self-start rounded-full border border-forest-green px-5 py-3 text-sm font-semibold text-forest-green transition-colors hover:bg-forest-green hover:text-cream motion-reduce:transition-none sm:self-auto ${FOCUS}`}
+          >
+            See all {section.items.length}
+            <span className="sr-only"> {section.title.toLowerCase()} resources</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        {section.rulesContent && <Disclaimer lastChecked={sectionLastChecked(section)} />}
+
+        <ItemSlider
+          label={section.title}
+          slides={ranked(items, (item) => <ItemCard item={item} showChecked={section.rulesContent} />)}
+        />
+
+        <NextStep next={next} section={section} />
       </div>
-      {section.rulesContent && <Disclaimer lastChecked={sectionLastChecked(section)} />}
-
-      <StageOrder
-        as="ul"
-        itemAs="li"
-        className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2"
-        items={ranked(cards, (item) => <ItemCard item={item} showChecked={section.rulesContent} />)}
-      />
-
-      {rest.length > 0 && (
-        <>
-          <h3 className="mt-8 text-[15px] font-semibold text-forest-green">More in {section.title.toLowerCase()}</h3>
-          <StageOrder
-            as="ul"
-            itemAs="li"
-            className="mt-3 flex flex-col gap-2.5 text-sm leading-relaxed"
-            items={ranked(rest, (item) => <ItemRow item={item} />)}
-          />
-        </>
-      )}
-
-      <p className="mt-6 text-sm">
-        <Link href={`/resources/${section.slug}`} className={`rounded-sm font-semibold text-forest-green underline underline-offset-4 ${FOCUS}`}>
-          See all {section.items.length} {section.title.toLowerCase()} resources on one page
-        </Link>
-      </p>
-
-      <NextStep next={next} section={section} />
     </section>
   );
 }

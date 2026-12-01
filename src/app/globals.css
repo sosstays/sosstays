@@ -492,3 +492,104 @@ body {
 [data-stage="hosting"] .sos-stage-item {
   order: var(--o-h, 0);
 }
+
+/* Host Resource Hub — motion. Everything here is decoration: content is
+   visible without it, and all of it is switched off for visitors who
+   prefer reduced motion. See components/resources/. */
+
+/* The slider's own scrollbar is hidden; arrows, swipe and keyboard remain. */
+.sos-slider-track {
+  scrollbar-width: none;
+}
+.sos-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dotted tile behind the icon on cards that have no photo. */
+.sos-hub-tile {
+  background-image: radial-gradient(var(--light-sage) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+@keyframes sos-hub-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes sos-hub-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(120px); }
+}
+@keyframes sos-hub-smoke {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.45; }
+  100% { transform: translate(26px, -46px) scale(1.9); opacity: 0; }
+}
+@keyframes sos-hub-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@keyframes sos-hub-glow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+@keyframes sos-hub-rise {
+  from { opacity: 0.25; transform: translateY(34px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sos-hub-smoke,
+.sos-hub-sway {
+  transform-box: fill-box;
+}
+.sos-hub-sway {
+  transform-origin: 50% 100%;
+}
+.sos-hub-smoke {
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sos-hub-sun {
+    animation: sos-hub-float 9s ease-in-out infinite;
+  }
+  .sos-hub-cloud {
+    animation: sos-hub-drift 38s ease-in-out infinite alternate;
+  }
+  .sos-hub-cloud-slow {
+    animation-duration: 56s;
+    animation-direction: alternate-reverse;
+  }
+  .sos-hub-smoke {
+    animation: sos-hub-smoke 5.4s ease-out infinite;
+  }
+  .sos-hub-smoke-2 {
+    animation-delay: 1.8s;
+  }
+  .sos-hub-smoke-3 {
+    animation-delay: 3.6s;
+  }
+  .sos-hub-sway {
+    animation: sos-hub-sway 6s ease-in-out infinite;
+  }
+  .sos-hub-sway-late {
+    animation-delay: -3s;
+  }
+  .sos-hub-glow {
+    animation: sos-hub-glow 4s ease-in-out infinite;
+  }
+  .sos-hub-badge {
+    animation: sos-hub-float 6s ease-in-out infinite;
+  }
+
+  /* Sections ease up into place as they scroll into view. Scroll-driven,
+     so it needs no JavaScript and only runs where the browser supports it;
+     elsewhere the section is simply there. */
+  @supports (animation-timeline: view()) {
+    .sos-hub-rise {
+      animation: sos-hub-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}

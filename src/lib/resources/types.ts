@@ -27,6 +27,8 @@ export type ResourceItem = {
   stage: ItemStage;
   format: ItemFormat;
   featured: boolean;
+  /** Cover image of the blog post this item links to (a Sanity image), if any. */
+  image?: { asset?: unknown; alt?: string | null } | null;
   /** ISO date (YYYY-MM-DD) the facts were last checked against the source. */
   lastChecked?: string | null;
 };
@@ -56,6 +58,8 @@ export type StageConfig = {
   leadText?: string | null;
   featuredItems: ResourceItem[];
   cta?: HubLink | null;
+  /** Example questions the search bar types out for this stage. */
+  searchPrompts: string[];
   guideTitle: string;
   guideIntro: string;
   guideSeoTitle?: string | null;

@@ -12,6 +12,7 @@ import { StageBootScript } from "@/components/resources/StageBootScript";
 import { SectionBlock } from "@/components/resources/SectionBlock";
 import { LeadBlock } from "@/components/resources/LeadBlock";
 import { FitForm } from "@/components/resources/FitForm";
+import { HubSearch, type SearchEntry } from "@/components/resources/HubSearch";
 
 export const revalidate = 60;
 
@@ -43,6 +44,24 @@ export default async function ResourceHubPage() {
   const hostingRank = sectionRanks(hub, "hosting");
   const faqSchema = buildFaqSchema(hub.faqs);
 
+  // Everything the search bar can find: every item, once, with its section.
+  const searchEntries: SearchEntry[] = [];
+  const seen = new Set<string>();
+  for (const section of hub.sections) {
+    for (const item of section.items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      searchEntries.push({
+        id: item.id,
+        title: item.title,
+        href: item.href,
+        external: item.external,
+        whyRead: item.whyRead,
+        section: section.title,
+      });
+    }
+  }
+
   return (
     <main className="bg-cream font-sans text-near-black">
       <JsonLd
@@ -71,12 +90,16 @@ export default async function ResourceHubPage() {
           title={hub.title}
           intro={hub.intro}
         >
+          <HubSearch
+            entries={searchEntries}
+            prompts={{ researching: hub.researching.searchPrompts, hosting: hub.hosting.searchPrompts }}
+          />
           <StageQuestion question={hub.stageQuestion} labels={labels} />
         </ResourceHero>
 
         <StageBar labels={labels} />
 
-        <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
           {/* Both lead-ins are always here; the stage decides which is first. */}
           <StageOrder
             className="flex flex-col"
@@ -113,17 +136,19 @@ export default async function ResourceHubPage() {
               },
             ]}
           />
-
-          <StageOrder
-            className="flex flex-col"
-            items={hub.sections.map((section) => ({
-              id: section.slug,
-              r: researchingRank[section.slug],
-              h: hostingRank[section.slug],
-              node: <SectionBlock section={section} next={resolveNextStep(section, orderSections(hub, null))} />,
-            }))}
-          />
         </div>
+
+        <StageOrder
+          className="flex flex-col"
+          items={hub.sections.map((section, i) => ({
+            id: section.slug,
+            r: researchingRank[section.slug],
+            h: hostingRank[section.slug],
+            node: (
+              <SectionBlock section={section} tint={i % 2 === 0} next={resolveNextStep(section, orderSections(hub, null))} />
+            ),
+          }))}
+        />
       </StageRoot>
 
       <FitForm heading={hub.formHeading} intro={hub.formIntro} />

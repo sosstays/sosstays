@@ -56,6 +56,12 @@ One structured home for everything a short-term rental host in Ireland needs. Th
 - The choice is kept in `localStorage` (wrapped in try/catch) and mirrored to `?stage=…` so it can be shared.
 - Code: `src/components/resources/Stage.tsx`, `StageBootScript.tsx`, and two rules at the end of `src/app/globals.css`.
 
+### Look and motion
+
+- **Search bar:** the hub hero has a search over every resource on the page. While empty it types out example questions, which follow the chosen stage. Edit them under each stage tab (**Search bar example questions**).
+- **Section sliders:** each section shows all its items as a sliding row of cards (featured first) with arrows, a pause button and a "See all" button to the section page. Cards use the blog post cover photo; items without one get an icon tile.
+- **Motion:** the hero illustration, sliders and scroll-in effects are decoration only. All content is in the HTML without them, sliders stop on hover, focus, touch or pause, and everything is still for visitors who prefer reduced motion.
+
 ### Editing in Studio (Ireland > Host Resource Hub)
 
 **Add an item**

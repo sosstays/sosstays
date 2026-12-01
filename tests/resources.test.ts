@@ -44,6 +44,7 @@ const stage = (sectionOrder: string[]): StageConfig => ({
   sectionOrder,
   leadHeading: "x",
   featuredItems: [],
+  searchPrompts: [],
   guideTitle: "x",
   guideIntro: "x",
 });

@@ -136,6 +136,7 @@ const stage = (s, prefix) => ({
   leadText: s.leadText,
   featuredItems: itemRefs(s.featuredItems, prefix + "f"),
   cta: s.cta,
+  searchPrompts: s.searchPrompts,
   guideTitle: s.guideTitle,
   guideIntro: s.guideIntro,
   guideSeoTitle: s.guideSeoTitle,

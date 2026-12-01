@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ClipboardCheck, FileText, Landmark, Wrench } from "lucide-react";
+import { urlFor } from "@/sanity/image";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { formatDate, resolveSoftLink } from "@/lib/resources/order";
 import type { HubLink, ItemFormat, KeyDate, ResourceItem, ResourceSection, Stage } from "@/lib/resources/types";
@@ -21,6 +23,41 @@ const STAGE_LABELS: Record<Stage, string> = {
   researching: "For researching",
   hosting: "For hosts",
 };
+
+const FORMAT_ICONS = {
+  guide: BookOpen,
+  checklist: ClipboardCheck,
+  tool: Wrench,
+  template: FileText,
+  official: Landmark,
+} as const;
+
+// Top of a card: the blog post's own cover photo where there is one,
+// otherwise a soft patterned tile with the format's icon, so a row of cards
+// never has a blank gap. Decorative either way (the title is the link), so
+// the image carries an empty alt.
+function CardVisual({ item }: { item: ResourceItem }) {
+  const Icon = FORMAT_ICONS[item.format] ?? BookOpen;
+  return (
+    <div className="relative h-36 w-full overflow-hidden bg-light-forest-green">
+      {item.image?.asset ? (
+        <Image
+          src={urlFor(item.image).width(640).height(360).url()}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 82vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      ) : (
+        <div className="sos-hub-tile flex h-full w-full items-center justify-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-bright-cream text-forest-green shadow-sm">
+            <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Internal links use <Link>; external ones open in a new tab and say so. */
 export function SmartLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
@@ -75,9 +112,15 @@ export function ItemCard({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h4";
   return (
-    <div className="flex h-full flex-col rounded-lg border border-sage-grey/40 bg-bright-cream p-5">
+    <div className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-sage-grey/40 bg-bright-cream transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <CardVisual item={item} />
+      <div className="flex flex-1 flex-col p-5">
       <Heading className="text-[16px] leading-snug font-semibold text-forest-green">
-        {number !== undefined && <span className="mr-2 text-near-black/60">{number}.</span>}
+        {number !== undefined && (
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-maroon text-[12px] font-bold text-cream">
+            {number}
+          </span>
+        )}
         <SmartLink href={item.href} className={`rounded-sm underline decoration-forest-green/30 underline-offset-4 hover:decoration-forest-green ${FOCUS}`}>
           {item.title}
           {item.external && <ArrowUpRight size={14} aria-hidden="true" className="ml-1 inline align-[-1px]" />}
@@ -86,6 +129,7 @@ export function ItemCard({
       <p className="mt-2 text-sm leading-relaxed text-near-black/75">{item.whyRead}</p>
       <div className="mt-auto">
         <ItemMeta item={item} showChecked={showChecked} />
+      </div>
       </div>
     </div>
   );
@@ -153,8 +197,8 @@ export function SectionHeading({
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <div className="flex items-start gap-3.5">
-      <span aria-hidden="true" className="mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-light-forest-green text-forest-green">
-        <DynamicIcon name={section.icon || "book-open"} size={20} strokeWidth={1.8} />
+      <span aria-hidden="true" className="sos-hub-badge relative mt-0.5 flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-forest-green text-cream shadow-sm">
+        <DynamicIcon name={section.icon || "book-open"} size={26} strokeWidth={1.6} />
       </span>
       <div>
         <Heading className="font-serif text-2xl font-bold tracking-tight text-forest-green sm:text-3xl">

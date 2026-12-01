@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HeroNav } from "@/components/HeroNav";
 import { Breadcrumb } from "@/components/resources/parts";
+import { HubIllustration } from "@/components/resources/HubIllustration";
 import type { NavLink } from "@/lib/navLinks";
 
 // Maroon hero shared by every hub page (maroon is the owner-context colour,
@@ -22,7 +23,8 @@ export function ResourceHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative bg-maroon px-6 pt-[150px] pb-14 text-center sm:px-14 sm:pt-[170px] sm:pb-16">
+    <section className="relative overflow-x-clip bg-maroon px-6 pt-[150px] pb-[170px] text-center sm:px-14 sm:pt-[170px] sm:pb-[220px]">
+      <HubIllustration />
       <HeroNav links={navLinks} variant="landlords" ctaHref="/contact" ctaLabel="Contact us" />
       <Breadcrumb trail={trail} />
       <p className="mt-6 text-xs font-semibold tracking-widest text-light-sage uppercase">{eyebrow}</p>
@@ -30,7 +32,7 @@ export function ResourceHero({
         {title}
       </h1>
       <p className="mx-auto mt-5 max-w-[660px] text-[16px] leading-relaxed text-cream/85">{intro}</p>
-      {children}
+      <div className="relative z-10">{children}</div>
     </section>
   );
 }

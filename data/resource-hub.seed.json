@@ -92,7 +92,14 @@
       "guideTitle": "Getting started with short-term letting in Ireland",
       "guideIntro": "Thinking about letting your home to guests but not sure where to begin? This is the reading path we would give a friend. It starts with whether it suits your home at all, moves on to the rules, and ends with what help is out there. Take it one page at a time.",
       "guideSeoTitle": "Getting Started With Short-Term Letting in Ireland",
-      "guideSeoDescription": "A step-by-step reading path for Irish owners new to short-term letting: is it right for your home, the rules, the costs and where to get help."
+      "guideSeoDescription": "A step-by-step reading path for Irish owners new to short-term letting: is it right for your home, the rules, the costs and where to get help.",
+      "searchPrompts": [
+        "Is short-term letting right for my home?",
+        "Do I need planning permission?",
+        "Long-term let or holiday let?",
+        "What does it cost to set up?",
+        "What does a manager actually do?"
+      ]
     },
     "hosting": {
       "buttonLabel": "I'm already hosting",
@@ -121,7 +128,14 @@
       "guideTitle": "Resources for hosts who are already letting",
       "guideIntro": "You have a listing and guests, and probably less free time than you had before. This page puts the practical guides first: running the place, filling more nights and the tools that save hours. The compliance dates every host needs are here too.",
       "guideSeoTitle": "Resources for Irish Short-Term Let Hosts Already Letting",
-      "guideSeoDescription": "For hosts already letting in Ireland: guides to operations, bookings, software and current compliance dates, in the order that saves you the most time."
+      "guideSeoDescription": "For hosts already letting in Ireland: guides to operations, bookings, software and current compliance dates, in the order that saves you the most time.",
+      "searchPrompts": [
+        "How do I stop double bookings?",
+        "How should I reply to a bad review?",
+        "When do I have to register?",
+        "How do I get more direct bookings?",
+        "Is dynamic pricing worth it?"
+      ]
     }
   },
   "sections": [

@@ -170,8 +170,8 @@ const OPTION_BASE =
 export function StageQuestion({ question, labels }: { question: string; labels: Labels }) {
   const stage = useStage();
   return (
-    <div role="group" aria-labelledby="stage-question" className="mx-auto mt-9 max-w-[640px]">
-      <h2 id="stage-question" className="mb-4 font-serif text-2xl font-bold tracking-tight text-cream">
+    <div role="group" aria-labelledby="stage-question" className="mx-auto mt-8 max-w-[640px]">
+      <h2 id="stage-question" className="mb-3.5 font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
         {question}
       </h2>
       <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row">

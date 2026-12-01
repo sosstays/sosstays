@@ -28,7 +28,7 @@ export function LeadBlock({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const List = numbered ? "ol" : "ul";
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20 py-10">
+    <section id={id} aria-labelledby={`${id}-heading`} className="sos-hub-rise scroll-mt-20 py-12">
       <Heading id={`${id}-heading`} className="font-serif text-2xl font-bold tracking-tight text-maroon sm:text-3xl">
         {config.leadHeading}
       </Heading>

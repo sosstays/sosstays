@@ -29,6 +29,7 @@ function cleanItems(items: RawItem[] | null | undefined): ResourceItem[] {
       external: Boolean(item.external),
       source: item.source ?? null,
       postSlug: item.postSlug ?? null,
+      image: item.image?.asset ? item.image : null,
       whyRead: item.whyRead,
       stage: item.stage === "researching" || item.stage === "hosting" ? item.stage : "both",
       format: item.format ?? "guide",
@@ -40,7 +41,8 @@ function cleanItems(items: RawItem[] | null | undefined): ResourceItem[] {
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-function cleanStage(raw: any, fallbackLabel: string, fallbackHeading: string): StageConfig {
+function cleanStage(raw: any, fallbackLabel: string, fallbackHeading: string, fallbackPrompts: string[]): StageConfig {
+  const prompts = (raw?.searchPrompts ?? []).filter((p: unknown) => typeof p === "string" && p.trim());
   return {
     buttonLabel: raw?.buttonLabel || fallbackLabel,
     sectionOrder: (raw?.sectionOrder ?? []).filter(Boolean),
@@ -48,6 +50,7 @@ function cleanStage(raw: any, fallbackLabel: string, fallbackHeading: string): S
     leadText: raw?.leadText ?? null,
     featuredItems: cleanItems(raw?.featuredItems),
     cta: raw?.cta?.label && raw?.cta?.href ? { label: raw.cta.label, href: raw.cta.href } : null,
+    searchPrompts: prompts.length > 0 ? prompts : fallbackPrompts,
     guideTitle: raw?.guideTitle || fallbackHeading,
     guideIntro: raw?.guideIntro || "",
     guideSeoTitle: raw?.guideSeoTitle ?? null,
@@ -74,8 +77,16 @@ function cleanHub(raw: any): ResourceHub | null {
     formHeading: raw.formHeading || "Is your home a fit for Sos Stays?",
     formIntro: raw.formIntro ?? null,
     faqs: (raw.faqs ?? []).filter((f: any) => f?.question && f.answer),
-    researching: cleanStage(raw.researching, "I'm researching short-term letting", "Start here"),
-    hosting: cleanStage(raw.hosting, "I'm already hosting", "Fix the thing that's costing you time"),
+    researching: cleanStage(raw.researching, "I'm researching short-term letting", "Start here", [
+      "Is short-term letting right for my home?",
+      "Do I need planning permission?",
+      "Long-term let or holiday let?",
+    ]),
+    hosting: cleanStage(raw.hosting, "I'm already hosting", "Fix the thing that's costing you time", [
+      "How do I stop double bookings?",
+      "How should I reply to a bad review?",
+      "How do I get more direct bookings?",
+    ]),
     seoTitle: raw.seoTitle ?? null,
     seoDescription: raw.seoDescription ?? null,
     seoImage: raw.seoImage ?? null,
@@ -93,11 +104,12 @@ async function hubFromSeed(): Promise<ResourceHub | null> {
   const slugs = Object.values(items)
     .filter((i) => i.linkType === "post")
     .map((i) => i.postSlug);
-  const posts: { slug: string; title: string }[] = await client.fetch(
-    `*[_type == "blogPost" && market == $market && slug.current in $slugs]{ "slug": slug.current, title }`,
+  const posts: { slug: string; title: string; coverImage?: any }[] = await client.fetch(
+    `*[_type == "blogPost" && market == $market && slug.current in $slugs]{ "slug": slug.current, title, coverImage }`,
     { slugs }
   );
   const titles = new Map(posts.map((p) => [p.slug, p.title]));
+  const covers = new Map(posts.map((p) => [p.slug, p.coverImage]));
   const toItem = (key: string): RawItem => {
     const item = items[key];
     if (!item) return null;
@@ -109,6 +121,7 @@ async function hubFromSeed(): Promise<ResourceHub | null> {
       external: item.linkType === "external",
       source: item.source,
       postSlug: isPost ? item.postSlug : null,
+      image: isPost ? covers.get(item.postSlug) : null,
       whyRead: item.whyRead,
       stage: item.stage,
       format: item.format,
