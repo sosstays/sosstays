@@ -90,7 +90,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FAFAF8] font-sans text-[#1C1C1C]">
         {/* Google Tag Manager */}
-        <Script id="gtm" strategy="beforeInteractive">
+        <Script id="gtm" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

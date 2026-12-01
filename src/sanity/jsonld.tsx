@@ -835,3 +835,75 @@ export function buildTrackerDatasetSchema(input: {
     ],
   };
 }
+
+// ---- WebPage family (shared) ----
+//
+// Generic page-level node for index/info pages (stays, areas, shop, about,
+// contact, legal...). Points at the shared WebSite/Organization @ids rather
+// than redefining them, and only states what the caller passes in — nothing
+// is hardcoded per page.
+type WebPageType =
+  | "WebPage"
+  | "AboutPage"
+  | "ContactPage"
+  | "CollectionPage"
+  | "SearchResultsPage";
+
+export function buildWebPageSchema(opts: {
+  type?: WebPageType;
+  path: string;
+  name: string;
+  description?: string | null;
+  headline?: string;
+  dateModified?: string | null;
+  mainEntityId?: string;
+}) {
+  const url = `${SITE_URL}${opts.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: opts.name,
+    ...(opts.headline ? { headline: opts.headline } : {}),
+    ...(opts.description ? { description: opts.description } : {}),
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    ...(opts.mainEntityId ? { mainEntity: { "@id": opts.mainEntityId } } : {}),
+  };
+}
+
+// BreadcrumbList for a top-level page (Home > Page), with an @id the
+// WebPage node above points at.
+export function buildTopLevelBreadcrumb(path: string, name: string) {
+  return {
+    ...buildBreadcrumbSchema([
+      { name: "Home", url: SITE_URL },
+      { name, url: `${SITE_URL}${path}` },
+    ]),
+    "@id": `${SITE_URL}${path}#breadcrumb`,
+  };
+}
+
+// ItemList of things that live at their own URLs (stays, areas).
+export function buildItemListSchema(opts: {
+  path: string;
+  name: string;
+  items: { name: string; url: string; description?: string | null }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}${opts.path}#itemlist`,
+    name: opts.name,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}

@@ -7,14 +7,17 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/Reveal";
 import { orderProperties } from "@/lib/propertyOrder";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb, buildItemListSchema } from "@/sanity/jsonld";
+import { SITE_URL } from "@/sanity/metadata";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(
     {
-      title: "Stays | Sos Stays",
-      description: "Book direct holiday homes across Louth, Meath, and the Mournes — no Airbnb fees.",
+      title: "Irish Stays in Louth, Wexford & Donegal | Book Direct",
+      description:
+        "Book direct stays in Ardee, Ferns and Downings, from a Boyne Valley guest house to a farm lodge—no Airbnb fees. Explore listings today.",
     },
     "/stays",
   );
@@ -42,6 +45,17 @@ export default async function StaysIndexPage() {
   return (
     <>
       <HeroNav links={siteNavLinks} ctaHref="/#stays" ctaLabel="Find your break" sticky />
+      <JsonLd
+        data={[
+          buildWebPageSchema({ type: "CollectionPage", path: "/stays", name: "Irish Stays in Louth, Wexford & Donegal", description: "Book direct stays across Ireland with Sos Stays — no Airbnb fees.", headline: "Stays", mainEntityId: `${SITE_URL}/stays#itemlist` }),
+          buildTopLevelBreadcrumb("/stays", "Stays"),
+          buildItemListSchema({
+            path: "/stays",
+            name: "Holiday stays from Sos Stays",
+            items: properties.map((p) => ({ name: p.name, url: `${SITE_URL}/stays/${p.slug}` })),
+          }),
+        ]}
+      />
       <main className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
           <Reveal as="h1" className="font-serif text-4xl font-semibold text-forest-green">Stays</Reveal>
