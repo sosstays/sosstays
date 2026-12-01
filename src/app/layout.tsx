@@ -123,6 +123,7 @@ export default async function RootLayout({
         </CountryProvider>
         <Footer
           socialLinks={settings?.socialLinks}
+          contact={{ email: settings?.contactEmail, telephone: settings?.telephone, address: settings?.address }}
           content={footerContent}
           statsHubLive={statsHubLive}
           trackerLive={trackerLive}
