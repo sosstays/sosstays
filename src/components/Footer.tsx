@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { SocialIcons } from "@/components/SocialIcons";
 import { MARKET } from "@/lib/market";
+import { LEGAL_NAME, CRO_NUMBER, DEFAULT_PHONE } from "@/lib/businessFacts";
 
 type SocialLink = {
   platform:
@@ -28,6 +29,19 @@ type FooterColumn = {
   title: string;
   links: FooterLink[] | null;
 };
+
+export type FooterContact = {
+  email?: string | null;
+  telephone?: string | null;
+  address?: {
+    streetAddress?: string | null;
+    addressLocality?: string | null;
+    addressRegion?: string | null;
+    addressCountry?: string | null;
+  } | null;
+};
+
+const COUNTRY_NAMES: Record<string, string> = { IE: "Ireland", GB: "United Kingdom", IN: "India" };
 
 export type FooterContent = {
   tagline?: string | null;
@@ -143,9 +157,12 @@ export function Footer({
   statsHubLive = false,
   trackerLive = false,
   ownerLinks,
+  contact,
 }: {
   socialLinks?: SocialLink[] | null;
   content?: FooterContent | null;
+  /** Phone, email and address from site settings, shown as plain text. */
+  contact?: FooterContact | null;
   /** True once /statistics has published figures (see lib/stats/data.ts). */
   statsHubLive?: boolean;
   /** True once the Short-Term Letting Law Tracker hub is published. */
@@ -188,6 +205,18 @@ export function Footer({
     String(new Date().getFullYear())
   );
   const companyInfo = content?.companyInfo?.trim();
+
+  // Contact details as real text on every page (not only in images or the
+  // contact form), so search engines and AI tools can read them. Values come
+  // from site settings; Ireland falls back to the known phone and address.
+  const a = contact?.address;
+  const country = a?.addressCountry ? COUNTRY_NAMES[a.addressCountry.toUpperCase()] ?? a.addressCountry : null;
+  const addressLine = [a?.streetAddress, a?.addressLocality, a?.addressRegion, country]
+    .filter((part): part is string => Boolean(part && part.trim()))
+    .join(", ");
+  const telephone = contact?.telephone?.trim() || (isDefaultMarket ? DEFAULT_PHONE : "");
+  const email = contact?.email?.trim() || "";
+  const showLegal = isDefaultMarket;
 
   return (
     <footer className="font-sans">
@@ -256,6 +285,38 @@ export function Footer({
 
           <div className="mt-8 flex flex-col gap-4 border-t border-cream/15 pt-6 text-xs text-cream/70 md:flex-row md:items-start md:justify-between md:gap-10">
             <div className="max-w-xl">
+              {(showLegal || addressLine || telephone || email) && (
+                <address className="mb-4 space-y-1 not-italic leading-relaxed">
+                  {showLegal && (
+                    <p>
+                      Sos Stays is the trading name of {LEGAL_NAME}, a short-term let management company registered in
+                      Ireland (CRO {CRO_NUMBER}).
+                    </p>
+                  )}
+                  {addressLine && <p>{addressLine}</p>}
+                  {(telephone || email) && (
+                    <p>
+                      {telephone && (
+                        <>
+                          Phone:{" "}
+                          <a href={`tel:${telephone.replace(/\s+/g, "")}`} className="underline underline-offset-2 hover:text-cream">
+                            {telephone}
+                          </a>
+                        </>
+                      )}
+                      {telephone && email && <span aria-hidden="true"> · </span>}
+                      {email && (
+                        <>
+                          Email:{" "}
+                          <a href={`mailto:${email}`} className="underline underline-offset-2 hover:text-cream">
+                            {email}
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  )}
+                </address>
+              )}
               <p>{copyrightText}</p>
               {companyInfo && <p className="mt-1.5 whitespace-pre-line">{companyInfo}</p>}
             </div>
