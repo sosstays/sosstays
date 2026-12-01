@@ -194,7 +194,7 @@ export function StageQuestion({ question, labels }: { question: string; labels: 
       <button
         type="button"
         onClick={() => setStage(null)}
-        className="mt-4 rounded-sm text-sm font-medium text-cream underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+        className="mt-2 rounded-sm px-3 py-2.5 text-sm font-medium text-cream underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
       >
         {labels.all}
       </button>
@@ -203,7 +203,7 @@ export function StageQuestion({ question, labels }: { question: string; labels: 
   );
 }
 
-const BAR_OPTION = `${OPTION_BASE} border-forest-green/40 px-3.5 py-2 text-[13px] text-forest-green hover:bg-light-forest-green focus-visible:outline-forest-green`;
+const BAR_OPTION = `${OPTION_BASE} border-forest-green/40 px-3.5 py-2.5 text-[13px] text-forest-green hover:bg-light-forest-green focus-visible:outline-forest-green`;
 
 /** Sticky control so the stage can be switched from anywhere on the page. */
 export function StageBar({ labels }: { labels: Labels }) {
@@ -222,7 +222,8 @@ export function StageBar({ labels }: { labels: Labels }) {
           onClick={() => setStage("researching")}
           className={`${BAR_OPTION} group-data-[stage=researching]/stage:border-forest-green group-data-[stage=researching]/stage:bg-forest-green group-data-[stage=researching]/stage:text-cream`}
         >
-          {labels.researching}
+          <span aria-hidden="true">Researching</span>
+          <span className="sr-only">{labels.researching}</span>
         </button>
         <button
           type="button"
@@ -230,7 +231,8 @@ export function StageBar({ labels }: { labels: Labels }) {
           onClick={() => setStage("hosting")}
           className={`${BAR_OPTION} group-data-[stage=hosting]/stage:border-forest-green group-data-[stage=hosting]/stage:bg-forest-green group-data-[stage=hosting]/stage:text-cream`}
         >
-          {labels.hosting}
+          <span aria-hidden="true">Already hosting</span>
+          <span className="sr-only">{labels.hosting}</span>
         </button>
         <button
           type="button"
@@ -238,7 +240,8 @@ export function StageBar({ labels }: { labels: Labels }) {
           onClick={() => setStage(null)}
           className={`${BAR_OPTION} group-[:not([data-stage])]/stage:border-forest-green group-[:not([data-stage])]/stage:bg-forest-green group-[:not([data-stage])]/stage:text-cream`}
         >
-          {labels.all}
+          <span aria-hidden="true">Everything</span>
+          <span className="sr-only">{labels.all}</span>
         </button>
         <span role="status" className="sr-only">
           {stage === "researching"

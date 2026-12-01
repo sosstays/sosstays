@@ -9,8 +9,33 @@
     "showAllLabel": "Show me everything",
     "formHeading": "Is your home a fit for Sos Stays?",
     "formIntro": "We manage rural homes and homes in towns of under 20,000 people in Louth, Wexford and Clare. Tell us about your place and we will tell you honestly whether we are the right fit. If we are not, we will say so.",
-    "keyDates": [],
-    "keyDatesLastChecked": null,
+    "keyDates": [
+      {
+        "date": "2026-12-02",
+        "label": "The date the Department of Enterprise gives for registration opening. Check Fáilte Ireland's register page to confirm it is live.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html"
+      },
+      {
+        "date": "2027-02-01",
+        "label": "Existing operational properties must be registered.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/"
+      },
+      {
+        "date": "2027-02-02",
+        "label": "All listings must show a registration number.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/"
+      },
+      {
+        "date": "2028-10-23",
+        "label": "Outside the 25 larger built-up areas, you must have change-of-use planning permission by this date, unless exempted.",
+        "sourceName": "Fáilte Ireland",
+        "sourceUrl": "https://www.failteireland.ie/en/short-term-letting-register/planning-information"
+      }
+    ],
+    "keyDatesLastChecked": "2026-12-01",
     "faqs": [
       {
         "question": "Who is the Host Resource Hub for?",
@@ -106,7 +131,7 @@
       "icon": "compass",
       "rulesContent": false,
       "intro": "Work out whether short-term letting suits your home before you spend anything. These guides cover what it involves, what it costs to set up, mortgage consent and how it compares with a long-term let.",
-      "seoTitle": "Getting Started With Short-Term Letting in Ireland",
+      "seoTitle": "Is Short-Term Letting Right for Your Home? Starter Guides",
       "seoDescription": "Is short-term letting right for your home? Plain guides for Irish owners on what it involves, setup costs, mortgage consent and long-term let vs holiday let.",
       "items": [
         "how-to-rent-out-your-holiday-home-in-ireland-beginners-guide-2026",
@@ -148,7 +173,11 @@
         "can-short-term-let-hosts-claim-tax-relief-in-ireland",
         "how-much-does-liability-insurance-cost-for-an-irish-holiday-let",
         "protect-holiday-rental-property",
-        "fire-safety-checklist-holiday-lets-ireland"
+        "fire-safety-checklist-holiday-lets-ireland",
+        "official-failte-register",
+        "official-failte-planning",
+        "official-dete-guide",
+        "official-planning-statement"
       ],
       "nextStep": {
         "label": "Next: what a manager does and what it costs",
@@ -385,7 +414,8 @@
       "whyRead": "Step by step: what the register is, what you need and how to get each unit registered.",
       "stage": "both",
       "format": "guide",
-      "featured": true
+      "featured": true,
+      "lastChecked": "2026-12-01"
     },
     "do-i-need-planning-permission-to-airbnb-my-house-in-ireland": {
       "linkType": "post",
@@ -393,7 +423,8 @@
       "whyRead": "Whether your home needs planning permission to be let short-term, and what to do if it does.",
       "stage": "both",
       "format": "guide",
-      "featured": true
+      "featured": true,
+      "lastChecked": "2026-12-01"
     },
     "under-20000-plan-to-23-october-2028": {
       "linkType": "post",
@@ -411,7 +442,8 @@
       "whyRead": "The short version of the new rules: who is covered, the dates and where planning comes in.",
       "stage": "both",
       "format": "guide",
-      "featured": false
+      "featured": false,
+      "lastChecked": "2026-12-01"
     },
     "how-long-does-short-term-letting-registration-take-in-ireland": {
       "linkType": "post",
@@ -870,6 +902,50 @@
       "stage": "both",
       "format": "guide",
       "featured": false
+    },
+    "official-failte-register": {
+      "linkType": "external",
+      "url": "https://www.failteireland.ie/en/short-term-letting-register",
+      "source": "Fáilte Ireland",
+      "title": "Short-Term Letting Register",
+      "whyRead": "The official register page: where registration happens and the latest status.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-failte-planning": {
+      "linkType": "external",
+      "url": "https://www.failteireland.ie/en/short-term-letting-register/planning-information",
+      "source": "Fáilte Ireland",
+      "title": "Short-term letting: planning information",
+      "whyRead": "What Fáilte Ireland says about planning permission and registering.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-dete-guide": {
+      "linkType": "external",
+      "url": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "source": "Department of Enterprise, Tourism and Employment",
+      "title": "Short-term letting in Ireland: what you need to know",
+      "whyRead": "The Department's own summary of who must register and the dates.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-planning-statement": {
+      "linkType": "external",
+      "url": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/publications/national-planning-statement-short-term-letting-2026/",
+      "source": "Department of Housing, Local Government and Heritage",
+      "title": "National Planning Statement: Short-Term Letting 2026",
+      "whyRead": "The planning policy itself, including the list of 25 larger built-up areas.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
     }
   }
 }
