@@ -1,0 +1,965 @@
+{
+  "market": "ie",
+  "hub": {
+    "title": "Host Resource Hub",
+    "intro": "Everything a short-term rental host in Ireland needs, in one place: getting started, the rules, bookings, tools, day-to-day running and where to get help. Free to read, written in plain English, and every rules guide links to its official source.",
+    "seoTitle": "Host Resource Hub for Irish Short-Term Lets | Sos Stays",
+    "seoDescription": "Free guides for Irish short-term rental hosts: getting started, rules and compliance, bookings, software, operations and getting help. Pick your stage to begin.",
+    "stageQuestion": "Where are you right now?",
+    "showAllLabel": "Show me everything",
+    "formHeading": "Is your home a fit for Sos Stays?",
+    "formIntro": "We manage rural homes and homes in towns of under 20,000 people in Louth, Wexford and Clare. Tell us about your place and we will tell you honestly whether we are the right fit. If we are not, we will say so.",
+    "keyDates": [
+      {
+        "date": "2026-12-02",
+        "label": "The date the Department of Enterprise gives for registration opening. Check Fáilte Ireland's register page to confirm it is live.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html"
+      },
+      {
+        "date": "2027-02-01",
+        "label": "Existing operational properties must be registered.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/"
+      },
+      {
+        "date": "2027-02-02",
+        "label": "All listings must show a registration number.",
+        "sourceName": "Department of Enterprise, Tourism and Employment",
+        "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/"
+      },
+      {
+        "date": "2028-10-23",
+        "label": "Outside the 25 larger built-up areas, you must have change-of-use planning permission by this date, unless exempted.",
+        "sourceName": "Fáilte Ireland",
+        "sourceUrl": "https://www.failteireland.ie/en/short-term-letting-register/planning-information"
+      }
+    ],
+    "keyDatesLastChecked": "2026-12-01",
+    "faqs": [
+      {
+        "question": "Who is the Host Resource Hub for?",
+        "answer": "Anyone who lets, or is thinking of letting, a home to guests in Ireland for short stays. It is written for owners of rural homes and homes in smaller towns, but most of it applies anywhere in the Republic of Ireland."
+      },
+      {
+        "question": "Is the Host Resource Hub free?",
+        "answer": "Yes. Every guide is free to read and you do not need to sign up or give us your details."
+      },
+      {
+        "question": "Is this legal, tax or insurance advice?",
+        "answer": "No. It is general information. Rules, tax and insurance depend on your own circumstances, so check the official sources we link to and talk to a qualified adviser before you act."
+      },
+      {
+        "question": "How do I know the rules guides are up to date?",
+        "answer": "Each rules guide shows the date it was last checked against the official source, and links to that source so you can check it yourself."
+      },
+      {
+        "question": "Does Sos Stays manage homes everywhere in Ireland?",
+        "answer": "No. Sos Stays manages rural homes and homes in towns of under 20,000 people in Louth, Wexford and Clare. The guides here are for every host, whether or not we could manage your home."
+      }
+    ],
+    "sections": [
+      "starting-out",
+      "rules-and-compliance",
+      "marketing-and-bookings",
+      "software-and-tools",
+      "operations",
+      "getting-help"
+    ],
+    "researching": {
+      "buttonLabel": "I'm researching short-term letting",
+      "sectionOrder": [
+        "starting-out",
+        "rules-and-compliance",
+        "getting-help",
+        "operations",
+        "marketing-and-bookings",
+        "software-and-tools"
+      ],
+      "leadHeading": "Start here",
+      "leadText": "New to this? Read these in order. By the end you will know whether short-term letting suits your home and what it would take.",
+      "featuredItems": [
+        "how-to-rent-out-your-holiday-home-in-ireland-beginners-guide-2026",
+        "long-term-let-or-holiday-let-rural-ireland",
+        "is-short-term-letting-profitable-in-ireland-in",
+        "str-rules-ireland-what-hosts-need-to-know",
+        "comparing-str-property-management-companies-ireland-by-model-2026"
+      ],
+      "cta": {
+        "label": "Ask us whether your home is a fit",
+        "href": "/resources#fit"
+      },
+      "guideTitle": "Getting started with short-term letting in Ireland",
+      "guideIntro": "Thinking about letting your home to guests but not sure where to begin? This is the reading path we would give a friend. It starts with whether it suits your home at all, moves on to the rules, and ends with what help is out there. Take it one page at a time.",
+      "guideSeoTitle": "Getting Started With Short-Term Letting in Ireland",
+      "guideSeoDescription": "A step-by-step reading path for Irish owners new to short-term letting: is it right for your home, the rules, the costs and where to get help.",
+      "searchPrompts": [
+        "Is short-term letting right for my home?",
+        "Do I need planning permission?",
+        "Long-term let or holiday let?",
+        "What does it cost to set up?",
+        "What does a manager actually do?"
+      ]
+    },
+    "hosting": {
+      "buttonLabel": "I'm already hosting",
+      "sectionOrder": [
+        "operations",
+        "marketing-and-bookings",
+        "software-and-tools",
+        "rules-and-compliance",
+        "getting-help",
+        "starting-out"
+      ],
+      "leadHeading": "Fix the thing that's costing you time",
+      "leadText": "Already have guests coming? Start with whatever is eating your week.",
+      "featuredItems": [
+        "stop-double-bookings-airbnb-and-direct",
+        "send-check-in-instructions-automatically",
+        "vacation-rental-guest-messaging",
+        "respond-to-negative-reviews",
+        "is-dynamic-pricing-worth-it-for-short-term-lets-in-ireland",
+        "irelands-short-term-letting-register-hosts-guide-2026"
+      ],
+      "cta": {
+        "label": "See what a manager would take off your plate",
+        "href": "/resources/getting-help"
+      },
+      "guideTitle": "Resources for hosts who are already letting",
+      "guideIntro": "You have a listing and guests, and probably less free time than you had before. This page puts the practical guides first: running the place, filling more nights and the tools that save hours. The compliance dates every host needs are here too.",
+      "guideSeoTitle": "Resources for Irish Short-Term Let Hosts Already Letting",
+      "guideSeoDescription": "For hosts already letting in Ireland: guides to operations, bookings, software and current compliance dates, in the order that saves you the most time.",
+      "searchPrompts": [
+        "How do I stop double bookings?",
+        "How should I reply to a bad review?",
+        "When do I have to register?",
+        "How do I get more direct bookings?",
+        "Is dynamic pricing worth it?"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "slug": "starting-out",
+      "title": "Getting started",
+      "icon": "compass",
+      "rulesContent": false,
+      "intro": "Work out whether short-term letting suits your home before you spend anything. These guides cover what it involves, what it costs to set up, mortgage consent and how it compares with a long-term let.",
+      "seoTitle": "Is Short-Term Letting Right for Your Home? Starter Guides",
+      "seoDescription": "Is short-term letting right for your home? Plain guides for Irish owners on what it involves, setup costs, mortgage consent and long-term let vs holiday let.",
+      "items": [
+        "how-to-rent-out-your-holiday-home-in-ireland-beginners-guide-2026",
+        "long-term-let-or-holiday-let-rural-ireland",
+        "is-short-term-letting-profitable-in-ireland-in",
+        "how-much-can-i-earn-renting-my-property-on-airbnb-in-ireland",
+        "rental-yield-calculation",
+        "holiday-home-investment",
+        "can-i-rent-out-my-house-on-airbnb-if-i-have-a-mortgage-in-ireland",
+        "how-much-does-it-cost-to-furnish-a-self-catering-holiday-home",
+        "letting-an-inherited-family-home-or-granny-flat",
+        "seasonal-rental-demand"
+      ],
+      "nextStep": {
+        "label": "Next: check the rules that apply to your home",
+        "href": "/resources/rules-and-compliance"
+      },
+      "softLink": {
+        "label": "See how Sos Stays management works",
+        "href": "/landlords"
+      }
+    },
+    {
+      "slug": "rules-and-compliance",
+      "title": "Rules and compliance",
+      "icon": "scale",
+      "rulesContent": true,
+      "intro": "The register, planning, tax, insurance and fire safety, in plain English. Each guide links to the official source so you can check it yourself.",
+      "seoTitle": "Short-Term Letting Rules and Compliance in Ireland",
+      "seoDescription": "Register, planning, tax, insurance and fire safety for Irish short-term let hosts. Plain guides linking to official sources, each with a last-checked date.",
+      "items": [
+        "page-rules-hub",
+        "irelands-short-term-letting-register-hosts-guide-2026",
+        "do-i-need-planning-permission-to-airbnb-my-house-in-ireland",
+        "under-20000-plan-to-23-october-2028",
+        "str-rules-ireland-what-hosts-need-to-know",
+        "how-long-does-short-term-letting-registration-take-in-ireland",
+        "declare-airbnb-rental-income-to-revenue-2026",
+        "can-short-term-let-hosts-claim-tax-relief-in-ireland",
+        "how-much-does-liability-insurance-cost-for-an-irish-holiday-let",
+        "protect-holiday-rental-property",
+        "fire-safety-checklist-holiday-lets-ireland",
+        "official-failte-register",
+        "official-failte-planning",
+        "official-dete-guide",
+        "official-planning-statement"
+      ],
+      "nextStep": {
+        "label": "Next: what a manager does and what it costs",
+        "href": "/resources/getting-help"
+      },
+      "softLink": {
+        "label": "Not sure? See what a manager would take on",
+        "href": "/resources/getting-help"
+      }
+    },
+    {
+      "slug": "marketing-and-bookings",
+      "title": "Marketing and bookings",
+      "icon": "megaphone",
+      "rulesContent": false,
+      "intro": "Get found, get booked and rely less on any one platform. Guides on listings, photos, pricing, direct bookings and reaching guests.",
+      "seoTitle": "Marketing and Bookings for Irish Holiday Lets",
+      "seoDescription": "Listings, photos, pricing and direct bookings for Irish short-term let hosts. Practical guides to getting found and relying less on one platform.",
+      "items": [
+        "airbnb-listing-optimization",
+        "vacation-rental-pricing",
+        "increase-direct-bookings",
+        "is-it-worth-listing-directly-instead-of-on-airbnb-in",
+        "take-direct-bookings-without-paying-ota-commission",
+        "how-much-does-it-cost-to-switch-from-airbnb-to-direct-bookings",
+        "airbnb-revenue-management",
+        "is-dynamic-pricing-worth-it-for-short-term-lets-in-ireland",
+        "how-much-does-professional-photography-cost-for-an-airbnb-listing",
+        "optimise-airbnb-listing-ai-search-guide",
+        "airbnb-ai-search-every-change-2026",
+        "ai-search-airbnb-build-your-own-brand",
+        "google-business-profile-more-direct-bookings",
+        "how-to-list-guest-house-bb-on-google-hotel-finder",
+        "move-expedia-guests-to-direct-booking",
+        "move-airbnb-reviews-to-your-own-booking-site",
+        "reach-more-holidaymakers",
+        "corporate-contractor-bookings-airbnb-hosts-ireland"
+      ],
+      "nextStep": {
+        "label": "Next: the tools that save you time",
+        "href": "/resources/software-and-tools"
+      },
+      "softLink": {
+        "label": "See how Sos Stays management works",
+        "href": "/landlords"
+      }
+    },
+    {
+      "slug": "software-and-tools",
+      "title": "Software and tools",
+      "icon": "wrench",
+      "rulesContent": false,
+      "intro": "The tools that take the busywork out of hosting: channel managers, pricing tools, smart locks and guest messaging. Honest comparisons, with no tool recommended just to fill a list.",
+      "seoTitle": "Software and Tools for Irish Short-Term Let Hosts",
+      "seoDescription": "Channel managers, pricing tools, smart locks and guest messaging for Irish holiday let hosts. Honest comparisons and set-up guides.",
+      "items": [
+        "sos-stays-software-stack",
+        "best-airbnb-revenue-management-tools-compared-2026",
+        "direct-booking-airbnb-alternative-tools-compared-2026",
+        "connect-smart-lock-self-catering-listing",
+        "stop-double-bookings-airbnb-and-direct",
+        "send-check-in-instructions-automatically",
+        "add-booking-widget-holiday-home-website"
+      ],
+      "nextStep": {
+        "label": "Next: check your compliance dates",
+        "href": "/resources/rules-and-compliance"
+      },
+      "softLink": {
+        "label": "See how Sos Stays management works",
+        "href": "/landlords"
+      }
+    },
+    {
+      "slug": "operations",
+      "title": "Operations",
+      "icon": "clipboard-check",
+      "rulesContent": false,
+      "intro": "The day-to-day: cleaning, check-in, guest experience, maintenance and looking after a home you do not live beside.",
+      "seoTitle": "Running a Holiday Let in Ireland: Operations Guides",
+      "seoDescription": "Cleaning, check-in, guest messaging, reviews, maintenance and remote management for Irish holiday let hosts, especially in rural areas.",
+      "items": [
+        "improve-guest-experience",
+        "vacation-rental-guest-messaging",
+        "respond-to-negative-reviews",
+        "managing-a-rural-holiday-home-remotely",
+        "finding-and-keeping-a-cleaner-rural-ireland",
+        "changeover-day-and-seasonal-maintenance-checklist"
+      ],
+      "nextStep": {
+        "label": "Next: fill more nights",
+        "href": "/resources/marketing-and-bookings"
+      },
+      "softLink": {
+        "label": "Not sure? See what a manager would take on",
+        "href": "/resources/getting-help"
+      }
+    },
+    {
+      "slug": "getting-help",
+      "title": "Getting help",
+      "icon": "life-buoy",
+      "rulesContent": false,
+      "intro": "What a manager does, how fees work, the questions to ask and how to keep control of your own listing. Read these before you talk to anyone, including us.",
+      "seoTitle": "Getting Help With Your Holiday Let: Managers and Fees",
+      "seoDescription": "What a short-term let manager does, how fees work, questions to ask and how to keep control of your listing. Plain guides for Irish owners.",
+      "items": [
+        "short-term-rental-management",
+        "how-to-choose-best-airbnb-management-company-ireland",
+        "comparing-str-property-management-companies-ireland-by-model-2026",
+        "keeping-control-of-your-listing-with-a-manager",
+        "how-much-does-short-let-property-management-cost-in-ireland",
+        "serviced-accommodation-management",
+        "going-direct-from-airbnb-letting-management-guide",
+        "holiday-cottage-boyne-valley-sos-stays-vs-diy-management",
+        "landlords-guide-short-let-management-boyne-valley",
+        "landlords-guide-short-let-management-wexford-coast",
+        "best-short-let-property-management-companies-in-louth-in",
+        "best-short-let-property-management-companies-in-wexford-in",
+        "page-landlords",
+        "page-pricing",
+        "page-pricing-louth",
+        "page-pricing-wexford",
+        "page-pricing-clare",
+        "page-contact"
+      ],
+      "nextStep": {
+        "label": "Next: tell us about your home",
+        "href": "/resources#fit"
+      },
+      "softLink": {
+        "label": "Read our pricing page",
+        "href": "/pricing"
+      }
+    }
+  ],
+  "items": {
+    "how-to-rent-out-your-holiday-home-in-ireland-beginners-guide-2026": {
+      "linkType": "post",
+      "postSlug": "how-to-rent-out-your-holiday-home-in-ireland-beginners-guide-2026",
+      "whyRead": "The whole journey in one read: registration, planning, insurance, setup, listing and pricing.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": true
+    },
+    "long-term-let-or-holiday-let-rural-ireland": {
+      "linkType": "post",
+      "postSlug": "long-term-let-or-holiday-let-rural-ireland",
+      "whyRead": "An honest side-by-side of the two routes for a rural Irish home, so you can pick the one that suits you.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": true,
+      "newPage": true,
+      "title": "Long-term let or holiday let? An honest comparison for rural Irish homes"
+    },
+    "is-short-term-letting-profitable-in-ireland-in": {
+      "linkType": "post",
+      "postSlug": "is-short-term-letting-profitable-in-ireland-in",
+      "whyRead": "What makes a short let pay, and the running costs and rules that eat into it.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": true
+    },
+    "how-much-can-i-earn-renting-my-property-on-airbnb-in-ireland": {
+      "linkType": "post",
+      "postSlug": "how-much-can-i-earn-renting-my-property-on-airbnb-in-ireland",
+      "whyRead": "Why no calculator gives one true number, and what really decides your return.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "rental-yield-calculation": {
+      "linkType": "post",
+      "postSlug": "rental-yield-calculation",
+      "whyRead": "How to work out gross and net yield for a long let and a short let.",
+      "stage": "researching",
+      "format": "tool",
+      "featured": false
+    },
+    "holiday-home-investment": {
+      "linkType": "post",
+      "postSlug": "holiday-home-investment",
+      "whyRead": "Costs, tax and rules to weigh up before buying a holiday home to let.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "can-i-rent-out-my-house-on-airbnb-if-i-have-a-mortgage-in-ireland": {
+      "linkType": "post",
+      "postSlug": "can-i-rent-out-my-house-on-airbnb-if-i-have-a-mortgage-in-ireland",
+      "whyRead": "Why you need your lender's consent first, and what else to check before you list.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": true
+    },
+    "how-much-does-it-cost-to-furnish-a-self-catering-holiday-home": {
+      "linkType": "post",
+      "postSlug": "how-much-does-it-cost-to-furnish-a-self-catering-holiday-home",
+      "whyRead": "Where a furnishing budget goes, room by room, and the costs people forget.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "letting-an-inherited-family-home-or-granny-flat": {
+      "linkType": "post",
+      "postSlug": "letting-an-inherited-family-home-or-granny-flat",
+      "whyRead": "What to sort out first if the home came to you through family, or the space is a granny flat.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false,
+      "newPage": true,
+      "title": "Letting an inherited or family home, or a granny flat"
+    },
+    "seasonal-rental-demand": {
+      "linkType": "post",
+      "postSlug": "seasonal-rental-demand",
+      "whyRead": "When bookings peak and dip in Ireland, and how owners plan around it.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-rules-hub": {
+      "linkType": "page",
+      "path": "/short-term-letting-register-ireland",
+      "title": "Short-term letting rules in Ireland: the rules hub",
+      "whyRead": "Start here for the rules: one page that points to the register, planning and tax guides.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true
+    },
+    "irelands-short-term-letting-register-hosts-guide-2026": {
+      "linkType": "post",
+      "postSlug": "irelands-short-term-letting-register-hosts-guide-2026",
+      "whyRead": "Step by step: what the register is, what you need and how to get each unit registered.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true,
+      "lastChecked": "2026-12-01"
+    },
+    "do-i-need-planning-permission-to-airbnb-my-house-in-ireland": {
+      "linkType": "post",
+      "postSlug": "do-i-need-planning-permission-to-airbnb-my-house-in-ireland",
+      "whyRead": "Whether your home needs planning permission to be let short-term, and what to do if it does.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true,
+      "lastChecked": "2026-12-01"
+    },
+    "under-20000-plan-to-23-october-2028": {
+      "linkType": "post",
+      "postSlug": "under-20000-plan-to-23-october-2028",
+      "whyRead": "A dated action plan for homes in towns of under 20,000 people and rural areas.",
+      "stage": "both",
+      "format": "checklist",
+      "featured": true,
+      "newPage": true,
+      "title": "Under 20,000 people: your plan to the 23 October 2028 planning date"
+    },
+    "str-rules-ireland-what-hosts-need-to-know": {
+      "linkType": "post",
+      "postSlug": "str-rules-ireland-what-hosts-need-to-know",
+      "whyRead": "The short version of the new rules: who is covered, the dates and where planning comes in.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "how-long-does-short-term-letting-registration-take-in-ireland": {
+      "linkType": "post",
+      "postSlug": "how-long-does-short-term-letting-registration-take-in-ireland",
+      "whyRead": "What actually takes the time when you register, so you can get your papers ready.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "declare-airbnb-rental-income-to-revenue-2026": {
+      "linkType": "post",
+      "postSlug": "declare-airbnb-rental-income-to-revenue-2026",
+      "whyRead": "How to declare short-let income to Revenue and which form applies to you.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "can-short-term-let-hosts-claim-tax-relief-in-ireland": {
+      "linkType": "post",
+      "postSlug": "can-short-term-let-hosts-claim-tax-relief-in-ireland",
+      "whyRead": "Which running costs you can claim, and why Rent-a-Room relief does not apply.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "how-much-does-liability-insurance-cost-for-an-irish-holiday-let": {
+      "linkType": "post",
+      "postSlug": "how-much-does-liability-insurance-cost-for-an-irish-holiday-let",
+      "whyRead": "What public liability cover is for and what drives the cost.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "protect-holiday-rental-property": {
+      "linkType": "post",
+      "postSlug": "protect-holiday-rental-property",
+      "whyRead": "What to tell your insurer and the policy conditions that keep a claim valid.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "fire-safety-checklist-holiday-lets-ireland": {
+      "linkType": "post",
+      "postSlug": "fire-safety-checklist-holiday-lets-ireland",
+      "whyRead": "A room-by-room fire safety checklist, with the official guidance behind each point.",
+      "stage": "both",
+      "format": "checklist",
+      "featured": false,
+      "newPage": true,
+      "title": "Fire safety checklist for holiday lets in Ireland"
+    },
+    "airbnb-listing-optimization": {
+      "linkType": "post",
+      "postSlug": "airbnb-listing-optimization",
+      "whyRead": "A practical pass through photos, title, amenities and pricing on your listing.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "vacation-rental-pricing": {
+      "linkType": "post",
+      "postSlug": "vacation-rental-pricing",
+      "whyRead": "How to find your break-even rate and adjust for season and events.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "increase-direct-bookings": {
+      "linkType": "post",
+      "postSlug": "increase-direct-bookings",
+      "whyRead": "Practical ways to win more bookings that do not come through a platform.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "is-it-worth-listing-directly-instead-of-on-airbnb-in": {
+      "linkType": "post",
+      "postSlug": "is-it-worth-listing-directly-instead-of-on-airbnb-in",
+      "whyRead": "When listing direct pays off and when a platform still earns its fee.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "take-direct-bookings-without-paying-ota-commission": {
+      "linkType": "post",
+      "postSlug": "take-direct-bookings-without-paying-ota-commission",
+      "whyRead": "How to set up a direct booking channel, step by step.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "how-much-does-it-cost-to-switch-from-airbnb-to-direct-bookings": {
+      "linkType": "post",
+      "postSlug": "how-much-does-it-cost-to-switch-from-airbnb-to-direct-bookings",
+      "whyRead": "What you stop paying and what replaces it when you move to direct bookings.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "airbnb-revenue-management": {
+      "linkType": "post",
+      "postSlug": "airbnb-revenue-management",
+      "whyRead": "Pricing, minimum stays and what to track across the year.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "is-dynamic-pricing-worth-it-for-short-term-lets-in-ireland": {
+      "linkType": "post",
+      "postSlug": "is-dynamic-pricing-worth-it-for-short-term-lets-in-ireland",
+      "whyRead": "An honest look at when dynamic pricing helps and when manual pricing still wins.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "how-much-does-professional-photography-cost-for-an-airbnb-listing": {
+      "linkType": "post",
+      "postSlug": "how-much-does-professional-photography-cost-for-an-airbnb-listing",
+      "whyRead": "What a listing shoot involves and what changes the quote.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "optimise-airbnb-listing-ai-search-guide": {
+      "linkType": "post",
+      "postSlug": "optimise-airbnb-listing-ai-search-guide",
+      "whyRead": "An audit to get your listing ready for Airbnb's AI search.",
+      "stage": "hosting",
+      "format": "checklist",
+      "featured": false
+    },
+    "airbnb-ai-search-every-change-2026": {
+      "linkType": "post",
+      "postSlug": "airbnb-ai-search-every-change-2026",
+      "whyRead": "What has actually changed in Airbnb search, and what is only host chatter.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "ai-search-airbnb-build-your-own-brand": {
+      "linkType": "post",
+      "postSlug": "ai-search-airbnb-build-your-own-brand",
+      "whyRead": "Our view on why AI search is a reason to build demand of your own.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "google-business-profile-more-direct-bookings": {
+      "linkType": "post",
+      "postSlug": "google-business-profile-more-direct-bookings",
+      "whyRead": "Set up a Google Business Profile with a direct booking link.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "how-to-list-guest-house-bb-on-google-hotel-finder": {
+      "linkType": "post",
+      "postSlug": "how-to-list-guest-house-bb-on-google-hotel-finder",
+      "whyRead": "What a guest house or B&B needs to appear in Google's hotel search.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "move-expedia-guests-to-direct-booking": {
+      "linkType": "post",
+      "postSlug": "move-expedia-guests-to-direct-booking",
+      "whyRead": "How to invite past platform guests to book direct without breaking platform rules.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "move-airbnb-reviews-to-your-own-booking-site": {
+      "linkType": "post",
+      "postSlug": "move-airbnb-reviews-to-your-own-booking-site",
+      "whyRead": "Why you cannot export reviews, and the permission-based way to rebuild that trust.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "reach-more-holidaymakers": {
+      "linkType": "post",
+      "postSlug": "reach-more-holidaymakers",
+      "whyRead": "Where holidaymakers look and what they respond to.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "corporate-contractor-bookings-airbnb-hosts-ireland": {
+      "linkType": "post",
+      "postSlug": "corporate-contractor-bookings-airbnb-hosts-ireland",
+      "whyRead": "How to win longer corporate and contractor stays in the quiet months.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "sos-stays-software-stack": {
+      "linkType": "post",
+      "postSlug": "sos-stays-software-stack",
+      "whyRead": "The tools we actually use to run holiday homes, why we chose them and the alternatives.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true,
+      "newPage": true,
+      "title": "The Sos Stays software stack"
+    },
+    "best-airbnb-revenue-management-tools-compared-2026": {
+      "linkType": "post",
+      "postSlug": "best-airbnb-revenue-management-tools-compared-2026",
+      "whyRead": "Six pricing and market-data tools compared on strengths and limits.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "direct-booking-airbnb-alternative-tools-compared-2026": {
+      "linkType": "post",
+      "postSlug": "direct-booking-airbnb-alternative-tools-compared-2026",
+      "whyRead": "Direct booking and channel management tools compared by name.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "connect-smart-lock-self-catering-listing": {
+      "linkType": "post",
+      "postSlug": "connect-smart-lock-self-catering-listing",
+      "whyRead": "Guest codes, calendar sync and an offline fallback for rural homes.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true
+    },
+    "stop-double-bookings-airbnb-and-direct": {
+      "linkType": "post",
+      "postSlug": "stop-double-bookings-airbnb-and-direct",
+      "whyRead": "Keep calendars in step across platforms and your own site.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "send-check-in-instructions-automatically": {
+      "linkType": "post",
+      "postSlug": "send-check-in-instructions-automatically",
+      "whyRead": "The trigger, template and timing to send arrival details without lifting a finger.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "add-booking-widget-holiday-home-website": {
+      "linkType": "post",
+      "postSlug": "add-booking-widget-holiday-home-website",
+      "whyRead": "Add a booking widget to your own website and keep its calendar in sync.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false
+    },
+    "improve-guest-experience": {
+      "linkType": "post",
+      "postSlug": "improve-guest-experience",
+      "whyRead": "A walk through the stay from booking to checkout, with checklists.",
+      "stage": "hosting",
+      "format": "checklist",
+      "featured": true
+    },
+    "vacation-rental-guest-messaging": {
+      "linkType": "post",
+      "postSlug": "vacation-rental-guest-messaging",
+      "whyRead": "What to send before, during and after a stay, and what to automate.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "respond-to-negative-reviews": {
+      "linkType": "post",
+      "postSlug": "respond-to-negative-reviews",
+      "whyRead": "How to reply to a bad review: timing, structure and what never to say.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true
+    },
+    "managing-a-rural-holiday-home-remotely": {
+      "linkType": "post",
+      "postSlug": "managing-a-rural-holiday-home-remotely",
+      "whyRead": "How to run a rural holiday home when you live an hour or a flight away.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": true,
+      "newPage": true,
+      "title": "Managing a rural holiday home remotely"
+    },
+    "finding-and-keeping-a-cleaner-rural-ireland": {
+      "linkType": "post",
+      "postSlug": "finding-and-keeping-a-cleaner-rural-ireland",
+      "whyRead": "Where to look for a cleaner in a rural area, and how to keep a good one.",
+      "stage": "hosting",
+      "format": "guide",
+      "featured": false,
+      "newPage": true,
+      "title": "Finding and keeping a cleaner in rural Ireland"
+    },
+    "changeover-day-and-seasonal-maintenance-checklist": {
+      "linkType": "post",
+      "postSlug": "changeover-day-and-seasonal-maintenance-checklist",
+      "whyRead": "A changeover-day list and a season-by-season maintenance list to print.",
+      "stage": "hosting",
+      "format": "checklist",
+      "featured": false,
+      "newPage": true,
+      "title": "Changeover day and seasonal maintenance checklist"
+    },
+    "short-term-rental-management": {
+      "linkType": "post",
+      "postSlug": "short-term-rental-management",
+      "whyRead": "What short-term rental management involves and what owners should expect.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true
+    },
+    "how-to-choose-best-airbnb-management-company-ireland": {
+      "linkType": "post",
+      "postSlug": "how-to-choose-best-airbnb-management-company-ireland",
+      "whyRead": "Ten questions to ask a manager, and the red flags to watch for.",
+      "stage": "researching",
+      "format": "checklist",
+      "featured": true
+    },
+    "comparing-str-property-management-companies-ireland-by-model-2026": {
+      "linkType": "post",
+      "postSlug": "comparing-str-property-management-companies-ireland-by-model-2026",
+      "whyRead": "Full-service, co-hosting, listing-only or flat fee: how each model is priced.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": true
+    },
+    "keeping-control-of-your-listing-with-a-manager": {
+      "linkType": "post",
+      "postSlug": "keeping-control-of-your-listing-with-a-manager",
+      "whyRead": "Who owns the listing, the reviews and the guest list, and what to put in writing.",
+      "stage": "both",
+      "format": "guide",
+      "featured": true,
+      "newPage": true,
+      "title": "Keeping control of your listing when you hire a manager"
+    },
+    "how-much-does-short-let-property-management-cost-in-ireland": {
+      "linkType": "post",
+      "postSlug": "how-much-does-short-let-property-management-cost-in-ireland",
+      "whyRead": "What drives the cost of management and what to check is included.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "serviced-accommodation-management": {
+      "linkType": "post",
+      "postSlug": "serviced-accommodation-management",
+      "whyRead": "The daily tasks behind a managed short let.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "going-direct-from-airbnb-letting-management-guide": {
+      "linkType": "post",
+      "postSlug": "going-direct-from-airbnb-letting-management-guide",
+      "whyRead": "Self-managed, Airbnb-only or commission-based management compared.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "holiday-cottage-boyne-valley-sos-stays-vs-diy-management": {
+      "linkType": "post",
+      "postSlug": "holiday-cottage-boyne-valley-sos-stays-vs-diy-management",
+      "whyRead": "Doing it yourself against handing it over, set side by side.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "landlords-guide-short-let-management-boyne-valley": {
+      "linkType": "post",
+      "postSlug": "landlords-guide-short-let-management-boyne-valley",
+      "whyRead": "A local guide for owners in the Boyne Valley.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "landlords-guide-short-let-management-wexford-coast": {
+      "linkType": "post",
+      "postSlug": "landlords-guide-short-let-management-wexford-coast",
+      "whyRead": "A local guide for owners on the Wexford coast.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "best-short-let-property-management-companies-in-louth-in": {
+      "linkType": "post",
+      "postSlug": "best-short-let-property-management-companies-in-louth-in",
+      "whyRead": "Management options for Louth owners, compared.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "best-short-let-property-management-companies-in-wexford-in": {
+      "linkType": "post",
+      "postSlug": "best-short-let-property-management-companies-in-wexford-in",
+      "whyRead": "Management options for Wexford owners, compared.",
+      "stage": "researching",
+      "format": "guide",
+      "featured": false
+    },
+    "page-landlords": {
+      "linkType": "page",
+      "path": "/landlords",
+      "title": "How Sos Stays management works",
+      "whyRead": "What we take on, how handover works and how to send us your SOS.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-pricing": {
+      "linkType": "page",
+      "path": "/pricing",
+      "title": "Sos Stays management pricing",
+      "whyRead": "How our commission works and what it covers.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-pricing-louth": {
+      "linkType": "page",
+      "path": "/pricing/louth",
+      "title": "Holiday let management in Co. Louth",
+      "whyRead": "Local detail for owners in Co. Louth.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-pricing-wexford": {
+      "linkType": "page",
+      "path": "/pricing/wexford",
+      "title": "Holiday let management in Co. Wexford",
+      "whyRead": "Local detail for owners in Co. Wexford.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-pricing-clare": {
+      "linkType": "page",
+      "path": "/pricing/clare",
+      "title": "Holiday let management in Co. Clare",
+      "whyRead": "Local detail for owners in Co. Clare.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "page-contact": {
+      "linkType": "page",
+      "path": "/contact",
+      "title": "Talk to Sos Stays",
+      "whyRead": "Ask us a question. No commitment.",
+      "stage": "both",
+      "format": "guide",
+      "featured": false
+    },
+    "official-failte-register": {
+      "linkType": "external",
+      "url": "https://www.failteireland.ie/en/short-term-letting-register",
+      "source": "Fáilte Ireland",
+      "title": "Short-Term Letting Register",
+      "whyRead": "The official register page: where registration happens and the latest status.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-failte-planning": {
+      "linkType": "external",
+      "url": "https://www.failteireland.ie/en/short-term-letting-register/planning-information",
+      "source": "Fáilte Ireland",
+      "title": "Short-term letting: planning information",
+      "whyRead": "What Fáilte Ireland says about planning permission and registering.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-dete-guide": {
+      "linkType": "external",
+      "url": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "source": "Department of Enterprise, Tourism and Employment",
+      "title": "Short-term letting in Ireland: what you need to know",
+      "whyRead": "The Department's own summary of who must register and the dates.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    },
+    "official-planning-statement": {
+      "linkType": "external",
+      "url": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/publications/national-planning-statement-short-term-letting-2026/",
+      "source": "Department of Housing, Local Government and Heritage",
+      "title": "National Planning Statement: Short-Term Letting 2026",
+      "whyRead": "The planning policy itself, including the list of 25 larger built-up areas.",
+      "stage": "both",
+      "format": "official",
+      "featured": false,
+      "lastChecked": "2026-12-01"
+    }
+  }
+}
