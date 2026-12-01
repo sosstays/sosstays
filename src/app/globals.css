@@ -481,3 +481,43 @@ body {
 .shop-carousel-track::-webkit-scrollbar {
   display: none;
 }
+
+/* Statistics infographics (/statistics). Bars grow, donuts sweep and lines
+   draw once the graphic scrolls into view: <StatMotion> sets data-run.
+   Everything is wrapped in (scripting: enabled) + no-preference, so with
+   JavaScript off or reduced motion on the finished chart is simply shown.
+   Keep in step with GRAPHIC_MOTION_CSS in src/lib/stats/svg.ts, which the
+   chrome-less /embed route inlines. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-stat-motion] .sg-bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--sg-i, 0) * 70ms);
+  }
+  [data-stat-motion] .sg-arc {
+    transition: stroke-dashoffset 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-stat-motion] .sg-line {
+    transition: stroke-dashoffset 1400ms ease-out;
+  }
+  [data-stat-motion] .sg-fade {
+    transition: opacity 500ms ease-out calc(300ms + var(--sg-i, 0) * 70ms);
+  }
+  [data-stat-motion]:not([data-run]) .sg-bar {
+    transform: scaleX(0);
+  }
+  [data-stat-motion]:not([data-run]) .sg-arc {
+    stroke-dashoffset: var(--sg-len);
+  }
+  [data-stat-motion]:not([data-run]) .sg-line {
+    stroke-dashoffset: 1;
+  }
+  [data-stat-motion]:not([data-run]) .sg-fade {
+    opacity: 0;
+  }
+}
+.sg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

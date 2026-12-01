@@ -1,0 +1,53 @@
+name: Statistics daily scan
+
+# Checks the approved statistics sources for new or changed pages once a
+# day and files anything it finds in Sanity for a person to review. It
+# never publishes. See "Statistics hub" in the README.
+#
+# Scheduled workflows only run from the repository's default branch.
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # 06:17 UTC daily, off the hour to avoid the queue
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: check the sources but write nothing to Sanity"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stats-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+      SANITY_DATASET: ${{ vars.SANITY_DATASET }}
+      SANITY_WRITE_TOKEN: ${{ secrets.SANITY_STATS_WRITE_TOKEN }}
+      STATS_SCAN_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+      STATS_DIGEST_WEBHOOK_URL: ${{ secrets.STATS_DIGEST_WEBHOOK_URL }}
+      # Optional AI step. OFF unless the repository variable STATS_SCAN_AI is
+      # set to "on". It costs money per run: read the README first.
+      STATS_SCAN_AI: ${{ vars.STATS_SCAN_AI || 'off' }}
+      STATS_SCAN_AI_MODEL: ${{ vars.STATS_SCAN_AI_MODEL }}
+      STATS_SCAN_AI_MAX_CALLS: ${{ vars.STATS_SCAN_AI_MAX_CALLS }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The scan itself has no dependencies. The Anthropic SDK is fetched
+      # only when the AI step is switched on.
+      - name: Install the Anthropic SDK (AI step only)
+        if: ${{ vars.STATS_SCAN_AI == 'on' }}
+        run: npm install --no-save --no-package-lock @anthropic-ai/sdk
+      - name: Run the scan
+        run: node scripts/stats/scan.mjs

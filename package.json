@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:stats": "tsx --env-file=.env.local --test tests/stats.test.ts",
+    "stats:seed": "node --env-file=.env.local scripts/stats/seed-import.mjs",
+    "stats:scan": "node --env-file=.env.local scripts/stats/scan.mjs"
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.1",

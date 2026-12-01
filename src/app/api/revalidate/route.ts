@@ -23,6 +23,15 @@ export async function POST(req: NextRequest) {
   revalidatePath("/", "layout");
   revalidatePath("/sitemap.xml");
   revalidatePath("/llms.txt");
+  // The statistics hub's files. Its pages are covered by the layout
+  // revalidation above; the feeds and the per-figure graphics and embeds
+  // are Route Handlers, so they are named here. A dynamic segment is only
+  // regenerated when it is next requested.
+  revalidatePath("/statistics.csv");
+  revalidatePath("/statistics.json");
+  revalidatePath("/statistics/[slug]/image.png", "page");
+  revalidatePath("/statistics/[slug]/image.svg", "page");
+  revalidatePath("/embed/stat/[slug]", "page");
 
   return NextResponse.json({ revalidated: true, type: body?._type ?? null, slug: body?.slug ?? null });
 }

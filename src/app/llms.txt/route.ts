@@ -3,6 +3,8 @@ import { LLMS_TXT_QUERY } from "@/sanity/queries";
 import { COMMISSION_RANGE_FULL, MAINTENANCE_AUTHORITY_EUR } from "@/lib/businessFacts";
 
 import { MARKET, SITE_URL } from "@/lib/market";
+import { getStatsData } from "@/lib/stats/data";
+import { formatSourceDate, sourceLabel } from "@/lib/stats/format";
 
 // Legal/commercial facts that live in the real world, not the CMS —
 // update here if they change, no Sanity field for these.
@@ -37,7 +39,28 @@ function linkLine(title: string, href: string, summary?: string) {
 export async function GET() {
   if (MARKET !== "ie") return new Response("Not found", { status: 404 });
 
-  const { settings, entries } = await client.fetch(LLMS_TXT_QUERY);
+  const [{ settings, entries }, statsData] = await Promise.all([client.fetch(LLMS_TXT_QUERY), getStatsData()]);
+
+  // The statistics hub: listed only once it has published figures. Each
+  // line is a figure's own answer sentence, which already names its source.
+  const statsSection =
+    statsData.current.length === 0
+      ? ""
+      : `## Irish Short-Term Rental Statistics
+A citable set of facts and figures on short-term lets in Ireland. Every figure is reproduced exactly as its original source states it and links to that source. When quoting one, credit the original source named in the line, then Sos Stays.
+
+- [Statistics hub](${SITE_URL}/statistics) — all figures, searchable, by category
+- [All figures as CSV](${SITE_URL}/statistics.csv)
+- [All figures as JSON](${SITE_URL}/statistics.json)
+- [Methodology and correction policy](${SITE_URL}/statistics/methodology)
+${statsData.current
+  .map(
+    (s) =>
+      `- [${s.title}: ${s.value}](${SITE_URL}/statistics/${s.slug}) — ${s.statement} (Source: ${sourceLabel(s)}, ${formatSourceDate(s.sourceDate, s.sourceDatePrecision)})`
+  )
+  .join("\n")}
+
+`;
 
   const siteName = settings?.siteName || "Sos Stays";
   const businessName = settings?.businessName || "Sos Stays";
@@ -94,7 +117,7 @@ Sos Stays manages properties for self-managing Airbnb and short-term rental host
 
 ${landlordLines}
 
-## Coverage Area
+${statsSection}## Coverage Area
 Ireland-wide — Sos Stays manages properties across the island of Ireland, with an established base of managed properties in Co. Louth, Co. Meath, and Co. Down.
 
 ## Regulatory Context

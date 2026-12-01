@@ -20,6 +20,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
+import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -288,6 +289,14 @@ export default async function BlogPostPage({ params }: Props) {
                     <BlogPostListItem key={related._id} post={related} />
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Host-facing posts point at the statistics hub; guest posts
+                keep the trip-planning card only. */}
+            {post.tags?.includes("landlord") && (
+              <div className="mb-9 last:mb-0 empty:hidden">
+                <StatsHubPromo variant="sidebar" />
               </div>
             )}
 

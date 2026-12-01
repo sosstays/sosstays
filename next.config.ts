@@ -7,9 +7,24 @@ const noIndexHeaders =
     ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
     : [];
 
+// Clickjacking protection: no page may be shown inside a frame on another
+// site. The one exception is /embed/*, the chrome-less statistic graphics
+// that exist to be framed (src/app/embed/stat/[slug]/route.ts sets its own
+// `frame-ancestors *`). X-Frame-Options is the legacy header, kept for old
+// browsers alongside CSP frame-ancestors.
+const frameHeaders = [
+  {
+    source: "/((?!embed/).*)",
+    headers: [
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+    ],
+  },
+];
+
 const nextConfig: NextConfig = {
   async headers() {
-    return noIndexHeaders;
+    return [...noIndexHeaders, ...frameHeaders];
   },
   async redirects() {
     return [

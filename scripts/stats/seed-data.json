@@ -1,0 +1,649 @@
+{
+  "_readme": "Seed set for the statistics hub. Imported as DRAFTS by scripts/stats/seed-import.mjs. Every figure was read in the original source on 2026-12-01; check each one against its sourceUrl again before publishing and set lastVerified. reviewNotes are internal and never shown on the site.",
+  "market": "ie",
+  "hub": {
+    "title": "Irish short-term rental statistics",
+    "intro": "Facts and figures on short-term lets in Ireland, each with its original source, date and link. We publish only what a source states: nothing here is estimated or rounded by us. Free to quote with a credit to the original source.",
+    "seoTitle": "Irish Short-Term Rental Statistics | Sos Stays",
+    "seoDescription": "Sourced facts and figures on short-term lets in Ireland: market size, seasonality, pricing, the register, planning and tax. Every figure links to its source.",
+    "featured": [
+      "platform-booked-guest-nights-ireland-2025",
+      "summer-share-of-short-let-guest-nights-2025",
+      "airbnb-short-term-lets-ireland-september-2025",
+      "international-share-of-short-let-guest-nights-2025",
+      "average-airbnb-nightly-price-ireland-2025",
+      "short-term-letting-register-opening-date"
+    ],
+    "howToCite": "Please credit the original publisher of the figure first, then Sos Stays as the place you found it, with a link to the statistic's page. Each page has a ready-made citation you can copy.",
+    "correctionsEmail": "info@sosstays.com",
+    "faqs": [
+      {
+        "question": "Can I use these figures in my own article or report?",
+        "answer": "Yes. Quote the figure, credit the original source named beside it, and link to the statistic's page on Sos Stays so readers can check it. Each source keeps its own copyright and licence, which we list on the methodology page."
+      },
+      {
+        "question": "How often are the figures updated?",
+        "answer": "We check our sources regularly and every statistic shows the date it was last verified. When a source publishes a new figure, the old one is kept and marked as superseded, so a number never changes without a record."
+      },
+      {
+        "question": "What if I find a mistake?",
+        "answer": "Tell us at info@sosstays.com with the page link and the source you are comparing against. We check every report against the original document and publish a note on the page if a figure is corrected."
+      }
+    ],
+    "methodology": [
+      "Every figure on these pages comes from a named, published source: a State body, an official statistics office, a research institute or an industry body. We record the document title, the publication date and a link to the exact page or file where the figure appears.",
+      "We publish figures exactly as the source states them. We do not estimate, round, or fill gaps. If a source does not state a figure, it does not appear here. Where we have worked something out ourselves from published figures, it is labelled \"Sos Stays calculation\" and the sum is shown.",
+      "Before a figure is published, a person opens the source and confirms the number, the period it covers and the place it refers to. The date of that check is shown as \"last verified\".",
+      "A daily automated check looks for new or changed pages at sources that permit automated access. It only flags changes for a person to review. It never publishes a figure.",
+      "Most figures describe a sample, a single platform or a particular date, and each page notes the limits the source itself attaches. Figures from different sources often measure different things and should not be added together."
+    ],
+    "correctionPolicy": [
+      "If a source revises a figure, we publish the new figure as a new statistic and mark the old one as superseded, with a link between the two. The old page stays online.",
+      "If we have made an error, we correct it, and the page carries a dated note saying what changed.",
+      "To report an error, email info@sosstays.com with the page link and the source you are comparing against."
+    ]
+  },
+  "categories": [
+    { "slug": "market-size", "title": "Market size", "order": 1, "intro": "How many short-term lets there are in Ireland and how many nights guests spend in them." },
+    { "slug": "seasonality-and-occupancy", "title": "Seasonality and occupancy", "order": 2, "intro": "When guests stay, how demand moves through the year and how full properties are." },
+    { "slug": "pricing-and-revenue", "title": "Pricing and revenue", "order": 3, "intro": "Published nightly prices and revenue figures. These describe what sources measured, not what any one property will earn." },
+    { "slug": "regulation-and-register", "title": "Regulation and register", "order": 4, "intro": "Key dates, fees and definitions for Ireland's Short-Term Letting Register." },
+    { "slug": "planning", "title": "Planning", "order": 5, "intro": "Planning rules and thresholds that apply to short-term letting." },
+    { "slug": "tax", "title": "Tax", "order": 6, "intro": "Revenue thresholds and limits that matter to short-term let hosts. This is not tax advice." },
+    { "slug": "guests-and-tourism-demand", "title": "Guests and tourism demand", "order": 7, "intro": "Who stays in Irish short-term lets, where they come from and where they go." },
+    { "slug": "management-and-fees", "title": "Management and fees", "order": 8, "intro": "How short-term lets are run: hosts, portfolios and the costs of selling a stay." }
+  ],
+  "sources": [
+    {
+      "key": "eurostat", "name": "Eurostat", "publisher": "Eurostat, the statistical office of the European Union",
+      "url": "https://ec.europa.eu/eurostat", "licence": "CC BY 4.0", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: reuse authorised under CC BY 4.0; the dissemination API is the intended route for automated access. Do not poll the /eurostat/en/search Atom feeds (disallowed in robots.txt).",
+      "scanRecommended": true,
+      "watchUrls": [
+        { "label": "Platform short-stay nights by month (tour_ce_omn12), Ireland", "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_ce_omn12?geo=IE&format=JSON&lang=EN" },
+        { "label": "Platform short-stay guest nights by NUTS 3 region (tour_ce_oan3)", "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_ce_oan3?format=JSON&lang=EN" }
+      ]
+    },
+    {
+      "key": "iscf", "name": "Irish Self-Catering Federation", "publisher": "The Irish Self Catering Federation (ISCF)",
+      "url": "https://iscf.ie", "licence": "All rights reserved. Quoted with attribution.", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: no website terms of use; the server returned 403 to an identifying non-browser client. Do not scan without asking ISCF for permission. Check by hand.",
+      "scanRecommended": false, "watchUrls": []
+    },
+    {
+      "key": "housing-agency", "name": "The Housing Agency", "publisher": "The Housing Agency (research by Indecon International Economic and Strategic Consultants)",
+      "url": "https://www.housingagency.ie", "licence": "All rights reserved. Quoted with attribution.", "checkFrequency": "quarterly",
+      "notes": "Terms checked 2026-12-01: terms page is empty; robots.txt allows generic agents but blocks named AI crawlers and reserves rights against AI training. Unclear: leave off until you decide. If enabled, never run the optional AI step on it.",
+      "scanRecommended": false,
+      "watchUrls": [ { "label": "Publications", "url": "https://www.housingagency.ie/publications/" } ]
+    },
+    {
+      "key": "cso", "name": "Central Statistics Office", "publisher": "Central Statistics Office (CSO)",
+      "url": "https://www.cso.ie", "licence": "CC BY 4.0", "checkFrequency": "weekly",
+      "notes": "Terms checked 2026-12-01: statistics are free to reuse under CC BY 4.0 with the source acknowledged; no robots restrictions found. Prefer the PxStat API.",
+      "scanRecommended": true,
+      "watchUrls": [
+        { "label": "Latest releases", "url": "https://www.cso.ie/en/csolatestreleases/" },
+        { "label": "PxStat: overseas trips to Ireland (TMQ01)", "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TMQ01/JSON-stat/2.0/en" }
+      ]
+    },
+    {
+      "key": "failte-ireland", "name": "Fáilte Ireland", "publisher": "Fáilte Ireland, the National Tourism Development Authority",
+      "url": "https://www.failteireland.ie", "licence": "Copyright Fáilte Ireland. Quoted with attribution.", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: the terms of use forbid access by bots, crawlers or scrapers without written authorisation. DO NOT SCAN. The scan script refuses this host. Check by hand, or ask Fáilte Ireland for written permission.",
+      "scanRecommended": false, "watchUrls": []
+    },
+    {
+      "key": "dete", "name": "Department of Enterprise, Tourism and Employment", "publisher": "Department of Enterprise, Tourism and Employment",
+      "url": "https://enterprise.gov.ie", "licence": "PSI re-use licence", "checkFrequency": "weekly",
+      "notes": "Terms checked 2026-12-01: enterprise.gov.ie allows crawling and says content may be re-used under the PSI licence. gov.ie pages returned 403 to non-browser clients, so watch enterprise.gov.ie only.",
+      "scanRecommended": true,
+      "watchUrls": [
+        { "label": "Short-term letting in Ireland: what you need to know", "url": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/" }
+      ]
+    },
+    {
+      "key": "dhlgh", "name": "Department of Housing, Local Government and Heritage", "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/", "licence": "Not confirmed (gov.ie terms could not be read)", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: gov.ie returned 403 to non-browser clients and its terms could not be read. Leave off; check by hand.",
+      "scanRecommended": false, "watchUrls": []
+    },
+    {
+      "key": "revenue", "name": "Revenue", "publisher": "Office of the Revenue Commissioners",
+      "url": "https://www.revenue.ie", "licence": "CC BY 4.0 (PSI licence)", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: re-use is free under a CC BY 4.0-conformant PSI licence. Attribution wording Revenue asks for: \"Information provided courtesy of the Revenue Commissioners under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence\".",
+      "scanRecommended": true,
+      "watchUrls": [
+        { "label": "VAT thresholds", "url": "https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx" },
+        { "label": "Rent-a-room relief", "url": "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-a-room-relief/index.aspx" }
+      ]
+    },
+    {
+      "key": "esri", "name": "ESRI", "publisher": "Economic and Social Research Institute (ESRI)",
+      "url": "https://www.esri.ie", "licence": "Per publication (recent reports carry CC BY 4.0; not confirmed site-wide)", "checkFrequency": "weekly",
+      "notes": "Terms checked 2026-12-01: no terms page found; robots.txt does not restrict publications. Watch the public RSS feed only.",
+      "scanRecommended": true,
+      "watchUrls": [ { "label": "ESRI RSS feed", "url": "https://www.esri.ie/rss.xml" } ]
+    },
+    {
+      "key": "tourism-ireland", "name": "Tourism Ireland", "publisher": "Tourism Ireland",
+      "url": "https://www.tourismireland.com", "licence": "Copyright Tourism Ireland. No reproduction without written permission.", "checkFrequency": "monthly",
+      "notes": "Terms checked 2026-12-01: bots are not mentioned, but content may not be stored in a retrieval system without written permission. Unclear: leave off until you decide. No seed figures use this source.",
+      "scanRecommended": false,
+      "watchUrls": [ { "label": "Research", "url": "https://www.tourismireland.com/research" } ]
+    },
+    {
+      "key": "rtb", "name": "Residential Tenancies Board", "publisher": "Residential Tenancies Board (RTB)",
+      "url": "https://rtb.ie", "licence": "Personal, non-commercial use only", "checkFrequency": "manual",
+      "notes": "Terms checked 2026-12-01: the terms of use forbid any automated process or software robot. DO NOT SCAN. The scan script refuses this host. RTB rent data also appears through CSO PxStat and ESRI.",
+      "scanRecommended": false, "watchUrls": []
+    },
+    {
+      "key": "airroi", "name": "AirROI", "publisher": "AirROI",
+      "url": "https://www.airroi.com", "licence": "Proprietary. Republishing needs a paid licence.", "checkFrequency": "manual",
+      "notes": "Terms checked 2026-12-01 (terms last updated 10 September 2026): automated access and scraping are forbidden, and publishing their data needs a commercial or API licence. DO NOT SCAN. The scan script refuses this host. No seed figures use this source.",
+      "scanRecommended": false, "watchUrls": []
+    }
+  ],
+  "stats": [
+    {
+      "slug": "platform-booked-guest-nights-ireland-2025",
+      "title": "Guest nights in Irish short-term rentals booked through online platforms",
+      "value": "8,419,318", "unit": "guest-nights", "unitLabel": "guest nights in 2025", "numericValue": 8419318,
+      "statement": "Ireland recorded 8,419,318 guest nights in short-term rentals booked through online platforms in 2025, according to the Irish Self-Catering Federation's analysis of Eurostat data.",
+      "explanation": "Guests spent about 8.4 million nights in Irish short-term rentals booked on the large online platforms in 2025, up from 6,911,663 in 2019.",
+      "periodLabel": "2025", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "market-size", "source": "iscf",
+      "sourceTitle": "Ireland's Short-Term Rental Market: What Eurostat Reveals — and What the Statistics Cannot Tell Us About Housing",
+      "sourceDate": "2026-11-01", "sourceDatePrecision": "month",
+      "sourceUrl": "https://iscf.ie/irelands-str-eurostat-data-reveals/",
+      "sourceQuote": "recorded 8,419,318 guest nights in 2025, compared with 6,911,663 in 2019",
+      "methodNote": "The ISCF report uses Eurostat's data on short-stay accommodation offered via online platforms, which the source describes as including Airbnb, Booking.com and Expedia Group. The figure counts nights booked on those platforms only, not direct bookings, and measures activity rather than the number of properties.",
+      "chartType": "comparison",
+      "chartSeries": [
+        { "label": "2019", "value": 6911663, "display": "6,911,663" },
+        { "label": "2025", "value": 8419318, "display": "8,419,318", "highlight": true }
+      ],
+      "reviewNotes": "Cross-checked 2026-12-01 against Eurostat tour_ce_omn12 (2025 total 8,419,318) and tour_ce_oan3 (Ireland 2019: 6,911,663). Eurostat metadata says Tripadvisor stopped supplying data at the end of 2024, which affects 2019 vs 2025 comparisons: confirm that wording at https://ec.europa.eu/eurostat/cache/metadata/en/tour_ce_esms.htm and consider adding it to the method note."
+    },
+    {
+      "slug": "airbnb-short-term-lets-ireland-september-2025",
+      "title": "Short-term lets listed on Airbnb in Ireland",
+      "value": "28,342", "unit": "properties", "unitLabel": "short-term lets on Airbnb", "numericValue": 28342,
+      "statement": "There were 28,342 short-term lets available on Airbnb in Ireland on 26 September 2025, according to an Indecon research report for The Housing Agency.",
+      "explanation": "A snapshot of Airbnb on one day found just over 28,000 entire homes and private rooms offered for stays of 21 days or under.",
+      "periodLabel": "26 September 2025", "periodStart": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "market-size", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "Executive summary (PDF p. 5) and Table 2.12 (PDF p. 29)",
+      "sourceQuote": "there were 28,342 STLs available on Airbnb in Ireland",
+      "methodNote": "Based on an Inside Airbnb snapshot taken on 26 September 2025. Counts entire homes and private rooms with a minimum stay of 21 days or under. Airbnb only: the report says this likely underestimates total listings, while dormant listings mean it may overstate active stock.",
+      "chartType": "bar",
+      "chartSeries": [
+        { "label": "Dublin", "value": 9176, "display": "9,176", "highlight": true },
+        { "label": "South-West", "value": 5010, "display": "5,010" },
+        { "label": "West", "value": 4135, "display": "4,135" },
+        { "label": "Border", "value": 3290, "display": "3,290" },
+        { "label": "Mid-West", "value": 2285, "display": "2,285" },
+        { "label": "South-East", "value": 2004, "display": "2,004" },
+        { "label": "Mid-East", "value": 1837, "display": "1,837" },
+        { "label": "Midlands", "value": 605, "display": "605" }
+      ],
+      "reviewNotes": "Regional series from Table 2.12 (sums to 28,342)."
+    },
+    {
+      "slug": "entire-home-airbnb-listings-ireland-2025",
+      "title": "Entire homes among Airbnb short-term lets in Ireland",
+      "value": "20,151", "unit": "properties", "unitLabel": "entire homes on Airbnb", "numericValue": 20151,
+      "statement": "Entire homes made up 20,151 of the 28,342 short-term lets on Airbnb in Ireland on 26 September 2025, or 71.1%, according to an Indecon research report for The Housing Agency.",
+      "explanation": "About seven in ten Airbnb short-term lets in Ireland were whole properties; the rest were private rooms.",
+      "periodLabel": "26 September 2025", "periodStart": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "market-size", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "PDF p. 5 and p. 24",
+      "methodNote": "Based on an Inside Airbnb snapshot taken on 26 September 2025. The report calls entire-home listings \"commercial tourism listings\". Private rooms numbered 8,191 (28.9%).",
+      "chartType": "comparison",
+      "chartSeries": [
+        { "label": "Entire homes", "value": 20151, "display": "20,151", "highlight": true },
+        { "label": "Private rooms", "value": 8191, "display": "8,191" }
+      ],
+      "reviewNotes": "No short verbatim quote captured: add one from PDF p. 24 when verifying."
+    },
+    {
+      "slug": "airbnb-hosts-ireland-2025",
+      "title": "Hosts with short-term lets on Airbnb in Ireland",
+      "value": "19,406", "unit": "people", "unitLabel": "Airbnb hosts", "numericValue": 19406,
+      "statement": "Ireland's Airbnb short-term lets were offered by 19,406 hosts on 26 September 2025, according to an Indecon research report for The Housing Agency.",
+      "explanation": "Roughly 19,400 hosts were behind the short-term lets listed on Airbnb in Ireland.",
+      "periodLabel": "26 September 2025", "periodStart": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "market-size", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "PDF p. 27",
+      "methodNote": "Based on an Inside Airbnb snapshot taken on 26 September 2025. Airbnb only.",
+      "chartType": "big-number",
+      "reviewNotes": "No short verbatim quote captured: add one from PDF p. 27 when verifying."
+    },
+    {
+      "slug": "unoccupied-holiday-homes-census-2022",
+      "title": "Unoccupied holiday homes in Ireland",
+      "value": "66,956", "unit": "properties", "unitLabel": "unoccupied holiday homes", "numericValue": 66956,
+      "statement": "Census 2022 counted 66,956 unoccupied holiday homes in Ireland, up 8% from 62,148 in 2016, according to the Central Statistics Office.",
+      "explanation": "On Census night in April 2022, almost 67,000 dwellings were recorded as holiday homes with nobody staying in them.",
+      "periodLabel": "Census night, 3 April 2022", "periodStart": "2022-04-03",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "market-size", "source": "cso",
+      "sourceTitle": "Census of Population 2022 Profile 2 – Housing in Ireland: Housing Stock",
+      "sourceDate": "2023-07-27", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.cso.ie/en/releasesandpublications/ep/p-cpp2/censusofpopulation2022profile2-housinginireland/housingstock/",
+      "sourceQuote": "rose by 8% from 62,148 to 66,956",
+      "methodNote": "Holiday homes are dwellings classed as unoccupied holiday homes by census enumerators. This is not a count of short-term lets: a holiday home may never be let, and many short-term lets are not holiday homes.",
+      "chartType": "comparison",
+      "chartSeries": [
+        { "label": "Census 2016", "value": 62148, "display": "62,148" },
+        { "label": "Census 2022", "value": 66956, "display": "66,956", "highlight": true }
+      ]
+    },
+    {
+      "slug": "summer-share-of-short-let-guest-nights-2025",
+      "title": "Share of Irish short-let guest nights in June to August",
+      "value": "44.9%", "unit": "percent", "unitLabel": "of the year's guest nights fall in June to August", "numericValue": 44.9,
+      "statement": "June to August generated 44.9% of Ireland's platform-booked short-term rental guest nights in 2025, according to the Irish Self-Catering Federation's analysis of Eurostat data.",
+      "explanation": "Close to half of a year's short-let guest nights in Ireland fall in the three summer months.",
+      "periodLabel": "June to August 2025", "periodStart": "2025-06-01", "periodEnd": "2025-08-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "seasonality-and-occupancy", "source": "iscf",
+      "sourceTitle": "Ireland's Short-Term Rental Market: What Eurostat Reveals — and What the Statistics Cannot Tell Us About Housing",
+      "sourceDate": "2026-11-01", "sourceDatePrecision": "month",
+      "sourceUrl": "https://iscf.ie/irelands-str-eurostat-data-reveals/",
+      "sourceQuote": "the three summer months (June–August) generated 44.9% of total annual STR demand",
+      "methodNote": "Share of guest nights booked through the online platforms that report to Eurostat. Direct bookings are not counted.",
+      "chartType": "donut",
+      "reviewNotes": "Cross-checked 2026-12-01 against Eurostat tour_ce_omn12: June 939,183 + July 1,351,801 + August 1,489,966 = 3,780,950 of 8,419,318."
+    },
+    {
+      "slug": "august-guest-nights-irish-short-lets-2025",
+      "title": "Guest nights in August, the busiest month for Irish platform-booked short lets",
+      "value": "1,489,966", "unit": "guest-nights", "unitLabel": "guest nights in August 2025", "numericValue": 1489966,
+      "statement": "Guests spent 1,489,966 nights in Irish short-term rentals booked through online platforms in August 2025, against 217,880 in January 2025, according to Eurostat.",
+      "explanation": "August brought almost seven times as many short-let guest nights as January.",
+      "periodLabel": "August 2025", "periodStart": "2025-08-01", "periodEnd": "2025-08-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "seasonality-and-occupancy", "source": "eurostat",
+      "sourceTitle": "Short-stay accommodation offered via online platforms by months, residence of the guest and NUTS 1 and NUTS 2 region (tour_ce_omn12)",
+      "sourceDate": "2026-10-02", "sourceDatePrecision": "day",
+      "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_omn12/default/table",
+      "sourceLocation": "Ireland (IE), nights spent, 2025-08 and 2025-01",
+      "methodNote": "Nights spent in short-stay accommodation booked through the online platforms that share data with Eurostat. Direct bookings are not counted. The source date is the date Eurostat last updated the table when we read it.",
+      "chartType": "comparison",
+      "chartSeries": [
+        { "label": "January 2025", "value": 217880, "display": "217,880" },
+        { "label": "August 2025", "value": 1489966, "display": "1,489,966", "highlight": true }
+      ],
+      "reviewNotes": "Read from the Eurostat dissemination API on 2026-12-01. The ISCF report words these as \"approximately 1.49 million\" and \"218,000\"."
+    },
+    {
+      "slug": "overseas-bednights-june-to-september-2025",
+      "title": "Share of overseas tourist bednights in Ireland between June and September",
+      "value": "48%", "unit": "percent", "unitLabel": "of overseas bednights fall in June to September", "numericValue": 48,
+      "statement": "June to September accounted for 48% of overseas tourists' bednights in Ireland in 2025, according to Fáilte Ireland's Business of Tourism Report 2026.",
+      "explanation": "Nearly half of the nights overseas visitors spend in Ireland fall in four months of the year.",
+      "periodLabel": "June to September 2025", "periodStart": "2025-06-01", "periodEnd": "2025-09-30",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "seasonality-and-occupancy", "source": "failte-ireland",
+      "sourceTitle": "Business of Tourism Report 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.failteireland.ie/5608854e-b2c7-0144-a5f6-88a7e629b0a4/7f4abe80-ece1-472a-9b7c-54b3dc7d7d29/industry-insights-business-of-tourism-report-2026.pdf",
+      "sourceLocation": "p. 21",
+      "sourceQuote": "48% of overseas bednights arise over the peak season.",
+      "methodNote": "Covers all overseas tourists and all accommodation types, not short-term lets alone. The report says it is based on data up to June 2026 and that chart values are subject to rounding. The same page puts 42% of overseas arrivals in the June to September peak.",
+      "chartType": "donut",
+      "reviewNotes": "The report carries no publication date; the cover says data up to June 2026."
+    },
+    {
+      "slug": "self-catering-occupancy-ireland-2023",
+      "title": "Average occupancy of self-catering units in Ireland",
+      "value": "62 per cent", "unit": "percent", "unitLabel": "average self-catering unit occupancy", "numericValue": 62,
+      "statement": "Average self-catering unit occupancy in Ireland was 62 per cent in 2023, according to Fáilte Ireland research cited in a report by economist Jim Power for the Irish Self-Catering Federation.",
+      "explanation": "On average, self-catering units were occupied a little under two-thirds of the time in 2023.",
+      "periodLabel": "2023", "periodStart": "2023-01-01", "periodEnd": "2023-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "seasonality-and-occupancy", "source": "iscf",
+      "sourceTitle": "An Analysis of the Self-Catering Sector in Ireland (Ireland's Short Term Rental Industry 2024, report by Jim Power)",
+      "sourceDate": "2024-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://iscf.ie/jim-power-report-analysis-of-self-catering-sector-ireland/",
+      "sourceQuote": "average self-catering unit occupancy in 2023 was 62 per cent",
+      "methodNote": "The report attributes the figure to Fáilte Ireland research. It is a national average: occupancy varies widely by season, location and property.",
+      "chartType": "donut",
+      "reviewNotes": "Second-hand: ISCF/Jim Power citing Fáilte Ireland. If the original Fáilte Ireland occupancy publication can be found, cite that instead."
+    },
+    {
+      "slug": "short-breaks-share-of-domestic-holiday-trips",
+      "title": "Share of Irish residents' domestic holiday trips that are short breaks of one to three nights",
+      "value": "85%", "unit": "percent", "unitLabel": "of domestic holiday trips are 1 to 3 nights", "numericValue": 85,
+      "statement": "Short holidays of one to three nights account for 85% of Irish residents' domestic holiday trips, according to Fáilte Ireland's Business of Tourism Report 2026.",
+      "explanation": "Most holidays Irish residents take at home are short breaks, which also make up 80% of domestic holiday spend.",
+      "periodLabel": "2025", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "seasonality-and-occupancy", "source": "failte-ireland",
+      "sourceTitle": "Business of Tourism Report 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.failteireland.ie/5608854e-b2c7-0144-a5f6-88a7e629b0a4/7f4abe80-ece1-472a-9b7c-54b3dc7d7d29/industry-insights-business-of-tourism-report-2026.pdf",
+      "sourceLocation": "p. 22",
+      "sourceQuote": "accounting for 85% of all holiday trips and 80% of holiday spend",
+      "methodNote": "The sentence in the report gives no year; the charts beside it use the CSO Household Travel Survey for 2025, which excludes visitors from Northern Ireland.",
+      "chartType": "donut",
+      "reviewNotes": "Period: the source sentence is undated; 2025 is inferred from the adjacent charts. Reword the period label if you would rather not state a year."
+    },
+    {
+      "slug": "average-annual-revenue-active-airbnb-listing-ireland",
+      "title": "Average estimated annual revenue of an active Airbnb listing in Ireland",
+      "value": "€16,648", "unit": "eur", "unitLabel": "average estimated annual revenue per active listing", "numericValue": 16648,
+      "statement": "Active Airbnb listings in Ireland made an average estimated annual revenue of €16,648 in the year to September 2025, according to an Indecon research report for The Housing Agency.",
+      "explanation": "This is an average across very different listings and an estimate in the underlying data, not what any one property will earn.",
+      "periodLabel": "Year to 26 September 2025", "periodStart": "2024-09-26", "periodEnd": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "pricing-and-revenue", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "Executive summary (PDF p. 6) and Table 2.10 (PDF p. 27)",
+      "sourceQuote": "active listings made an average annual revenue of €16,648",
+      "methodNote": "Revenue is estimated in the Inside Airbnb data; the report does not explain the estimation method and notes the sample may not represent the whole market. \"Active\" means the listing had a guest review after 26 September 2024. It is a mean before costs, fees and tax.",
+      "chartType": "bar",
+      "chartSeries": [
+        { "label": "All active listings", "value": 16647.8, "display": "€16,648", "highlight": true },
+        { "label": "Entire property", "value": 19159.98, "display": "€19,159.98" },
+        { "label": "Private room", "value": 8440.1, "display": "€8,440.10" }
+      ]
+    },
+    {
+      "slug": "average-airbnb-nightly-price-ireland-2025",
+      "title": "Average nightly price of an Airbnb in Ireland",
+      "value": "€196", "unit": "eur", "unitLabel": "average price per night", "numericValue": 196,
+      "statement": "The average daily cost of an Airbnb in Ireland was €196 a night on 26 September 2025, according to an Indecon research report for The Housing Agency.",
+      "explanation": "The mean asking price across all Airbnb listing types was just under €200 a night; the median was lower, at €138.",
+      "periodLabel": "26 September 2025", "periodStart": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "pricing-and-revenue", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "Table 2.9 (PDF p. 27)",
+      "sourceQuote": "the daily cost of an Airbnb in Ireland is €196 a night",
+      "methodNote": "Mean asking prices in an Inside Airbnb snapshot taken on 26 September 2025, not prices actually paid. Airbnb only.",
+      "chartType": "bar",
+      "chartSeries": [
+        { "label": "All listings", "value": 196.19, "display": "€196.19", "highlight": true },
+        { "label": "Entire property", "value": 227.27, "display": "€227.27" },
+        { "label": "Private room", "value": 103.19, "display": "€103.19" }
+      ]
+    },
+    {
+      "slug": "days-per-month-to-match-long-term-rent-coastal",
+      "title": "Days of short-term letting a month needed to match long-term rent in coastal areas",
+      "value": "6-8 days", "unit": "days", "unitLabel": "of short-term letting a month to match long-term rent",
+      "statement": "A property in non-urban coastal areas of Ireland needs to be let for only 6-8 days a month as a short-term let to match long-term rental revenue, according to ESRI research cited in an Indecon report for The Housing Agency.",
+      "explanation": "On a simple price comparison using 2023 data, a week or so of short lets a month brought in the same as a month of long-term rent in coastal areas; in Dublin City it was 8-10 days.",
+      "periodLabel": "2023", "periodStart": "2023-01-01", "periodEnd": "2023-12-31",
+      "geographyType": "region", "geographyName": "Non-urban coastal areas",
+      "category": "pricing-and-revenue", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "PDF p. 54 (printed p. 40), Table 3.1",
+      "sourceQuote": "need to be let for only 6-8 days per month",
+      "methodNote": "Indecon cites Devane, Kelly and Slaymaker (2025), \"Profiling short-term let usage across Ireland\", ESRI Research Series No. 208. The report calls it a simple price comparison of short-term nightly prices with rents for new tenancies in 2023. It takes no account of costs, vacancy or tax.",
+      "chartType": "big-number",
+      "reviewNotes": "Second-hand: verify in the ESRI report itself (https://doi.org/10.26504/rs208) and consider citing ESRI directly."
+    },
+    {
+      "slug": "short-term-letting-register-opening-date",
+      "title": "Opening date of Ireland's Short-Term Letting Register",
+      "value": "2 December 2026", "unit": "date", "unitLabel": "Short-Term Letting Register opens",
+      "statement": "Ireland's Short-Term Letting Register opens for registration on Wednesday, 2 December 2026, according to the Department of Enterprise, Tourism and Employment.",
+      "explanation": "Hosts can register short-term lets with Fáilte Ireland from this date.",
+      "periodLabel": "From 2 December 2026", "periodStart": "2026-12-02",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "regulation-and-register", "source": "dete",
+      "sourceTitle": "National Short-Term Letting Register to open on Wednesday",
+      "sourceDate": "2026-11-27", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html",
+      "sourceQuote": "Registration can be completed at www.shorttermletsregister.ie from Wednesday, 2 December 2026.",
+      "methodNote": "Earlier Government statements in May and June 2026 gave 1 December 2026 as the opening date.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "short-term-let-definition-21-nights",
+      "title": "Maximum stay that counts as a short-term let under Ireland's register",
+      "value": "21 nights", "unit": "nights", "unitLabel": "or less per stay counts as a short-term let", "numericValue": 21,
+      "statement": "Hosts offering accommodation for stays of 21 nights or less must register the property with Fáilte Ireland, according to the Department of Enterprise, Tourism and Employment.",
+      "explanation": "The limit applies to each stay, not to the number of nights let in a year.",
+      "periodLabel": "From 2 December 2026", "periodStart": "2026-12-02",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "regulation-and-register", "source": "dete",
+      "sourceTitle": "Short-term letting in Ireland – what you need to know",
+      "sourceDate": "2026-12-01", "sourceDatePrecision": "accessed",
+      "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "sourceQuote": "stays of 21 nights or less must register their property with Fáilte Ireland",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "short-term-letting-registration-fee",
+      "title": "Annual fee to register a short-term let in Ireland",
+      "value": "€25.00", "unit": "eur", "unitLabel": "a year for each registered unit", "numericValue": 25,
+      "statement": "A nominal annual registration fee of €25.00 applies to each unit on Ireland's Short-Term Letting Register, according to the Department of Enterprise, Tourism and Employment.",
+      "explanation": "Each property or unit a host registers costs €25 a year.",
+      "periodLabel": "From 2 December 2026", "periodStart": "2026-12-02",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "regulation-and-register", "source": "dete",
+      "sourceTitle": "Short-term letting in Ireland – what you need to know",
+      "sourceDate": "2026-12-01", "sourceDatePrecision": "accessed",
+      "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "sourceQuote": "A nominal annual registration fee of €25.00 will apply for each registered unit.",
+      "methodNote": "Fáilte Ireland's register FAQ gives the same fee and says a registration is valid for 12 months.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "registration-deadline-existing-short-term-lets",
+      "title": "Deadline for existing short-term lets in Ireland to register",
+      "value": "1 February 2027", "unit": "date", "unitLabel": "deadline for existing short-term lets to register",
+      "statement": "Existing operational short-term let properties in Ireland must be registered by 1 February 2027, according to the Department of Enterprise, Tourism and Employment.",
+      "explanation": "Hosts already letting have two months from the register opening; from 2 February 2027 every listing must show a registration number.",
+      "periodLabel": "By 1 February 2027", "periodStart": "2026-12-02", "periodEnd": "2027-02-01",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "regulation-and-register", "source": "dete",
+      "sourceTitle": "Short-term letting in Ireland – what you need to know",
+      "sourceDate": "2026-12-01", "sourceDatePrecision": "accessed",
+      "sourceUrl": "https://enterprise.gov.ie/en/what-we-do/trade-investment/tourism/short-term-letting/",
+      "sourceQuote": "Existing operational properties must be registered by 1 February 2027.",
+      "methodNote": "A Government press release in May 2026 gave 31 December 2026 as the registration deadline; the Department's current guidance gives 1 February 2027.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "planning-population-threshold-short-term-lets",
+      "title": "Town population above which planning permission for short-term letting is generally refused",
+      "value": "20,000", "unit": "people", "unitLabel": "population threshold for the presumption against permission", "numericValue": 20000,
+      "statement": "There is a general presumption against granting planning permission for short-term letting in Irish cities and towns with a population in excess of 20,000, according to the National Planning Statement on Short-Term Letting 2026.",
+      "explanation": "In the 25 largest cities and towns, a home will generally not get permission to become a short-term let.",
+      "periodLabel": "From November 2026", "periodStart": "2026-11-03",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "planning", "source": "dhlgh",
+      "sourceTitle": "National Planning Statement Short-Term Letting 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.gov.ie/static/documents/1452053a/National_Planning_Statement_Short-Term_Letting_2026.pdf",
+      "sourceLocation": "p. 18 (NPPM 1) and Appendix 1 (p. 23)",
+      "sourceQuote": "with a population in excess of 20,000 persons",
+      "methodNote": "Applies to property built as a dwelling within the CSO built-up area of the 25 cities and towns listed in the Statement, by population at the most recent Census. The Statement allows for exceptional circumstances. An earlier circular (SPI 01/2026) described a 10,000 threshold that was not adopted.",
+      "chartType": "big-number",
+      "reviewNotes": "Government approval announced 3 November 2026 (gov.ie press release). The PDF itself shows only the year."
+    },
+    {
+      "slug": "planning-compliance-deadline-smaller-towns",
+      "title": "Planning compliance deadline for short-term lets in areas under 20,000 people",
+      "value": "23 October 2028", "unit": "date", "unitLabel": "planning deadline in areas under 20,000 people",
+      "statement": "Short-term let hosts in population centres of less than 20,000 people have until 23 October 2028 to become planning compliant, according to the Department of Enterprise, Tourism and Employment.",
+      "explanation": "Hosts outside the largest towns must still register now, but have extra time to sort out planning.",
+      "periodLabel": "Until 23 October 2028", "periodEnd": "2028-10-23",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "planning", "source": "dete",
+      "sourceTitle": "National Short-Term Letting Register to open on Wednesday",
+      "sourceDate": "2026-11-27", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.enterprise.gov.ie/en/news-and-events/department-news/2026/november/20261127.html",
+      "sourceQuote": "population centres of less than 20,000 people will have until 23 October 2028",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "seven-year-rule-short-term-let-planning",
+      "title": "Years of continuous short-term letting that create a presumption in favour of planning permission",
+      "value": "7 years", "unit": "other", "unitLabel": "of continuous short-term letting", "numericValue": 7,
+      "statement": "A property used continuously for short-term letting for at least 7 years benefits from a presumption in favour of planning permission, subject to conditions, according to the National Planning Statement on Short-Term Letting 2026.",
+      "explanation": "Long-established short-term lets can apply to keep that use, provided no enforcement action was taken and other conditions are met.",
+      "periodLabel": "From November 2026", "periodStart": "2026-11-03",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "planning", "source": "dhlgh",
+      "sourceTitle": "National Planning Statement Short-Term Letting 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.gov.ie/static/documents/1452053a/National_Planning_Statement_Short-Term_Letting_2026.pdf",
+      "sourceLocation": "p. 21 (NPPM 3)",
+      "sourceQuote": "for at least 7 years",
+      "methodNote": "Conditions in the Statement include: no planning enforcement action in that time; the 7 years must run up to the date the registration system comes into operation; no serious traffic, flooding or pollution risk; no breach of an occupancy condition; and a retention application supported by evidence.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "properties-that-could-return-to-long-term-housing",
+      "title": "Short-term let properties that could return to long-term residential use",
+      "value": "5,500 to 9,500", "unit": "properties", "unitLabel": "properties could return to long-term use",
+      "statement": "In the region of 5,500 to 9,500 properties used fully for short-term letting in areas of high housing demand could return to long-term residential use, according to an Indecon estimate cited in the National Planning Statement on Short-Term Letting 2026.",
+      "explanation": "The Statement puts almost 17,000 properties in full short-term let use in high-demand areas, of which roughly a third to a half might return to housing.",
+      "periodLabel": "2026 estimate", "periodStart": "2026-01-01",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "planning", "source": "dhlgh",
+      "sourceTitle": "National Planning Statement Short-Term Letting 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.gov.ie/static/documents/1452053a/National_Planning_Statement_Short-Term_Letting_2026.pdf",
+      "sourceLocation": "p. 16",
+      "sourceQuote": "in the region of 5,500 to 9,500 of these",
+      "methodNote": "A consultant's estimate quoted by the Department, drawn from Indecon's 2026 analysis for The Housing Agency. It is a range, not a forecast of what will happen.",
+      "chartType": "big-number",
+      "reviewNotes": "Find and cite the page in the Indecon report where the 5,500 to 9,500 range is derived."
+    },
+    {
+      "slug": "vat-registration-threshold-services",
+      "title": "VAT registration threshold for businesses supplying services only",
+      "value": "€42,500", "unit": "eur", "unitLabel": "annual turnover threshold for VAT on services", "numericValue": 42500,
+      "statement": "The VAT registration threshold in Ireland is €42,500 a year for persons supplying services only, according to Revenue.",
+      "explanation": "Guest accommodation is a service, so a host whose annual turnover passes this level must generally register for VAT.",
+      "periodLabel": "From 1 January 2025", "periodStart": "2025-01-01",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "tax", "source": "revenue",
+      "sourceTitle": "VAT thresholds",
+      "sourceDate": "2026-10-27", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx",
+      "sourceQuote": "€42,500 in the case of persons supplying services only.",
+      "methodNote": "Revenue's manual on short-term accommodation income notes this threshold has applied since 1 January 2025. Businesses under the threshold may choose to register. General information, not tax advice.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "rent-a-room-relief-limit",
+      "title": "Rent-a-room relief limit, which does not cover short-term guests",
+      "value": "€14,000", "unit": "eur", "unitLabel": "rent-a-room limit (not for short-term guests)", "numericValue": 14000,
+      "statement": "Rent-a-room relief exempts gross income up to a limit of €14,000 a year, but it is not available for rooms used to provide short-term guest accommodation, according to Revenue.",
+      "explanation": "Income from short-term guests, including bookings through online sites, does not qualify for rent-a-room relief.",
+      "periodLabel": "2026", "periodStart": "2026-01-01", "periodEnd": "2026-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "tax", "source": "revenue",
+      "sourceTitle": "Rent-a-room relief",
+      "sourceDate": "2026-01-08", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-a-room-relief/index.aspx",
+      "sourceQuote": "must not exceed the exemption limit of €14,000",
+      "methodNote": "The exclusion of short-term guests is on Revenue's qualifying conditions page for the relief (published 8 January 2026) and in Tax and Duty Manual Part 04-01-20. If gross income passes the limit, the whole amount is taxable. General information, not tax advice.",
+      "chartType": "big-number"
+    },
+    {
+      "slug": "international-share-of-short-let-guest-nights-2025",
+      "title": "Share of Irish short-let guest nights spent by international guests",
+      "value": "73.2%", "unit": "percent", "unitLabel": "of guest nights are spent by international guests", "numericValue": 73.2,
+      "statement": "International guests accounted for 73.2% of Ireland's platform-booked short-term rental guest nights in 2025, according to the Irish Self-Catering Federation's analysis of Eurostat data.",
+      "explanation": "Almost three in four short-let guest nights booked through platforms in Ireland are spent by visitors from abroad.",
+      "periodLabel": "2025", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "guests-and-tourism-demand", "source": "iscf",
+      "sourceTitle": "Ireland's Short-Term Rental Market: What Eurostat Reveals — and What the Statistics Cannot Tell Us About Housing",
+      "sourceDate": "2026-11-01", "sourceDatePrecision": "month",
+      "sourceUrl": "https://iscf.ie/irelands-str-eurostat-data-reveals/",
+      "sourceQuote": "representing 73.2% of the national STR total",
+      "methodNote": "The report gives 6,158,883 international and 2,260,435 domestic guest nights booked through the platforms that report to Eurostat. Direct bookings are not counted.",
+      "chartType": "comparison",
+      "chartSeries": [
+        { "label": "International", "value": 6158883, "display": "6,158,883", "highlight": true },
+        { "label": "Domestic", "value": 2260435, "display": "2,260,435" }
+      ]
+    },
+    {
+      "slug": "short-let-guest-nights-outside-dublin-2025",
+      "title": "Share of Irish short-let guest nights spent outside Dublin",
+      "value": "75.5%", "unit": "percent", "unitLabel": "of guest nights are spent outside Dublin", "numericValue": 75.5,
+      "statement": "Outside Dublin accounted for 75.5% of Ireland's platform-booked short-term rental guest nights in 2025, or 6.36 million nights, according to the Irish Self-Catering Federation's analysis of Eurostat data.",
+      "explanation": "Three-quarters of short-let guest nights booked through platforms are spent outside the capital.",
+      "periodLabel": "2025", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "guests-and-tourism-demand", "source": "iscf",
+      "sourceTitle": "Ireland's Short-Term Rental Market: What Eurostat Reveals — and What the Statistics Cannot Tell Us About Housing",
+      "sourceDate": "2026-11-01", "sourceDatePrecision": "month",
+      "sourceUrl": "https://iscf.ie/irelands-str-eurostat-data-reveals/",
+      "sourceQuote": "The remaining 75.5%, or 6.36 million guest nights, occurred outside Dublin",
+      "methodNote": "Dublin here is the Dublin NUTS 3 region (city and county). Counts nights booked through the platforms that report to Eurostat.",
+      "chartType": "donut"
+    },
+    {
+      "slug": "self-catering-share-of-paid-nights",
+      "title": "Self-catering's share of paid accommodation nights in Ireland",
+      "value": "one in five", "unit": "other", "unitLabel": "paid nights are in self-catering",
+      "statement": "Self-catering properties account for one in five paid nights in Irish tourist accommodation, according to Fáilte Ireland's Business of Tourism Report 2026.",
+      "explanation": "About a fifth of all nights that overseas and domestic tourists pay for are spent in self-catering or rented houses.",
+      "periodLabel": "2025", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "guests-and-tourism-demand", "source": "failte-ireland",
+      "sourceTitle": "Business of Tourism Report 2026",
+      "sourceDate": "2026-01-01", "sourceDatePrecision": "year",
+      "sourceUrl": "https://assets.failteireland.ie/5608854e-b2c7-0144-a5f6-88a7e629b0a4/7f4abe80-ece1-472a-9b7c-54b3dc7d7d29/industry-insights-business-of-tourism-report-2026.pdf",
+      "sourceLocation": "p. 27",
+      "sourceQuote": "Self‑catering properties account for one in five paid nights",
+      "methodNote": "The category is \"Self Catering/Rented House\" and covers overseas and domestic paid bednights, from CSO Inbound Tourism and the CSO Household Travel Survey. The sentence gives no year for the share; the same page puts self-catering at just under 10 million nights in 2025.",
+      "chartType": "big-number",
+      "reviewNotes": "Period: the share sentence is undated. Reword the period label if you would rather not state a year."
+    },
+    {
+      "slug": "hosts-with-one-airbnb-listing-ireland",
+      "title": "Share of Airbnb hosts in Ireland with a single listing",
+      "value": "59%", "unit": "percent", "unitLabel": "of Airbnb hosts have one listing", "numericValue": 59,
+      "statement": "Of Airbnb hosts in Ireland, 59% had a single listing on 26 September 2025, according to an Indecon research report for The Housing Agency.",
+      "explanation": "Most hosts run one listing; 35% have two to five and 6% have more than five.",
+      "periodLabel": "26 September 2025", "periodStart": "2025-09-26",
+      "geographyType": "national", "geographyName": "Ireland",
+      "category": "management-and-fees", "source": "housing-agency",
+      "sourceTitle": "Indecon Analysis of Evidence on the Impact of Short Term Lets on the Housing Sector – Research Report",
+      "sourceDate": "2026-03-09", "sourceDatePrecision": "day",
+      "sourceUrl": "https://www.housingagency.ie/wp-content/uploads/2026/10/Indecon-Analysis-of-the-Short-Term-Let-Sector-9.3.26.pdf",
+      "sourceLocation": "PDF p. 27",
+      "methodNote": "Based on 19,406 hosts in an Inside Airbnb snapshot taken on 26 September 2025. A host account can be a property manager acting for several owners.",
+      "chartType": "bar",
+      "chartSeries": [
+        { "label": "One listing", "value": 59, "display": "59%", "highlight": true },
+        { "label": "Two to five", "value": 35, "display": "35%" },
+        { "label": "More than five", "value": 6, "display": "6%" }
+      ],
+      "reviewNotes": "No short verbatim quote captured: add one from PDF p. 27 when verifying."
+    }
+  ]
+}
