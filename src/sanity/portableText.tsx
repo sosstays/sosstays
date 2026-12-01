@@ -181,7 +181,14 @@ export const blogBodyComponents: PortableTextComponents = {
         href={value?.href}
         className="text-forest-green underline underline-offset-2"
         target={value?.href?.startsWith("http") ? "_blank" : undefined}
-        rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+        // An affiliate, referral or paid link (the "Affiliate or sponsored
+        // link?" switch on the link in Studio) is marked rel="sponsored",
+        // which is how Google asks for paid links to be labelled.
+        rel={
+          [value?.sponsored ? "sponsored" : "", value?.href?.startsWith("http") ? "noopener noreferrer" : ""]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
       >
         {children}
       </a>
