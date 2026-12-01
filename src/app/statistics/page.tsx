@@ -162,6 +162,9 @@ export default async function StatisticsHubPage() {
           ))}
         </div>
 
+        {/* LIVE FIGURES FROM THE LAW TRACKER */}
+        <TrackerPromo variant="preview" />
+
         {/* EVERY FIGURE */}
         <section id="all" aria-labelledby="all-heading" className="scroll-mt-24 border-t border-sage-grey/40 bg-pale-sage/30">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
@@ -204,8 +207,6 @@ export default async function StatisticsHubPage() {
             </p>
           </div>
         </section>
-
-        <TrackerPromo />
 
         {faqs.length > 0 && <FaqSection id="faq" heading="Questions about these statistics" items={faqs} />}
       </main>
