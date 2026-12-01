@@ -9,11 +9,18 @@ import { MinStayNotice } from "@/components/MinStayNotice";
 import { searchUplistingAvailability } from "@/lib/uplisting/client";
 import { withApproxPrices } from "@/lib/uplisting/approxPrice";
 import { findMinStayShortfall } from "@/lib/uplisting/minStayShortfall";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/market";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb } from "@/sanity/jsonld";
 import { resolveSearchCity } from "@/lib/searchLocations";
 
-export const metadata = {
-  title: "Search stays | Sos Stays",
-  description: "Find an available holiday home across Louth, Meath, and the Mournes.",
+export const metadata: Metadata = {
+  title: "Search Stays and Find the Best Deals on Accommodations",
+  description:
+    "Find the best deals on available holiday homes across Louth, Meath, and the Mournes. Explore your options and plan your next getaway.",
+  // Always canonical to the bare page: search params (dates, guests,
+  // location) must not create duplicate indexable URLs.
+  alternates: { canonical: `${SITE_URL}/search` },
 };
 
 type SosPropertyPage = {
@@ -223,6 +230,17 @@ export default async function SearchPage({
 
   return (
     <main className="flex-1 bg-cream">
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            type: "SearchResultsPage",
+            path: "/search",
+            name: "Search stays",
+            description: "Find an available holiday home across Louth, Meath, and the Mournes.",
+          }),
+          buildTopLevelBreadcrumb("/search", "Search stays"),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-8 py-8 sm:px-14">
         <SearchBar
           initialLocation={location}

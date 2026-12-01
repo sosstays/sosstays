@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Serve AVIF first, then WebP, and stop generating 2048/3840px
+    // variants: full-bleed hero images were being delivered at 3840px wide,
+    // which is where most of the "large image" weight came from.
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       {
         protocol: "https",

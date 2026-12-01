@@ -8,14 +8,17 @@ import { ImageOverlayCard } from "@/components/ImageOverlayCard";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb, buildItemListSchema } from "@/sanity/jsonld";
+import { SITE_URL } from "@/sanity/metadata";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(
     {
-      title: "Areas | Sos Stays",
-      description: "Explore the Boyne Valley, the Mournes, and the Louth coastline.",
+      title: "Explore Ireland Areas: Boyne Valley, Mournes & More | Stays",
+      description:
+        "Explore places to stay across the Boyne Valley, Mournes and beyond, from the Louth coast to Donegal, Clare and Wexford. Find your next break.",
     },
     "/areas",
   );
@@ -30,6 +33,20 @@ export default async function AreasIndexPage() {
   return (
     <>
       <HeroNav links={siteNavLinks} ctaHref="/#stays" ctaLabel="Find your break" sticky />
+      <JsonLd
+        data={[
+          buildWebPageSchema({ type: "CollectionPage", path: "/areas", name: "Areas", description: "Explore the areas across Ireland where Sos Stays offers accommodation.", headline: "Areas", mainEntityId: `${SITE_URL}/areas#itemlist` }),
+          buildTopLevelBreadcrumb("/areas", "Areas"),
+          buildItemListSchema({
+            path: "/areas",
+            name: "Areas covered by Sos Stays",
+            items: (areas as { areaName: string; slug: string }[]).map((a) => ({
+              name: a.areaName,
+              url: `${SITE_URL}/areas/${a.slug}`,
+            })),
+          }),
+        ]}
+      />
       <main className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
           <Reveal as="h1" className="font-serif text-4xl font-semibold text-forest-green">Areas</Reveal>
