@@ -14,6 +14,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { SocialIcons } from "@/components/SocialIcons";
 import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import type { Metadata } from "next";
+import { JsonLd, buildWebPageSchema, buildTopLevelBreadcrumb } from "@/sanity/jsonld";
 
 export const revalidate = 60;
 
@@ -46,17 +47,17 @@ type ImageSlot = { src: string; alt: string };
 
 const DEFAULT_HERO_IMAGE: ImageSlot = {
   src: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?w=1800&q=80",
-  alt: "",
+  alt: "Holiday home managed by Sos Stays in Ireland",
 };
 
 const DEFAULT_COVERAGE_IMAGE: ImageSlot = {
   src: "https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=1800&q=80",
-  alt: "",
+  alt: "Irish property where Sos Stays operates",
 };
 
 const DEFAULT_AUDIENCE_IMAGE: ImageSlot = {
   src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
-  alt: "",
+  alt: "Landlord property managed by Sos Stays",
 };
 
 const DEFAULT_WHAT_WE_DO = [
@@ -303,6 +304,12 @@ export default async function AboutUsPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildWebPageSchema({ type: "AboutPage", path: "/about", name: "About Sos Stays", description: "Sos Stays is an Irish property management company managing holiday homes and short-term rentals across Ireland, with direct bookings for guests.", headline: "About" }),
+          buildTopLevelBreadcrumb("/about", "About"),
+        ]}
+      />
       <main className="overflow-x-hidden bg-cream text-near-black">
         {/* HERO */}
         <section id={data?.heroSectionId || "hero"} className="relative flex flex-col overflow-hidden bg-deep-forest">

@@ -105,7 +105,7 @@ export async function LandlordPageContent({ page }: { page: LandlordPage }) {
         <div className="relative flex-1 px-8 py-16 sm:px-14 sm:py-24">
           <Image
             src={landlordHeroImage}
-            alt=""
+            alt="Smiling Sos Stays host in a cosy stone cottage living room with a lit stove"
             fill
             priority
             className="object-cover object-top"
