@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: page?.seo?.title || "Corporate Stays | Workforce Accommodation | Sos Stays",
       description:
         page?.seo?.description ||
-        "Fully furnished contractor and workforce accommodation across Louth, Clare, Wexford and Wicklow — booked by the week or month, on one invoice, with one point of contact.",
+        "Furnished contractor and workforce accommodation in Louth, Clare, Wexford and Wicklow. Book weekly or monthly with one invoice and one contact—enquire today.",
       image: page?.seo?.image,
       noIndex: page?.seo?.noIndex,
     },

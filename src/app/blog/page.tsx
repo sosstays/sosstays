@@ -11,6 +11,7 @@ import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { BespokeTripCta } from "@/components/BespokeTripCta";
 import { SidebarPromoCard } from "@/components/SidebarPromoCard";
 import { Reveal } from "@/components/Reveal";
+import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -107,6 +108,10 @@ export default async function BlogIndexPage({
 
               <Reveal delay={200}>
                 <BespokeTripCta variant="compact" />
+              </Reveal>
+
+              <Reveal delay={225}>
+                <StatsHubPromo variant="sidebar" />
               </Reveal>
 
               <Reveal delay={250}>
