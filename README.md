@@ -120,7 +120,8 @@ To turn it on, set the repository variable `STATS_SCAN_AI` to `on` and add the s
 
 | Model (`STATS_SCAN_AI_MODEL`) | Price per million tokens (in / out) | Most one call can cost | Worst case: 5 calls every day for a month |
 |---|---|---|---|
-| `claude-opus-5-5` (default) | $4 / $20 | about $0.08 | about $12 |
+| `claude-sonnet-5-5` (default) | $2 / $10 | about $0.04 | about $6 |
+| `claude-opus-5-5` | $4 / $20 | about $0.08 | about $12 |
 | `claude-haiku-5-5` | $0.10 / $0.50 | about $0.002 | about $0.30 |
 
 These are our own estimates from Anthropic's list prices on 1 December 2026 (7,000 input tokens and 2,500 output tokens per call). Sources change far less often than daily, so a real month should be a fraction of the worst case. Check current prices before switching it on, and set a monthly spend limit on the API key.

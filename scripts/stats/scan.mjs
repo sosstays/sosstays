@@ -42,7 +42,7 @@ const MARKET = process.env.STATS_SCAN_MARKET || "ie";
 const DRY_RUN =
   process.argv.includes("--dry-run") || process.argv.some((arg) => arg.startsWith("--test-url=")) || process.env.STATS_SCAN_DRY_RUN === "1";
 const AI_ON = (process.env.STATS_SCAN_AI || "off").toLowerCase() === "on";
-const AI_MODEL = process.env.STATS_SCAN_AI_MODEL || "claude-opus-5-5";
+const AI_MODEL = process.env.STATS_SCAN_AI_MODEL || "claude-sonnet-5-5";
 const AI_MAX_CALLS = Number(process.env.STATS_SCAN_AI_MAX_CALLS || 5);
 const AI_MAX_INPUT_CHARS = 24_000; // about 6,000 tokens of changed lines per call
 const MIN_DELAY_MS = 5_000; // between two requests to the same host
