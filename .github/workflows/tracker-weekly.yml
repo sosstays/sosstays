@@ -1,0 +1,49 @@
+name: Law tracker weekly update
+
+# Refreshes the Short-Term Letting Law Tracker once a week from the
+# Department of Housing's National Planning Applications dataset and checks
+# a few official pages for changes to the law. See "Short-Term Letting Law
+# Tracker" in the README.
+#
+# Scheduled workflows only run from the repository's default branch.
+
+on:
+  schedule:
+    - cron: "23 7 * * 3" # Wednesdays 07:23 UTC, after the dataset's weekly refresh
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: fetch and classify but write nothing to Sanity"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tracker-weekly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+      SANITY_DATASET: ${{ vars.SANITY_DATASET }}
+      SANITY_WRITE_TOKEN: ${{ secrets.SANITY_STATS_WRITE_TOKEN }}
+      STATS_DIGEST_WEBHOOK_URL: ${{ secrets.STATS_DIGEST_WEBHOOK_URL }}
+      TRACKER_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+      # Unambiguous matches are published as "provisional" only when the
+      # repository variable TRACKER_AUTO_PUBLISH is "on". Until then every
+      # new match arrives as a draft for review.
+      TRACKER_AUTO_PUBLISH: ${{ vars.TRACKER_AUTO_PUBLISH || 'off' }}
+      TRACKER_FETCH_FROM: ${{ vars.TRACKER_FETCH_FROM }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No dependencies to install: the job uses Node's built-in fetch.
+      - name: Run the weekly update
+        run: node scripts/tracker/weekly.mjs

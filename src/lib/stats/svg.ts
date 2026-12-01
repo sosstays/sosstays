@@ -133,7 +133,7 @@ function bars(stat: Stat, series: StatChartPoint[]): string {
   return rows
     .map((p, i) => {
       const cy = offset + rowH * i + rowH / 2;
-      const w = Math.max(3, (p.value / max) * maxW);
+      const w = p.value > 0 ? Math.max(3, (p.value / max) * maxW) : 0;
       const fill = p.highlight ? BRAND.forest : BRAND.lightSage;
       return [
         text(labelX, cy + 5, clip(p.label, 24), { size: 15, weight: p.highlight ? 600 : 400, anchor: "end" }),
@@ -146,7 +146,11 @@ function bars(stat: Stat, series: StatChartPoint[]): string {
 }
 
 function trend(stat: Stat, series: StatChartPoint[]): string {
-  const pts = series.slice(0, 10);
+  // Up to half a year of weekly points. Past ten, value labels are dropped
+  // (the data table under the chart has them) and axis labels are thinned.
+  const pts = series.slice(-26);
+  const dense = pts.length > 10;
+  const labelEvery = Math.ceil(pts.length / 7);
   const max = Math.max(...pts.map((p) => p.value), 0) || 1;
   const x0 = 90;
   const x1 = 710;
@@ -160,9 +164,9 @@ function trend(stat: Stat, series: StatChartPoint[]): string {
     `<path class="sg-line" d="${path}" fill="none" stroke="${BRAND.forest}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>`,
     ...xy.map(([x, y], i) =>
       [
-        `<circle class="sg-fade" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pts[i].highlight ? 8 : 6}" fill="${pts[i].highlight ? BRAND.maroon : BRAND.forest}" style="--sg-i:${i}"/>`,
-        text(x, y - 16, pts[i].display, { size: 14, weight: 600, anchor: "middle", extra: `class="sg-fade" style="--sg-i:${i}"` }),
-        text(x, yBase + 24, clip(pts[i].label, 14), { size: 13, fill: BRAND.muted, anchor: "middle" }),
+        `<circle class="sg-fade" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pts[i].highlight ? 8 : dense ? 4 : 6}" fill="${pts[i].highlight ? BRAND.maroon : BRAND.forest}" style="--sg-i:${dense ? 0 : i}"/>`,
+        dense && !pts[i].highlight ? "" : text(x, y - 16, pts[i].display, { size: 14, weight: 600, anchor: "middle", extra: `class="sg-fade" style="--sg-i:${dense ? 0 : i}"` }),
+        dense && i % labelEvery !== 0 && i !== pts.length - 1 ? "" : text(x, yBase + 24, clip(pts[i].label, 14), { size: 13, fill: BRAND.muted, anchor: "middle" }),
       ].join("")
     ),
   ].join("");
@@ -174,7 +178,7 @@ export function renderStatSvg(stat: Stat, options: { idPrefix?: string } = {}): 
   const id = `${options.idPrefix ?? "sg"}-${stat.slug}`;
   const hasSideValue = type === "bar" || type === "comparison" || type === "trend";
   const titleLines = wrapText(stat.title, hasSideValue ? 44 : 62, 2);
-  const eyebrow = (stat.category?.title ?? "Statistic").toUpperCase();
+  const eyebrow = [stat.category?.title ?? "Statistic", stat.graphic?.badge].filter(Boolean).join(" · ").toUpperCase();
 
   const body =
     type === "donut" ? donut(stat) : type === "trend" ? trend(stat, series) : hasSideValue ? bars(stat, series) : bigNumber(stat);
@@ -199,8 +203,8 @@ export function renderStatSvg(stat: Stat, options: { idPrefix?: string } = {}): 
 
   const footer = [
     `<line x1="40" y1="428" x2="760" y2="428" stroke="${BRAND.border}" stroke-width="1.5"/>`,
-    text(40, 455, clip(`Data: ${sourceLine(stat)}`, 86), { size: 14, weight: 500 }),
-    text(40, 478, WATERMARK_TEXT, { size: 13, fill: BRAND.muted }),
+    text(40, 455, clip(stat.graphic?.dataLine ?? `Data: ${sourceLine(stat)}`, 92), { size: 14, weight: 500 }),
+    text(40, 478, clip(stat.graphic?.credit ?? WATERMARK_TEXT, 100), { size: 13, fill: BRAND.muted }),
   ].join("");
 
   return [
@@ -237,7 +241,7 @@ export function renderMiniChart(stat: Stat, tone: "light" | "dark" = "light"): s
     return `<svg viewBox="0 0 110 ${h}" width="84" height="52" preserveAspectRatio="none" aria-hidden="true" focusable="false">${rows
       .map(
         (p, i) =>
-          `<rect class="sg-bar" x="0" y="${(i * (barH + gap)).toFixed(1)}" width="${Math.max(3, (p.value / max) * 110).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${p.highlight ? strong : quiet}" style="--sg-i:${i}"/>`
+          `<rect class="sg-bar" x="0" y="${(i * (barH + gap)).toFixed(1)}" width="${(p.value > 0 ? Math.max(3, (p.value / max) * 110) : 0).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${p.highlight ? strong : quiet}" style="--sg-i:${i}"/>`
       )
       .join("")}</svg>`;
   }

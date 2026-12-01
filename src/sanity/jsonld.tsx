@@ -781,6 +781,61 @@ export function buildStatDatasetSchema(stat: DatasetStat) {
   };
 }
 
+// ---- Dataset (Short-Term Letting Law Tracker: planning applications) ----
+//
+// The tracker's counts are a Sos Stays compilation (creator and publisher)
+// of an openly licensed public dataset, so the licence is stated and the
+// source dataset is named with isBasedOn.
+
+const TRACKER_URL = `${SITE_URL}/short-term-letting-law-tracker`;
+export const TRACKER_DATASET_ID = `${TRACKER_URL}/planning-applications#dataset`;
+
+export function buildTrackerDatasetSchema(input: {
+  name: string;
+  description: string;
+  url: string;
+  startDate: string;
+  asOf: string;
+  dateModified?: string | null;
+  county?: string | null;
+  count: number;
+}) {
+  const isNational = !input.county;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": isNational ? TRACKER_DATASET_ID : `${input.url}#dataset`,
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    inLanguage: "en-IE",
+    isAccessibleForFree: true,
+    keywords: ["short-term letting", "planning applications", "change of use", "retention", "Ireland", "Airbnb"],
+    creator: organizationRef(),
+    publisher: organizationRef(),
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    ...(isNational ? {} : { isPartOf: { "@id": TRACKER_DATASET_ID } }),
+    isBasedOn: {
+      "@type": "Dataset",
+      name: "National Planning Applications",
+      url: "https://data.gov.ie/dataset/national-planning-applications",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      publisher: { "@type": "GovernmentOrganization", name: "Department of Housing, Local Government and Heritage" },
+    },
+    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+    temporalCoverage: `${input.startDate}/${input.asOf}`,
+    spatialCoverage: input.county
+      ? { "@type": "AdministrativeArea", name: `County ${input.county}`, containedInPlace: { "@type": "Country", name: "Ireland" } }
+      : { "@type": "Country", name: "Ireland" },
+    measurementTechnique: "Keyword matching of development descriptions, with manual review of ambiguous matches",
+    variableMeasured: { "@type": "PropertyValue", name: "Planning applications for short-term letting received", value: input.count },
+    distribution: [
+      { "@type": "DataDownload", name: "CSV", encodingFormat: "text/csv", contentUrl: `${TRACKER_URL}/planning-applications.csv` },
+      { "@type": "DataDownload", name: "JSON", encodingFormat: "application/json", contentUrl: `${TRACKER_URL}/planning-applications.json` },
+    ],
+  };
+}
+
 // ---- WebPage family (shared) ----
 //
 // Generic page-level node for index/info pages (stays, areas, shop, about,

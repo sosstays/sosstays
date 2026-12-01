@@ -8,31 +8,37 @@ const LINK_BUTTON =
 // Download, embed and cite, in one place. The downloads are plain links to
 // server-rendered files, so they work without JavaScript; the embed code
 // is shown in full so it can be selected by hand if copying is blocked.
-export function SharePanel({ stat }: { stat: Stat }) {
-  const snippet = embedSnippet(stat);
+export type ShareLinks = { png: string; svg: string; snippet: string; citation: string; filename: string; heading?: string };
+
+export function SharePanel({ stat, custom }: { stat: Stat; custom?: ShareLinks }) {
+  const snippet = custom?.snippet ?? embedSnippet(stat);
+  const png = custom?.png ?? `${statPath(stat.slug)}/image.png`;
+  const svg = custom?.svg ?? `${statPath(stat.slug)}/image.svg`;
+  const filename = custom?.filename ?? stat.slug;
+  const fieldId = `embed-code-${filename}`;
   return (
-    <section aria-labelledby="share-heading" className="rounded-2xl border border-border-subtle bg-bright-cream p-6">
-      <h2 id="share-heading" className="font-serif text-2xl font-semibold text-forest-green">
-        Share this statistic
+    <section aria-labelledby={`share-heading-${filename}`} className="rounded-2xl border border-border-subtle bg-bright-cream p-6">
+      <h2 id={`share-heading-${filename}`} className="font-serif text-2xl font-semibold text-forest-green">
+        {custom?.heading ?? "Share this statistic"}
       </h2>
       <p className="mt-2 text-sm text-near-black/70">
         Free to use with a credit. Every download carries the original source and a Sos Stays credit line.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <a href={`${statPath(stat.slug)}/image.png`} download={`${stat.slug}.png`} className={LINK_BUTTON}>
+        <a href={png} download={`${filename}.png`} className={LINK_BUTTON}>
           Download PNG
         </a>
-        <a href={`${statPath(stat.slug)}/image.svg`} download={`${stat.slug}.svg`} className={LINK_BUTTON}>
+        <a href={svg} download={`${filename}.svg`} className={LINK_BUTTON}>
           Download SVG
         </a>
         <CopyButton text={snippet} label="Copy embed code" />
-        <CopyButton text={apaCitation(stat)} label="Copy citation" />
+        <CopyButton text={custom?.citation ?? apaCitation(stat)} label="Copy citation" />
       </div>
-      <label htmlFor="embed-code" className="mt-6 block text-sm font-semibold text-near-black">
+      <label htmlFor={fieldId} className="mt-6 block text-sm font-semibold text-near-black">
         Embed code
       </label>
       <textarea
-        id="embed-code"
+        id={fieldId}
         readOnly
         rows={4}
         value={snippet}
