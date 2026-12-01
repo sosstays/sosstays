@@ -7,6 +7,8 @@ import { getStatsData } from "@/lib/stats/data";
 import { formatDate, formatSourceDate, sourceLabel } from "@/lib/stats/format";
 import { getTrackerData } from "@/lib/tracker/data";
 import { asOfDate, sinceStart, summarise } from "@/lib/tracker/compute";
+import { getResourceHub } from "@/lib/resources/data";
+import { GUIDE_PATHS } from "@/lib/resources/order";
 
 // Legal/commercial facts that live in the real world, not the CMS —
 // update here if they change, no Sanity field for these.
@@ -41,7 +43,12 @@ function linkLine(title: string, href: string, summary?: string) {
 export async function GET() {
   if (MARKET !== "ie") return new Response("Not found", { status: 404 });
 
-  const [{ settings, entries }, statsData, trackerData] = await Promise.all([client.fetch(LLMS_TXT_QUERY), getStatsData(), getTrackerData()]);
+  const [{ settings, entries }, statsData, trackerData, resourceHub] = await Promise.all([
+    client.fetch(LLMS_TXT_QUERY),
+    getStatsData(),
+    getTrackerData(),
+    getResourceHub(),
+  ]);
 
   // The law tracker: listed once its hub document is published. The count
   // line says what it is (our keyword-matched count), from when and as of
@@ -129,6 +136,21 @@ ${statsData.current
     ...landlordPages.map((l) => linkLine(l.title, l.href, l.summary)),
   ].join("\n");
 
+  // Host Resource Hub: only once it is published.
+  const resourceBlock = resourceHub
+    ? `
+## Host Resource Hub
+${resourceHub.intro}
+
+${[
+  linkLine(resourceHub.title, "/resources", "the full hub, every section on one page"),
+  linkLine(resourceHub.researching.guideTitle, GUIDE_PATHS.researching, "a reading path for people researching short-term letting"),
+  linkLine(resourceHub.hosting.guideTitle, GUIDE_PATHS.hosting, "practical guides for people already hosting"),
+  ...resourceHub.sections.map((section) => linkLine(section.title, `/resources/${section.slug}`, section.intro)),
+].join("\n")}
+`
+    : "";
+
   const socialLines = socialLinks
     .map((s) => `- ${SOCIAL_LABELS[s.platform] || s.platform}: ${s.url}`)
     .join("\n");
@@ -149,7 +171,7 @@ ${guestLines}
 Sos Stays manages properties for self-managing Airbnb and short-term rental hosts across Ireland who want full management without giving up ownership or control.
 
 ${landlordLines}
-
+${resourceBlock}
 ${statsSection}${trackerSection}## Coverage Area
 Ireland-wide — Sos Stays manages properties across the island of Ireland, with an established base of managed properties in Co. Louth, Co. Meath, and Co. Down.
 

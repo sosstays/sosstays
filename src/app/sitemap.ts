@@ -7,6 +7,8 @@ import { getPricingCounties } from "@/lib/fetchPricingCounties";
 import { getStatsData, latestUpdate } from "@/lib/stats/data";
 import { PLANNING_PATH, TRACKER_PATH, getTrackerData } from "@/lib/tracker/data";
 import { countiesWithPages, sinceStart, trackerUpdated } from "@/lib/tracker/compute";
+import { getResourceHub } from "@/lib/resources/data";
+import { GUIDE_PATHS } from "@/lib/resources/order";
 
 // Without this the sitemap is generated once at build time and never
 // again, so posts published since the last deploy are missing from it.
@@ -42,12 +44,13 @@ const SINGLETON_META: Record<string, { changeFrequency: MetadataRoute.Sitemap[nu
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (SITE_NOINDEX) return [];
 
-  const [entries, singletons, counties, statsData, trackerData] = await Promise.all([
+  const [entries, singletons, counties, statsData, trackerData, resourceHub] = await Promise.all([
     client.fetch(SITEMAP_QUERY),
     client.fetch(SITEMAP_SINGLETONS_QUERY),
     MARKET === "ie" ? getPricingCounties() : Promise.resolve([]),
     getStatsData(),
     getTrackerData(),
+    getResourceHub(),
   ]);
 
   // Short-Term Letting Law Tracker: listed once its hub document is
@@ -119,6 +122,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             })),
         ];
 
+  // Host Resource Hub: the hub, its two guide pages and one page per
+  // section. Listed only once the hub is published. /resources?stage=… is
+  // the same page reordered, so it is never listed.
+  const resourceRoutes: MetadataRoute.Sitemap =
+    resourceHub && isIndexable(resourceHub.noIndex)
+      ? [
+          { url: `${SITE_URL}/resources`, lastModified: resourceHub.updatedAt ?? undefined, changeFrequency: "weekly" as const, priority: 0.8 },
+          ...Object.values(GUIDE_PATHS).map((path) => ({
+            url: `${SITE_URL}${path}`,
+            lastModified: resourceHub.updatedAt ?? undefined,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          })),
+          ...resourceHub.sections
+            .filter((section) => isIndexable(section.noIndex ?? resourceHub.noIndex))
+            .map((section) => ({
+              url: `${SITE_URL}/resources/${section.slug}`,
+              lastModified: section.updatedAt ?? undefined,
+              changeFrequency: "weekly" as const,
+              priority: 0.7,
+            })),
+        ]
+      : [];
+
   // County pricing pages. Only counties with real market data are listed;
   // the "expanding" ones share a generic template and stay out of the
   // sitemap until they have their own figures.
@@ -160,7 +187,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // The static route list is Ireland's; India only lists real, indexable docs.
-  const allRoutes = [...(MARKET === "ie" ? STATIC_ROUTES : []), ...singletonRoutes, ...countyRoutes, ...statsRoutes, ...trackerRoutes, ...dynamicRoutes];
+  const allRoutes = [
+    ...(MARKET === "ie" ? STATIC_ROUTES : []),
+    ...singletonRoutes,
+    ...countyRoutes,
+    ...statsRoutes,
+    ...trackerRoutes,
+    ...resourceRoutes,
+    ...dynamicRoutes,
+  ];
 
   // Defensive de-dup: keeps the first (highest-priority) entry for any URL
   // that ends up listed twice, e.g. a static route also present in a

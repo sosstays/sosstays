@@ -1,6 +1,7 @@
 import { client } from "@/sanity/client";
 import { NAVIGATION_QUERY } from "@/sanity/queries";
 import { filterLinksForMarket } from "@/lib/marketLinks";
+import { getResourceHub } from "@/lib/resources/data";
 
 export type NavLink = { href: string; label: string };
 
@@ -22,6 +23,20 @@ const DEFAULT_LANDLORD_NAV_LINKS: NavLink[] = [
   { href: "#faq", label: "FAQ" },
 ];
 
+const RESOURCES_LINK: NavLink = { href: "/resources", label: "Host resources" };
+
+// Adds the Host Resource Hub to a nav once the hub is published, straight
+// after the hosts/landlords link (or at the end). Editors can place it
+// themselves instead: if the Navigation document already links to
+// /resources, nothing is added.
+async function withResourcesLink(links: NavLink[]): Promise<NavLink[]> {
+  if (links.some((link) => link.href.split(/[#?]/)[0] === "/resources")) return links;
+  if (!(await getResourceHub())) return links;
+  const after = links.findIndex((link) => link.href.split(/[#?]/)[0] === "/landlords");
+  const at = after === -1 ? links.length : after + 1;
+  return [...links.slice(0, at), RESOURCES_LINK, ...links.slice(at)];
+}
+
 // A bare hash link (e.g. "#faq") is authored relative to a version's own
 // "home" page — where those sections actually live. Shown there as-is, but
 // on any other page in that version it needs the home path prefixed so the
@@ -41,8 +56,8 @@ function prefixBareHashLinks(links: NavLink[], homePath: string): NavLink[] {
 // For the homepage itself, where bare hashes resolve on-page.
 export async function getGuestNavLinks(): Promise<NavLink[]> {
   const navigation = await client.fetch(NAVIGATION_QUERY);
-  return filterLinksForMarket(
-    navigation?.guestNavLinks?.length ? navigation.guestNavLinks : DEFAULT_GUEST_NAV_LINKS
+  return withResourcesLink(
+    await filterLinksForMarket(navigation?.guestNavLinks?.length ? navigation.guestNavLinks : DEFAULT_GUEST_NAV_LINKS)
   );
 }
 
@@ -54,8 +69,10 @@ export async function getGuestSiteNavLinks(): Promise<NavLink[]> {
 // For /landlords itself, where bare hashes resolve on-page.
 export async function getLandlordNavLinks(): Promise<NavLink[]> {
   const navigation = await client.fetch(NAVIGATION_QUERY);
-  return filterLinksForMarket(
-    navigation?.landlordNavLinks?.length ? navigation.landlordNavLinks : DEFAULT_LANDLORD_NAV_LINKS
+  return withResourcesLink(
+    await filterLinksForMarket(
+      navigation?.landlordNavLinks?.length ? navigation.landlordNavLinks : DEFAULT_LANDLORD_NAV_LINKS
+    )
   );
 }
 

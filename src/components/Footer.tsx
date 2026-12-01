@@ -142,6 +142,7 @@ export function Footer({
   content,
   statsHubLive = false,
   trackerLive = false,
+  ownerLinks,
 }: {
   socialLinks?: SocialLink[] | null;
   content?: FooterContent | null;
@@ -149,6 +150,10 @@ export function Footer({
   statsHubLive?: boolean;
   /** True once the Short-Term Letting Law Tracker hub is published. */
   trackerLive?: boolean;
+  /** Extra links for the owners' column (the one that links to /landlords),
+   *  e.g. the Host Resource Hub once it is published. Skipped if a column
+   *  already links there. */
+  ownerLinks?: FooterLink[] | null;
 }) {
   // The hardcoded defaults are Ireland's; other markets show only what their
   // own footer document provides.
@@ -170,6 +175,13 @@ export function Footer({
     .filter((column) => column.links.length > 0)
     .map(withCodeLink(STATS_LINK, statsHubLive))
     .map(withCodeLink(TRACKER_LINK, trackerLive));
+
+  const listed = new Set(columns.flatMap((column) => column.links.map((link) => link.href)));
+  const extraOwnerLinks = (ownerLinks ?? []).filter((link) => !listed.has(link.href));
+  if (extraOwnerLinks.length > 0) {
+    const ownersColumn = columns.find((column) => column.links.some((link) => link.href === "/landlords")) ?? columns.at(-1);
+    if (ownersColumn) ownersColumn.links = [...ownersColumn.links, ...extraOwnerLinks];
+  }
 
   const copyrightText = (content?.copyrightText || "© {year} Sos Stays. All rights reserved.").replace(
     "{year}",
