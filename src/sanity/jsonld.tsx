@@ -797,6 +797,8 @@ export function buildStatsHubDatasetSchema(input: {
       "@type": "Dataset",
       "@id": `${STATS_HUB_URL}/${stat.slug}#dataset`,
       name: stat.title,
+      // Google requires a description on every Dataset, nested ones included.
+      description: stat.statement,
       url: `${STATS_HUB_URL}/${stat.slug}`,
     })),
   };
