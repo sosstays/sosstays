@@ -255,6 +255,14 @@ export default async function LandingPage({ params }: Props) {
                 {page.secondaryCtaLabel}
               </a>
             )}
+            {page.infoSections?.some((s) => s.videoUrl) && (
+              <a
+                href="#video"
+                className="inline-flex items-center gap-2 px-3 py-4 text-base font-medium text-cream underline decoration-cream/50 underline-offset-[5px] transition-colors duration-200 hover:decoration-cream"
+              >
+                <span aria-hidden="true">&#9654;</span> Watch the video
+              </a>
+            )}
           </Reveal>
         </div>
 
@@ -772,7 +780,12 @@ export default async function LandingPage({ params }: Props) {
             />
           </div>
         ) : (
-        <section key={i} className="mx-auto max-w-6xl px-8 pt-16 sm:px-14">
+        <section
+          key={i}
+          // A section with a video is linkable as #video (the first one on the page).
+          id={section.videoUrl && otherSections.findIndex((s) => s.videoUrl) === i ? "video" : undefined}
+          className="mx-auto max-w-6xl scroll-mt-24 px-8 pt-16 sm:px-14"
+        >
           {section.eyebrow && <Eyebrow className="mb-2">{section.eyebrow}</Eyebrow>}
           {section.heading && (
             <h2 className="mb-2 font-serif text-[26px] font-bold tracking-tight text-forest-green">
