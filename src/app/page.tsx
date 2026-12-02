@@ -277,7 +277,7 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
-      <Script src="https://w.behold.so/widget.js" type="module" strategy="afterInteractive" />
+      <Script src="https://w.behold.so/widget.js" type="module" strategy="lazyOnload" />
 
       {/* GOOGLE REVIEWS — business-wide rating/reviews (not one property's),
           last section before the footer. Renders nothing without data. */}
