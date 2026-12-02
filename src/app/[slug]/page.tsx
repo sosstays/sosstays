@@ -255,6 +255,14 @@ export default async function LandingPage({ params }: Props) {
                 {page.secondaryCtaLabel}
               </a>
             )}
+            {page.infoSections?.some((s) => s.videoUrl) && (
+              <a
+                href="#video"
+                className="inline-flex items-center gap-2 px-3 py-4 text-base font-medium text-cream underline decoration-cream/50 underline-offset-[5px] transition-colors duration-200 hover:decoration-cream"
+              >
+                <span aria-hidden="true">&#9654;</span> Watch the video
+              </a>
+            )}
           </Reveal>
         </div>
 
