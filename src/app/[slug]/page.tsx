@@ -772,7 +772,12 @@ export default async function LandingPage({ params }: Props) {
             />
           </div>
         ) : (
-        <section key={i} className="mx-auto max-w-6xl px-8 pt-16 sm:px-14">
+        <section
+          key={i}
+          // A section with a video is linkable as #video (the first one on the page).
+          id={section.videoUrl && otherSections.findIndex((s) => s.videoUrl) === i ? "video" : undefined}
+          className="mx-auto max-w-6xl scroll-mt-24 px-8 pt-16 sm:px-14"
+        >
           {section.eyebrow && <Eyebrow className="mb-2">{section.eyebrow}</Eyebrow>}
           {section.heading && (
             <h2 className="mb-2 font-serif text-[26px] font-bold tracking-tight text-forest-green">
