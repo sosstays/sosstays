@@ -1,6 +1,7 @@
 import { urlFor } from "@/sanity/image";
 import { portableTextToPlain } from "@/sanity/portableText";
 import { SITE_URL } from "@/sanity/metadata";
+import { COMMISSION_PLAIN, COMMISSION_RANGE } from "@/lib/businessFacts";
 
 // Renders a schema.org JSON-LD <script> tag. `data` can be a single node
 // or an array of nodes (schema.org allows either). Escaping "<" prevents
@@ -60,6 +61,20 @@ export function organizationRef() {
   };
 }
 
+// What the business offers owners, in the words the landlord page already
+// uses (pricing, cleaning, maintenance, guest messages). Shared by the
+// homepage Organization and the landlord-page Service so both say the same.
+function managementOfferCatalog() {
+  return {
+    "@type": "OfferCatalog",
+    name: "Short-term rental management",
+    itemListElement: ["Dynamic pricing", "Cleaning", "Maintenance and repairs", "Guest communication"].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  };
+}
+
 // ---- Organization (homepage) ----
 
 export function buildOrganizationSchema(settings?: SiteSettings) {
@@ -87,7 +102,16 @@ export function buildOrganizationSchema(settings?: SiteSettings) {
     ...(settings?.description ? { description: settings.description } : {}),
     email: settings?.contactEmail || DEFAULT_CONTACT_EMAIL,
     ...(settings?.telephone ? { telephone: settings.telephone } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: settings?.contactEmail || DEFAULT_CONTACT_EMAIL,
+      ...(settings?.telephone ? { telephone: settings.telephone } : {}),
+      areaServed: "IE",
+      availableLanguage: "en",
+    },
     ...(address ? { address } : {}),
+    hasOfferCatalog: managementOfferCatalog(),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -564,14 +588,23 @@ export function buildServiceSchema(page: LandlordPageForSchema, settings?: SiteS
       ? "Airbnb & Holiday Home Management Ireland"
       : page.title || page.heroStatement || "Property Management",
     description: isHub
-      ? "Commission-only Airbnb and short-term let management for landlords across Ireland and Northern Ireland. Dynamic pricing, cleaning, maintenance and guest comms handled — 15–30% commission, no setup fee."
+      ? `Commission-only Airbnb and short-term let management for landlords across Ireland and Northern Ireland. Dynamic pricing, cleaning, maintenance and guest comms handled — ${COMMISSION_RANGE} commission, no setup fee.`
       : page.heroStatement || page.proofPoints?.[0],
     url,
     provider: organizationRef(),
-    areaServed: {
+    areaServed: ["County Louth", "County Meath", "County Wexford", "County Clare", "The Mournes"].map((name) => ({
       "@type": "AdministrativeArea",
-      name: "Louth, Meath & the Mournes",
-    },
+      name,
+    })),
+    ...(isHub
+      ? {
+          hasOfferCatalog: managementOfferCatalog(),
+          offers: {
+            "@type": "Offer",
+            description: `${COMMISSION_PLAIN} No setup fee and no monthly retainer.`,
+          },
+        }
+      : {}),
   };
 }
 
@@ -764,6 +797,8 @@ export function buildStatsHubDatasetSchema(input: {
       "@type": "Dataset",
       "@id": `${STATS_HUB_URL}/${stat.slug}#dataset`,
       name: stat.title,
+      // Google requires a description on every Dataset, nested ones included.
+      description: stat.statement,
       url: `${STATS_HUB_URL}/${stat.slug}`,
     })),
   };

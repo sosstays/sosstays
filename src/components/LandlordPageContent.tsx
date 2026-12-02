@@ -3,7 +3,7 @@ import Image from "next/image";
 import landlordHeroImage from "@/assets/images/landlord.png";
 import { client } from "@/sanity/client";
 import { SITE_SETTINGS_QUERY, AUDIENCE_TABS_QUERY, LANDLORD_BLOG_POSTS_QUERY } from "@/sanity/queries";
-import { JsonLd, buildServiceSchema } from "@/sanity/jsonld";
+import { JsonLd, buildFaqSchema, buildServiceSchema } from "@/sanity/jsonld";
 import { HeroNav } from "@/components/HeroNav";
 import { getLandlordNavLinks } from "@/lib/navLinks";
 import { LandlordSosAndEstimate } from "@/components/LandlordSosAndEstimate";
@@ -86,9 +86,13 @@ export async function LandlordPageContent({ page }: { page: LandlordPage }) {
     getLandlordNavLinks(),
   ]);
 
+  const faqSchema = buildFaqSchema(page.faqs);
+
   return (
     <main className="overflow-x-hidden bg-cream font-sans text-near-black">
       <JsonLd data={buildServiceSchema(page, siteSettings)} />
+      {/* Same questions the FAQ section below shows, nothing extra. */}
+      {faqSchema && <JsonLd data={faqSchema} />}
 
       {/* HERO */}
       <section className="relative flex flex-col overflow-hidden bg-maroon">

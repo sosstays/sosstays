@@ -101,3 +101,19 @@ test("anchor mark: renders the text plainly if the id is somehow missing", () =>
   assert.doesNotMatch(html, /<span/);
   assert.match(html, /Marked text/);
 });
+
+test("link mark: an ordinary external link is not marked sponsored", () => {
+  const html = renderMark("link", { href: "https://example.com/pricing" });
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /sponsored/);
+});
+
+test("link mark: an affiliate link is marked rel=sponsored and keeps noopener", () => {
+  const html = renderMark("link", { href: "https://example.com/?ref=abc", sponsored: true });
+  assert.match(html, /rel="sponsored noopener noreferrer"/);
+  assert.match(html, /href="https:\/\/example.com\/\?ref=abc"/);
+});
+
+test("link mark: an internal link has no rel unless it is sponsored", () => {
+  assert.doesNotMatch(renderMark("link", { href: "/pricing" }), /rel=/);
+});

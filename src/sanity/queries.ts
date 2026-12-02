@@ -961,6 +961,7 @@ export const LANDING_PAGE_QUERY = defineQuery(`
       heading,
       body,
       layout,
+      videoUrl,
       items[] {
         title,
         description,
