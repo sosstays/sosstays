@@ -20,6 +20,7 @@ import { MarqueeBanner } from "@/components/MarqueeBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 import { linkify } from "@/lib/linkify";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
@@ -779,6 +780,7 @@ export default async function LandingPage({ params }: Props) {
             </h2>
           )}
           {section.body && <p className="mb-7 max-w-2xl text-near-black/70">{section.body}</p>}
+          {section.videoUrl && <YouTubeEmbed url={section.videoUrl} title={section.heading || "Video"} />}
           {section.items && section.items.length > 0 && (
             <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
               {section.items.map((item, j) => (
