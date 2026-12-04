@@ -66,7 +66,7 @@ function RoomRow({
         <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[8px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- fixed small thumbnail, next/image overhead isn't worth it here */}
           <img
-            src={urlFor(room.image).width(192).height(160).url()}
+            src={urlFor(room.image).width(192).height(160).auto("format").quality(75).url()}
             alt={room.image.alt ?? room.name}
             className="h-full w-full object-cover"
           />
