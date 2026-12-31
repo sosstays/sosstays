@@ -59,6 +59,36 @@ function headingId(value: { children?: unknown[] }): string {
   return slugifyHeading(blockText(value));
 }
 
+export type BlogHeading = { id: string; text: string };
+
+// The H2s of a blog body, in order, for the sticky table of contents. Ids
+// come from headingId() so they always match the ids the body renders.
+// `hasTypedToc` flags posts that already carry a hand-typed "Table of
+// contents" list (see createBlogBodyComponents) so the page doesn't show
+// two contents lists.
+export function extractBlogHeadings(
+  body: { _type?: string; style?: string; children?: unknown[] }[] | null | undefined
+): { headings: BlogHeading[]; hasTypedToc: boolean } {
+  const headings: BlogHeading[] = [];
+  let hasTypedToc = false;
+  const seen = new Set<string>();
+  for (const block of body ?? []) {
+    if (block?._type !== "block") continue;
+    const text = blockText(block).trim();
+    if (!text) continue;
+    if (/^(table of )?contents:?$/i.test(text)) {
+      hasTypedToc = true;
+      continue;
+    }
+    if (block.style !== "h2") continue;
+    const id = headingId(block);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    headings.push({ id, text });
+  }
+  return { headings, hasTypedToc };
+}
+
 // Article body renderer for long-form blog content — serif headings and an
 // accent-bordered pull-quote style for blockquotes, matching the rest of the
 // site's typography rather than the unstyled PortableText defaults.
@@ -67,7 +97,7 @@ export const blogBodyComponents: PortableTextComponents = {
     h2: ({ children, value }) => (
       <h2
         id={headingId(value)}
-        className="mt-14 mb-5 scroll-mt-28 font-serif text-2xl font-semibold tracking-tight text-forest-green first:mt-0"
+        className="mt-14 mb-5 scroll-mt-40 font-serif text-2xl font-semibold tracking-tight text-forest-green first:mt-0"
       >
         {children}
       </h2>
@@ -75,7 +105,7 @@ export const blogBodyComponents: PortableTextComponents = {
     h3: ({ children, value }) => (
       <h3
         id={headingId(value)}
-        className="mt-10 mb-4 scroll-mt-28 font-serif text-xl font-semibold tracking-tight text-forest-green"
+        className="mt-10 mb-4 scroll-mt-40 font-serif text-xl font-semibold tracking-tight text-forest-green"
       >
         {children}
       </h3>

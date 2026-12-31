@@ -7,7 +7,7 @@ import { BLOG_POST_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/queries";
 import { urlFor } from "@/sanity/image";
 import { buildMetadata, SITE_URL } from "@/sanity/metadata";
 import { JsonLd, authorUrl, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from "@/sanity/jsonld";
-import { createBlogBodyComponents } from "@/sanity/portableText";
+import { createBlogBodyComponents, extractBlogHeadings } from "@/sanity/portableText";
 import { estimateReadingTime } from "@/sanity/readingTime";
 import { HeroNav } from "@/components/HeroNav";
 import { Button } from "@/components/Button";
@@ -21,6 +21,7 @@ import { getGuestSiteNavLinks } from "@/lib/navLinks";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
 import { StatsHubPromo } from "@/components/stats/StatsHubPromo";
+import { BlogToc } from "@/components/BlogToc";
 import { TrackerPromo } from "@/components/tracker/TrackerPromo";
 import { getPostHubSection } from "@/lib/resources/data";
 import type { Metadata } from "next";
@@ -78,6 +79,7 @@ export default async function BlogPostPage({ params }: Props) {
     post._updatedAt &&
     new Date(post._updatedAt).getTime() - new Date(post.publishedAt).getTime() > DAY_MS;
   const readingTime = estimateReadingTime(post.body);
+  const { headings, hasTypedToc } = extractBlogHeadings(post.body);
   const primaryTag: string | undefined = post.tags?.[0];
   const relatedPosts = (post.relatedPosts ?? []).filter((p: any) => p.coverImage || p.title);
 
@@ -164,7 +166,9 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             )}
 
-            <article className="max-w-none">
+            <BlogToc headings={headings} articleId="blog-article" showCard={!hasTypedToc} />
+
+            <article id="blog-article" className="max-w-none">
               <PortableText value={post.body} components={createBlogBodyComponents(post.body)} />
             </article>
 
