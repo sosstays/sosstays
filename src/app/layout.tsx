@@ -92,7 +92,11 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FAFAF8] font-sans text-[#1C1C1C]">
         {/* Google Tag Manager */}
-        <Script id="gtm" strategy="afterInteractive">
+        {/* lazyOnload: GTM (and the Clarity and Facebook tags it loads) starts
+            after the page has finished loading, so it no longer competes with
+            the page for the main thread. This is what PageSpeed flagged as
+            high Total Blocking Time. */}
+        <Script id="gtm" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
