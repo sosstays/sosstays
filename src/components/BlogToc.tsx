@@ -19,12 +19,9 @@ const label = (text: string) => text.replace(/^\d+[.)]\s+/, "");
 export function BlogToc({
   headings,
   articleId,
-  showCard = true,
 }: {
   headings: BlogHeading[];
   articleId: string;
-  /** False when the post already has a hand-typed contents list. */
-  showCard?: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -59,7 +56,10 @@ export function BlogToc({
       if (article) {
         const rect = article.getBoundingClientRect();
         const total = rect.height - window.innerHeight;
-        const done = Math.min(1, Math.max(0, total > 0 ? -rect.top / total : 0));
+        const done = Math.min(
+          1,
+          Math.max(0, total > 0 ? -rect.top / total : 0),
+        );
         setProgress(done);
       }
 
@@ -109,33 +109,33 @@ export function BlogToc({
 
   return (
     <>
-      {showCard && (
-        <nav
-          ref={cardRef}
-          aria-label="Table of contents"
-          className="mb-10 rounded-lg border border-sage-grey/45 bg-white px-6 py-5 sm:px-7"
-        >
-          <p className="mb-3 flex items-baseline justify-between text-[15px] font-semibold text-[#1C1C1C]">
-            In this article
-            <span className="text-xs font-normal text-near-black/50">{headings.length} sections</span>
-          </p>
-          <ol className="gap-x-9 sm:columns-2">
-            {headings.map((h, i) => (
-              <li key={h.id} className="break-inside-avoid">
-                <a
-                  href={`#${h.id}`}
-                  className="flex gap-2.5 py-1.5 text-sm leading-snug text-forest-green hover:underline hover:underline-offset-4"
-                >
-                  <span className="w-5 flex-none pt-0.5 text-xs font-semibold text-light-sage">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{label(h.text)}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
+      <nav
+        ref={cardRef}
+        aria-label="Table of contents"
+        className="mb-10 rounded-lg border border-sage-grey/45 bg-white px-6 py-5 sm:px-7"
+      >
+        <p className="mb-3 flex items-baseline justify-between text-[15px] font-semibold text-[#1C1C1C]">
+          In this article
+          <span className="text-xs font-normal text-near-black/50">
+            {headings.length} sections
+          </span>
+        </p>
+        <ol className="gap-x-9 sm:columns-2">
+          {headings.map((h, i) => (
+            <li key={h.id} className="break-inside-avoid">
+              <a
+                href={`#${h.id}`}
+                className="flex gap-2.5 py-1.5 text-sm leading-snug text-forest-green hover:underline hover:underline-offset-4"
+              >
+                <span className="w-5 flex-none pt-0.5 text-xs font-semibold text-light-sage">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{label(h.text)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <div
         ref={barRef}
@@ -143,12 +143,18 @@ export function BlogToc({
         aria-hidden={!visible}
         style={{ top: navBottom }}
         className={`fixed inset-x-0 z-30 border-b border-sage-grey/45 bg-cream/95 shadow-[0_6px_16px_-12px_rgba(0,0,0,0.3)] backdrop-blur transition-all duration-200 ${
-          visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+          visible
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
         <div className="mx-auto flex h-12 max-w-6xl items-center gap-3 px-4 text-[13px] sm:px-8">
-          <span className="hidden flex-none text-near-black/55 sm:inline">Reading:</span>
-          <span className="min-w-0 flex-1 truncate font-semibold text-forest-green">{label(active.text)}</span>
+          <span className="hidden flex-none text-near-black/55 sm:inline">
+            Reading:
+          </span>
+          <span className="min-w-0 flex-1 truncate font-semibold text-forest-green">
+            {label(active.text)}
+          </span>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -174,7 +180,9 @@ export function BlogToc({
                     href={`#${h.id}`}
                     onClick={() => setOpen(false)}
                     className={`block rounded-md px-3 py-2.5 text-sm leading-snug hover:bg-light-forest-green ${
-                      h.id === active.id ? "bg-light-forest-green font-semibold text-forest-green" : "text-[#222]"
+                      h.id === active.id
+                        ? "bg-light-forest-green font-semibold text-forest-green"
+                        : "text-[#222]"
                     }`}
                   >
                     {label(h.text)}
