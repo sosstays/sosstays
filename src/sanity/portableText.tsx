@@ -61,32 +61,40 @@ function headingId(value: { children?: unknown[] }): string {
 
 export type BlogHeading = { id: string; text: string };
 
+type BodyBlock = { _type?: string; style?: string; listItem?: string; children?: unknown[] };
+
+const TYPED_TOC = /^(table of )?contents:?$/i;
+
 // The H2s of a blog body, in order, for the sticky table of contents. Ids
 // come from headingId() so they always match the ids the body renders.
-// `hasTypedToc` flags posts that already carry a hand-typed "Table of
-// contents" list (see createBlogBodyComponents) so the page doesn't show
-// two contents lists.
-export function extractBlogHeadings(
-  body: { _type?: string; style?: string; children?: unknown[] }[] | null | undefined
-): { headings: BlogHeading[]; hasTypedToc: boolean } {
+//
+// Many older posts carry a hand-typed "Table of contents" heading followed
+// by a bullet list of their own H2s. The page now renders one table of
+// contents for every post (above the body), so that typed list is dropped
+// from the returned `body` — the heading plus the run of list items right
+// after it — rather than showing two lists.
+export function extractBlogHeadings<T extends BodyBlock>(
+  body: T[] | null | undefined
+): { headings: BlogHeading[]; body: T[] } {
   const headings: BlogHeading[] = [];
-  let hasTypedToc = false;
+  const kept: T[] = [];
   const seen = new Set<string>();
-  for (const block of body ?? []) {
-    if (block?._type !== "block") continue;
-    const text = blockText(block).trim();
-    if (!text) continue;
-    if (/^(table of )?contents:?$/i.test(text)) {
-      hasTypedToc = true;
+  const blocks = body ?? [];
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block?._type === "block" && !block.listItem && TYPED_TOC.test(blockText(block).trim())) {
+      while (blocks[i + 1]?._type === "block" && blocks[i + 1].listItem) i++;
       continue;
     }
-    if (block.style !== "h2") continue;
+    kept.push(block);
+    if (block?._type !== "block" || block.style !== "h2") continue;
+    const text = blockText(block).trim();
     const id = headingId(block);
-    if (!id || seen.has(id)) continue;
+    if (!text || !id || seen.has(id)) continue;
     seen.add(id);
     headings.push({ id, text });
   }
-  return { headings, hasTypedToc };
+  return { headings, body: kept };
 }
 
 // Article body renderer for long-form blog content — serif headings and an

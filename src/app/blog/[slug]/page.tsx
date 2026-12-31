@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: Props) {
     post._updatedAt &&
     new Date(post._updatedAt).getTime() - new Date(post.publishedAt).getTime() > DAY_MS;
   const readingTime = estimateReadingTime(post.body);
-  const { headings, hasTypedToc } = extractBlogHeadings(post.body);
+  const { headings, body: articleBody } = extractBlogHeadings(post.body);
   const primaryTag: string | undefined = post.tags?.[0];
   const relatedPosts = (post.relatedPosts ?? []).filter((p: any) => p.coverImage || p.title);
 
@@ -166,10 +166,10 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             )}
 
-            <BlogToc headings={headings} articleId="blog-article" showCard={!hasTypedToc} />
+            <BlogToc headings={headings} articleId="blog-article" />
 
             <article id="blog-article" className="max-w-none">
-              <PortableText value={post.body} components={createBlogBodyComponents(post.body)} />
+              <PortableText value={articleBody} components={createBlogBodyComponents(articleBody)} />
             </article>
 
             {hubSection && (
